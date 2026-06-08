@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Claude_in_Chrome__browser_batch",
+      "Bash(curl -s -o /dev/null -w \"oritest-logo: %{http_code}\\\\n\" \"https://advntrstudio7-byte.github.io/Wolfsbane/assets/suppliers/oritest-logo.png\")",
+      "Bash(curl -s -o /dev/null -w \"fastact-logo: %{http_code}\\\\n\" \"https://advntrstudio7-byte.github.io/Wolfsbane/assets/suppliers/fastact-logo.png\")",
+      "Bash(curl -s -o /dev/null -w \"chemprotect-logo: %{http_code}\\\\n\" \"https://advntrstudio7-byte.github.io/Wolfsbane/assets/suppliers/chemprotect-logo.png\")",
+      "Bash(wait)",
+      "mcp__Claude_Preview__preview_start",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "Bash(git add *)",
+      "Bash(git push *)",
+      "Bash(vercel --version)",
+      "Bash(vercel ls *)",
+      "Bash(npm run *)"
+    ]
+  }
+}
