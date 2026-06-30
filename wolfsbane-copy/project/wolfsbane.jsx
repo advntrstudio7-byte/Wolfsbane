@@ -603,12 +603,28 @@ function About() {
     }, 12000);
   }, []);
 
-  const isAr = lang === "ar";
-  const contentStyle = {
+  // Render both versions always — use opacity only to switch.
+  // The invisible version (visibility:hidden, opacity:0) still takes up space,
+  // so the container height never changes between transitions.
+  const makeContentStyle = (isActive) => ({
     transition: "opacity 0.6s ease",
-    opacity: visible ? 1 : 0,
-    fontFamily: isAr ? "'Cairo', 'Noto Sans Arabic', sans-serif" : "inherit"
-  };
+    opacity: isActive && visible ? 1 : 0,
+    visibility: isActive ? "visible" : "hidden",
+    position: isActive ? "relative" : "absolute",
+    top: 0, left: 0, width: "100%",
+    pointerEvents: isActive ? "auto" : "none",
+  });
+
+  const renderContent = (isAr) => (
+    <div style={makeContentStyle(lang === (isAr ? "ar" : "en"))}>
+      <h2 style={{ fontFamily: isAr ? "'Cairo','Noto Sans Arabic',sans-serif" : "Bebas Neue, sans-serif", fontSize: "clamp(36px, 4vw, 56px)", margin: "0 0 16px", color: "white", letterSpacing: isAr ? "0" : "0.03em", lineHeight: 1.1, textAlign: isAr ? "right" : "left", direction: isAr ? "rtl" : "ltr" }}>
+        {isAr ? "من نحن" : "ABOUT US"}
+      </h2>
+      <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--fg-mute)", margin: 0, textAlign: isAr ? "right" : "left", direction: isAr ? "rtl" : "ltr", fontFamily: isAr ? "'Cairo', 'Noto Sans Arabic', sans-serif" : "inherit" }}>
+        {isAr ? arText : enText}
+      </p>
+    </div>
+  );
 
   return (
     <section id="about" data-screen-label="06 About" style={{ background: "#0f1014" }}>
@@ -617,14 +633,11 @@ function About() {
           <div className="about-img">
             <img src="assets/about-us.jpg" alt="About WolfSbane" style={{ objectFit: "cover", display: "block", width: "100%", height: "100%" }} />
           </div>
+          {/* Fixed-height text container — both versions live here always */}
           <div style={{ display: "flex", flexDirection: "column", flex: "1 1 400px", minWidth: 0, gap: "21px", padding: "0px 5px 0px 0px", justifyContent: "flex-start" }}>
-            <div style={contentStyle}>
-              <h2 style={{ fontFamily: isAr ? "'Cairo','Noto Sans Arabic',sans-serif" : "Bebas Neue, sans-serif", fontSize: "clamp(36px, 4vw, 56px)", margin: "0 0 16px", color: "white", letterSpacing: isAr ? "0" : "0.03em", lineHeight: 1.1, textAlign: isAr ? "right" : "left", direction: isAr ? "rtl" : "ltr" }}>
-                {isAr ? "من نحن" : "ABOUT US"}
-              </h2>
-              <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--fg-mute)", margin: 0, textAlign: isAr ? "right" : "left", direction: isAr ? "rtl" : "ltr" }}>
-                {isAr ? arText : enText}
-              </p>
+            <div style={{ position: "relative" }}>
+              {renderContent(true)}
+              {renderContent(false)}
             </div>
           </div>
         </div>
@@ -884,7 +897,6 @@ function Contact() {
     "مع استمرار نمو شركتنا، نبقى ملتزمين بالتميز والاحترافية وإرضاء العملاء. ونفخر بمساهمتنا في تعزيز أمن وسلامة دولة الإمارات العربية المتحدة عبر دعم قطاعات الدفاع وإنفاذ القانون والاستجابة للطوارئ.",
     "أود أن أتقدم بالشكر لعملائنا وشركائنا وفريقنا المتفاني على ثقتهم ودعمهم المستمر. معًا، سنواصل بناء شراكات قوية وخلق مستقبل أكثر أمانًا واستقرارًا.",
     "نشكركم على زيارة موقعنا الإلكتروني، ونتطلع إلى العمل معكم."],
-
     dir: "rtl",
     font: "'Cairo', 'Noto Sans Arabic', sans-serif"
   };
@@ -901,18 +913,48 @@ function Contact() {
     font: "inherit"
   };
 
-  const c = lang === "ar" ? arContent : enContent;
-
-  const fadeStyle = {
+  // Render BOTH versions always — only opacity changes, not DOM presence.
+  // This guarantees the container height is locked to the taller version at all times.
+  const makeLayerStyle = (isActive) => ({
     transition: "opacity 0.6s ease",
-    opacity: visible ? 1 : 0
-  };
+    opacity: isActive && visible ? 1 : 0,
+    visibility: isActive ? "visible" : "hidden",
+    position: isActive ? "relative" : "absolute",
+    top: 0, left: 0, width: "100%",
+    pointerEvents: isActive ? "auto" : "none",
+  });
+
+  const renderLang = (c, isActive) => (
+    <div style={makeLayerStyle(isActive)} dir={c.dir}>
+      <h2 style={{
+        fontSize: "clamp(26px, 3vw, 38px)",
+        fontWeight: 700,
+        color: "#0a0a0a",
+        lineHeight: 1.4,
+        fontFamily: c.font,
+        textAlign: "center", margin: "20px 0px 40px"
+      }}>{c.heading}</h2>
+      <div style={{ width: 48, height: 2, background: "var(--accent)", margin: "-16px auto 32px" }}></div>
+      <div style={{ textAlign: "center", width: "100%", padding: "0 24px" }}>
+        {c.paras.map((para, i) =>
+        <p key={i} style={{
+          lineHeight: 2,
+          color: "rgba(10,10,10,0.75)",
+          fontFamily: c.font,
+          fontSize: 15,
+          maxWidth: "100%",
+          margin: "0 auto 16px"
+        }}>{para}</p>
+        )}
+      </div>
+    </div>
+  );
 
   return (
     <section id="contact" data-screen-label="09 Chairman" style={{ background: "#ffffff", color: "#0a0a0a", borderTop: "none" }}>
       <div style={{ maxWidth: "100%", margin: "0 auto", padding: "0", textAlign: "center" }}>
 
-{/* Section tag + lang dots */}
+        {/* Section tag + lang dots */}
         <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 16, marginBottom: 20, margin: "1px 0px 20px" }}>
           <div style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 10, color: "var(--accent)", letterSpacing: "0.28em", textTransform: "uppercase" }}>09 · CHAIRMAN'S MESSAGE</div>
           <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
@@ -922,32 +964,10 @@ function Contact() {
           </div>
         </div>
 
-        {/* Animated content */}
-        <div style={{ ...fadeStyle, minHeight: "480px" }} dir={c.dir}>
-          <h2 style={{
-            fontSize: "clamp(26px, 3vw, 38px)",
-            fontWeight: 700,
-            color: "#0a0a0a",
-            marginBottom: 40,
-            lineHeight: 1.4,
-            fontFamily: c.font,
-            textAlign: "center", margin: "20px 0px 40px"
-          }}>{c.heading}</h2>
-
-          <div style={{ width: 48, height: 2, background: "var(--accent)", margin: "-16px auto 32px" }}></div>
-
-          <div style={{ textAlign: "center", width: "100%", padding: "0 24px" }}>
-            {c.paras.map((para, i) =>
-            <p key={i} style={{
-              lineHeight: 2,
-              color: "rgba(10,10,10,0.75)",
-              fontFamily: c.font,
-              fontSize: 15,
-              maxWidth: "100%",
-              margin: "0 auto 16px"
-            }}>{para}</p>
-            )}
-          </div>
+        {/* Both language versions rendered simultaneously — position:absolute for inactive */}
+        <div style={{ position: "relative" }}>
+          {renderLang(arContent, lang === "ar")}
+          {renderLang(enContent, lang === "en")}
         </div>
 
       </div>
