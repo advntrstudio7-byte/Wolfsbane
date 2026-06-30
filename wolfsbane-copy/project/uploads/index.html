@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080">
+  <title>Card Carousel — HyperFrames</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #06060a;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+    }
+
+    .scene-fill {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* pillow shadow plane beneath carousel */
+    #pillow-shadow {
+      position: absolute;
+      left: 50%;
+      bottom: 18%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 120px;
+      background: radial-gradient(ellipse at center,
+        rgba(184,142,42,0.18) 0%,
+        rgba(10,8,20,0.55) 50%,
+        transparent 75%
+      );
+      filter: blur(28px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #carousel-track {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 500px;
+      transform: translateY(-50%);
+    }
+
+    .card {
+      position: absolute;
+      top: 0;
+      width: 340px;
+      height: 500px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.09) 0%,
+        rgba(184, 142, 42, 0.07) 35%,
+        rgba(10, 8, 18, 0.75) 70%,
+        rgba(5, 4, 10, 0.88) 100%
+      );
+      backdrop-filter: blur(32px) saturate(1.6) brightness(1.08);
+      -webkit-backdrop-filter: blur(32px) saturate(1.6) brightness(1.08);
+      border-top: 1px solid rgba(255,255,255,0.18);
+      border-left: 1px solid rgba(255,255,255,0.10);
+      border-right: 1px solid rgba(184,142,42,0.22);
+      border-bottom: 1px solid rgba(184,142,42,0.28);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.06) inset,
+        0 2px 0 rgba(255,255,255,0.12) inset,
+        0 20px 60px rgba(0,0,0,0.75),
+        0 4px 20px rgba(0,0,0,0.5),
+        0 0 80px rgba(184,142,42,0.08);
+      will-change: transform, opacity, filter;
+      transform-style: preserve-3d;
+    }
+
+    /* glass rim highlight */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 12%; right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg,
+        transparent,
+        rgba(255,255,255,0.5) 30%,
+        rgba(184,142,42,0.6) 50%,
+        rgba(255,255,255,0.5) 70%,
+        transparent
+      );
+      z-index: 2;
+    }
+
+    /* inner glow top-left corner */
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      background:
+        radial-gradient(ellipse at 20% 8%, rgba(255,255,255,0.08) 0%, transparent 45%),
+        radial-gradient(ellipse at 80% 90%, rgba(184,142,42,0.09) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .card-inner {
+      width: 100%;
+      height: 100%;
+      padding: 32px 30px 30px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-num {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(184, 142, 42, 0.6);
+      letter-spacing: 0.1em;
+    }
+
+    .card-icon {
+      width: 54px;
+      height: 54px;
+      border: 1.5px solid rgba(184, 142, 42, 0.55);
+      background: rgba(184, 142, 42, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 32px;
+      flex-shrink: 0;
+      border-radius: 4px;
+      box-shadow: 0 0 16px rgba(184,142,42,0.1) inset;
+    }
+
+    .card-icon svg {
+      width: 26px;
+      height: 26px;
+      stroke: #c9a23a;
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 16px;
+      flex-shrink: 0;
+      text-shadow: 0 0 20px rgba(184,142,42,0.3);
+    }
+
+    .card-divider {
+      width: 44px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(184,142,42,0.8), rgba(184,142,42,0.2));
+      margin-bottom: 16px;
+      flex-shrink: 0;
+    }
+
+    .card-body {
+      font-size: 13.5px;
+      font-weight: 400;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.62);
+    }
+  </style>
+</head>
+<body>
+
+  <div data-hf-id="hf-gwb1" id="root" data-composition-id="card-carousel" data-width="1920" data-height="1080" data-duration="10">
+
+    <div data-hf-id="hf-abbs" id="bg" class="clip scene-fill" data-start="0" data-duration="10" data-track-index="0" style="background: radial-gradient(ellipse at 50% 55%, #0e0b18 0%, #06060a 55%, #030305 100%);"></div>
+
+    <div data-hf-id="hf-an7m" id="carousel-scene" class="clip scene-fill" data-start="0" data-duration="10" data-track-index="1" style="perspective:1400px; perspective-origin:50% 46%;">
+      <div data-hf-id="hf-438r" id="pillow-shadow"></div>
+      <div data-hf-id="hf-xwzx" id="carousel-track">
+
+        <!-- Card 1 -->
+        <div data-hf-id="hf-jus0" class="card" id="c1">
+          <div data-hf-id="hf-p509" class="card-inner">
+            <span data-hf-id="hf-7r3r" class="card-num">01</span>
+            <div data-hf-id="hf-gpfw" class="card-icon">
+              <svg data-hf-id="hf-y9f5" viewBox="0 0 24 24"><circle data-hf-id="hf-m1lh" cx="12" cy="12" r="10" /><polyline data-hf-id="hf-gj1h" points="12 6 12 12 16 14" /></svg>
+            </div>
+            <div data-hf-id="hf-0fwt" class="card-title">Proven Industry Experience</div>
+            <div data-hf-id="hf-vyuu" class="card-divider"></div>
+            <div data-hf-id="hf-crue" class="card-body">More than 15 years of experience serving the UAE defense, security, and public safety sectors, with a deep understanding of local requirements and procurement processes.</div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div data-hf-id="hf-uq9n" class="card" id="c2">
+          <div data-hf-id="hf-swh9" class="card-inner">
+            <span data-hf-id="hf-7csq" class="card-num">02</span>
+            <div data-hf-id="hf-88o4" class="card-icon">
+              <svg data-hf-id="hf-svtx" viewBox="0 0 24 24"><circle data-hf-id="hf-jqh5" cx="12" cy="12" r="10" /><line data-hf-id="hf-d7cg" x1="2" y1="12" x2="22" y2="12" /><path data-hf-id="hf-izf7" d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
+            </div>
+            <div data-hf-id="hf-43md" class="card-title">Global Partnerships</div>
+            <div data-hf-id="hf-zmhm" class="card-divider"></div>
+            <div data-hf-id="hf-859r" class="card-body">We represent and collaborate with leading manufacturers and technology providers from around the world, bringing advanced and proven solutions to the UAE market.</div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div data-hf-id="hf-okju" class="card" id="c3">
+          <div data-hf-id="hf-u3ec" class="card-inner">
+            <span data-hf-id="hf-6yhp" class="card-num">03</span>
+            <div data-hf-id="hf-71r1" class="card-icon">
+              <svg data-hf-id="hf-u2r0" viewBox="0 0 24 24"><path data-hf-id="hf-06ci" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+            </div>
+            <div data-hf-id="hf-hsam" class="card-title">Specialized CBRN Expertise</div>
+            <div data-hf-id="hf-00sn" class="card-divider"></div>
+            <div data-hf-id="hf-qici" class="card-body">Strong focus on Chemical, Biological, Radiological, and Nuclear (CBRN) defense solutions, supporting organizations responsible for preparedness, protection, and response.</div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div data-hf-id="hf-80fx" class="card" id="c4">
+          <div data-hf-id="hf-tp3b" class="card-inner">
+            <span data-hf-id="hf-9qmw" class="card-num">04</span>
+            <div data-hf-id="hf-7g22" class="card-icon">
+              <svg data-hf-id="hf-tofz" viewBox="0 0 24 24"><path data-hf-id="hf-ehgg" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle data-hf-id="hf-ybtk" cx="12" cy="7" r="4" /></svg>
+            </div>
+            <div data-hf-id="hf-rktu" class="card-title">Trusted Local Representative</div>
+            <div data-hf-id="hf-0f3o" class="card-divider"></div>
+            <div data-hf-id="hf-n3jf" class="card-body">We act as the bridge between international manufacturers and end users, providing local support, market knowledge, and effective communication throughout every stage.</div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div data-hf-id="hf-78s4" class="card" id="c5">
+          <div data-hf-id="hf-uw0e" class="card-inner">
+            <span data-hf-id="hf-9cbv" class="card-num">05</span>
+            <div data-hf-id="hf-9fl7" class="card-icon">
+              <svg data-hf-id="hf-uvd2" viewBox="0 0 24 24"><polygon data-hf-id="hf-9m10" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+            </div>
+            <div data-hf-id="hf-u8am" class="card-title">Commitment to Quality</div>
+            <div data-hf-id="hf-0tep" class="card-divider"></div>
+            <div data-hf-id="hf-35e5" class="card-body">We are dedicated to delivering high-quality products and services that meet the demanding requirements of defense and security operations.</div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div data-hf-id="hf-fwnz" class="card" id="c6">
+          <div data-hf-id="hf-uhpd" class="card-inner">
+            <span data-hf-id="hf-8y0u" class="card-num">06</span>
+            <div data-hf-id="hf-9tw8" class="card-icon">
+              <svg data-hf-id="hf-uh21" viewBox="0 0 24 24"><circle data-hf-id="hf-owwr" cx="12" cy="12" r="5" /><line data-hf-id="hf-01fy" x1="12" y1="1" x2="12" y2="3" /><line data-hf-id="hf-cnn4" x1="12" y1="21" x2="12" y2="23" /><line data-hf-id="hf-aebi" x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line data-hf-id="hf-82do" x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line data-hf-id="hf-fwpk" x1="1" y1="12" x2="3" y2="12" /><line data-hf-id="hf-8t70" x1="21" y1="12" x2="23" y2="12" /><line data-hf-id="hf-ocx4" x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line data-hf-id="hf-txz4" x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>
+            </div>
+            <div data-hf-id="hf-ldwx" class="card-title">Customer-Focused Approach</div>
+            <div data-hf-id="hf-17pq" class="card-divider"></div>
+            <div data-hf-id="hf-avmq" class="card-body">We work closely with our clients to understand their operational needs and provide tailored solutions that deliver long-term value and performance.</div>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div data-hf-id="hf-byjy" class="card" id="c7">
+          <div data-hf-id="hf-vomg" class="card-inner">
+            <span data-hf-id="hf-8jpt" class="card-num">07</span>
+            <div data-hf-id="hf-8mz5" class="card-icon">
+              <svg data-hf-id="hf-vnz4" viewBox="0 0 24 24"><rect data-hf-id="hf-9jn9" x="3" y="11" width="18" height="11" rx="2" ry="2" /><path data-hf-id="hf-4qh8" d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+            </div>
+            <div data-hf-id="hf-8ut8" class="card-title">Reliability &amp; Integrity</div>
+            <div data-hf-id="hf-1m0r" class="card-divider"></div>
+            <div data-hf-id="hf-0oab" class="card-body">Our business is built on trust, professionalism, transparency, and long-term relationships with both our partners and customers.</div>
+          </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div data-hf-id="hf-c21d" class="card" id="c8">
+          <div data-hf-id="hf-vabf" class="card-inner">
+            <span data-hf-id="hf-bbv0" class="card-num">08</span>
+            <div data-hf-id="hf-91a6" class="card-icon">
+              <svg data-hf-id="hf-v9o3" viewBox="0 0 24 24"><line data-hf-id="hf-6b22" x1="22" y1="2" x2="11" y2="13" /><polygon data-hf-id="hf-od3h" points="22 2 15 22 11 13 2 9 22 2" /></svg>
+            </div>
+            <div data-hf-id="hf-h1ia" class="card-title">Supporting National Security</div>
+            <div data-hf-id="hf-20bs" class="card-divider"></div>
+            <div data-hf-id="hf-00r5" class="card-body">We are proud to contribute to the safety, security, and operational readiness of organizations responsible for protecting the United Arab Emirates and its people.</div>
+          </div>
+        </div>
+
+      </div><!-- /carousel-track -->
+    </div><!-- /carousel-scene -->
+
+  </div><!-- /root -->
+
+  <script>
+    window.__timelines = window.__timelines || {};
+
+    const CARD_W   = 340;
+    const GAP      = 56;
+    const STEP_W   = CARD_W + GAP;       // 396
+    const VW       = 1920;
+    const CENTER_X = VW / 2;             // 960
+    const NUM_ORIG = 8;
+    const LOOP_LEN = NUM_ORIG * STEP_W;  // 3168
+
+    /* No cloning — each card wraps to its nearest virtual position */
+    const track    = document.getElementById('carousel-track');
+    const allCards = Array.from(track.children); // 8 cards only
+
+    /* create per-card floor shadow elements */
+    allCards.forEach(card => {
+      const sh = document.createElement('div');
+      sh.style.cssText = `
+        position:absolute; pointer-events:none;
+        height:40px; border-radius:50%;
+        background: radial-gradient(ellipse at center,
+          rgba(184,142,42,0.35) 0%, rgba(0,0,0,0.5) 45%, transparent 72%);
+        filter: blur(12px);
+        z-index: 0;
+      `;
+      track.appendChild(sh);
+      card.__shadow = sh;
+    });
+
+    /* start offset: center card[0] at t=0 */
+    const START_OFFSET = CARD_W / 2 - CENTER_X; // centers card 0
+    const END_OFFSET   = START_OFFSET + 2000;
+
+    let liveOffset = START_OFFSET;
+
+    function applyStyles(off) {
+      allCards.forEach((card, i) => {
+        /* raw world center for this card at current offset */
+        let worldCenter = i * STEP_W + CARD_W / 2 - off;
+
+        /* wrap: pick the copy of this card that is closest to CENTER_X */
+        const delta = worldCenter - CENTER_X;
+        worldCenter -= Math.round(delta / LOOP_LEN) * LOOP_LEN;
+
+        const dist  = worldCenter - CENTER_X;
+        const t     = dist / STEP_W;
+        const absT  = Math.abs(t);
+
+        const scale    = Math.max(0.48, 1 - absT * 0.18);
+        const rotateY  = Math.max(-52, Math.min(52, t * 30));
+        const edgeFade = Math.max(0, 1 - Math.max(0, absT - 1.35) * 5);
+        const opacity  = Math.max(0, (1 - absT * 0.22)) * edgeFade;
+        const blur     = Math.min(5, absT * 1.8);
+        const tz       = Math.max(-220, -absT * 100);
+        const center   = Math.max(0, 1 - absT * 1.4);
+
+        card.style.left      = `${worldCenter - CARD_W / 2}px`;
+        card.style.transform = `translateZ(${tz}px) rotateY(${rotateY}deg) scale(${scale})`;
+        card.style.opacity   = opacity;
+        card.style.filter    = blur > 0.2 ? `blur(${blur}px)` : '';
+        card.style.zIndex    = Math.round(10 - absT * 3);
+
+        /* scale title & body for center card readability */
+        const title = card.querySelector('.card-title');
+        const body  = card.querySelector('.card-body');
+        if (title) title.style.fontSize = `${17 + center * 8}px`;
+        if (body)  body.style.fontSize  = `${13.5 + center * 3.5}px`;
+
+        /* floor shadow */
+        const sh = card.__shadow;
+        if (sh) {
+          const shW = 200 * scale;
+          sh.style.left    = `${worldCenter - shW / 2}px`;
+          sh.style.top     = `${490 + (1 - scale) * 20}px`;
+          sh.style.width   = `${shW}px`;
+          sh.style.opacity = edgeFade * (0.25 + center * 0.6);
+        }
+      });
+    }
+
+    applyStyles(liveOffset);
+
+    /* ── GSAP timeline for HyperFrames rendering ── */
+    const state = { offset: START_OFFSET };
+    const tl = gsap.timeline({ paused: true });
+    tl.to(state, {
+      offset:   END_OFFSET,
+      duration: 10,
+      ease:     'none',
+      onUpdate: function () { applyStyles(state.offset); }
+    }, 0);
+    window.__timelines['card-carousel'] = tl;
+
+    /* ── Scroll-wheel interaction with smooth snap ── */
+    let velocity = 0;
+    let rafId    = null;
+
+    function nearestSnapOffset(off) {
+      const nearestIdx = Math.round((off + CENTER_X - CARD_W / 2) / STEP_W);
+      return nearestIdx * STEP_W + CARD_W / 2 - CENTER_X;
+    }
+
+    function tick() {
+      /* apply velocity */
+      liveOffset += velocity;
+      velocity   *= 0.88;
+
+      /* once velocity is negligible, ease into nearest snap */
+      if (Math.abs(velocity) < 1.5) {
+        velocity = 0;
+        const snap = nearestSnapOffset(liveOffset);
+        const diff = snap - liveOffset;
+        liveOffset += diff * 0.1;
+        if (Math.abs(diff) < 0.15) {
+          liveOffset = snap;
+          applyStyles(liveOffset);
+          rafId = null;
+          return;
+        }
+      }
+
+      applyStyles(liveOffset);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    window.addEventListener('wheel', function(e) {
+      e.preventDefault();
+      velocity += e.deltaY * 0.28;
+      velocity = Math.max(-55, Math.min(55, velocity));
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }, { passive: false });
+  </script>
+
+</body>
+</html>
