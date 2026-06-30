@@ -50,13 +50,12 @@
     background: rgba(250,250,250,0.92);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
-    height: 64px;
     display: flex; align-items: center;
-    padding: 0 56px;
-    gap: 40px;
+    padding: 18px 32px;
+    gap: 0;
   }
   nav .logo-link { display: flex; align-items: center; margin-right: auto; }
-  nav .logo-link img { height: 40px; width: auto; object-fit: contain; }
+  nav .logo-link img { height: 52px; width: auto; object-fit: contain; mix-blend-mode: multiply; }
   nav .nav-links { display: flex; align-items: center; gap: 6px; }
   nav a {
     font-family: 'JetBrains Mono', monospace;
@@ -494,6 +493,7 @@
   </a>
   <div class="nav-links">
     <a href="Wolfsbane.html">Home</a>
+    <a href="Wolfsbane.html#suppliers">Suppliers</a>
     <a href="Wolfsbane.html#capabilities">Our Trading</a>
     <a href="Why Choose Us.html" class="active">Why Choose Us</a>
     <a href="#footer">Contact</a>
@@ -505,6 +505,7 @@
   </button>
   <div class="mobile-menu" id="mobileMenu">
     <a href="Wolfsbane.html" onclick="toggleMenu()">Home</a>
+    <a href="Wolfsbane.html#suppliers" onclick="toggleMenu()">Suppliers</a>
     <a href="Wolfsbane.html#capabilities" onclick="toggleMenu()">Our Trading</a>
     <a href="Why Choose Us.html" class="active" onclick="toggleMenu()">Why Choose Us</a>
     <a href="#footer" onclick="toggleMenu()">Contact</a>
