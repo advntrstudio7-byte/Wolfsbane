@@ -1,6 +1,30 @@
 /* global React, ReactDOM */
 const { useEffect, useState, useRef } = React;
 
+const FAST_ACT_PRODUCTS = [
+  { id: 'Ambulance Kit', name: 'Ambulance Kit', image: 'assets/suppliers/fastact/Ambulance Kit.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Bulk Pail', name: 'Bulk Pail', image: 'assets/suppliers/fastact/Bulk Pail.jpeg', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Civilian Humanitarian Kit (CHK)', name: 'Civilian Humanitarian Kit (CHK)', image: 'assets/suppliers/fastact/Civilian Humanitarian Kit (CHK).png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Decon Mitt', name: 'Decon Mitt', image: 'assets/suppliers/fastact/Decon Mitt.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Decon Powder', name: 'Decon Powder', image: 'assets/suppliers/fastact/Decon Powder.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Decon Wipes', name: 'Decon Wipes', image: 'assets/suppliers/fastact/Decon Wipes.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Defend Kit', name: 'Defend Kit', image: 'assets/suppliers/fastact/Defend Kit.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'FAST-ACT RDK', name: 'FAST-ACT RDK', image: 'assets/suppliers/fastact/FAST-ACT RDK.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'General - photoshop', name: 'General - photoshop', image: 'assets/suppliers/fastact/General - photoshop.jpg', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Individual Decontamination Kit', name: 'Individual Decontamination Kit', image: 'assets/suppliers/fastact/Individual Decontamination Kit.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Lithium hazard response station', name: 'Lithium hazard response station', image: 'assets/suppliers/fastact/Lithium hazard response station.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Microfiber Towel Pack', name: 'Microfiber Towel Pack', image: 'assets/suppliers/fastact/Microfiber Towel Pack.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'ODK', name: 'ODK', image: 'assets/suppliers/fastact/ODK.JPG', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Police Responder Kit', name: 'Police Responder Kit', image: 'assets/suppliers/fastact/Police Responder Kit.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Powder Bottle Pack', name: 'Powder Bottle Pack', image: 'assets/suppliers/fastact/Powder Bottle Pack.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Pressurized Cylinders (1kg, 2kg, 4kg, 400G)', name: 'Pressurized Cylinders (1kg, 2kg, 4kg, 400G)', image: 'assets/suppliers/fastact/Pressurized Cylinders (1kg, 2kg, 4kg, 400G).png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Scots Bag II', name: 'Scots Bag II', image: 'assets/suppliers/fastact/Scots Bag II.jpeg', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'SCOTS Kit', name: 'SCOTS Kit', image: 'assets/suppliers/fastact/SCOTS Kit.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Shaker Bottle', name: 'Shaker Bottle', image: 'assets/suppliers/fastact/Shaker Bottle.jpg', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Speeds Kit', name: 'Speeds Kit', image: 'assets/suppliers/fastact/Speeds Kit.jpeg', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Wipe Bucket', name: 'Wipe Bucket', image: 'assets/suppliers/fastact/Wipe Bucket.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' }
+];
+
 /* ============================================================ */
 /* Icons — minimal geometric line icons (24x24 viewbox)         */
 /* ============================================================ */
@@ -145,12 +169,13 @@ function Nav({ active, onJump }) {
   }, []);
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => {document.body.style.overflow = "";};
+    return () => { document.body.style.overflow = ""; };
   }, [menuOpen]);
   const links = [
   ["hero", "HOME"],
   ["suppliers", "Suppliers"],
   ["capabilities", "Our Trading"],
+  ["why-choose", "Why Choose Us"],
   ["footer", "Contact"]];
 
   return (
@@ -167,6 +192,10 @@ function Nav({ active, onJump }) {
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();
+          if (id === "why-choose") {
+            window.location.href = "Why Choose Us.html";
+            return;
+          }
           if (id === "footer") {
             const el = document.getElementById("footer");
             if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "smooth" });
@@ -178,32 +207,36 @@ function Nav({ active, onJump }) {
       </div>
 
       {/* Hamburger */}
-      <button className="hamburger" aria-label="Menu" onClick={() => setMenuOpen((o) => !o)}>
+      <button className="hamburger" aria-label="Menu" onClick={() => setMenuOpen(o => !o)}>
         <span className={`ham-line ${menuOpen ? 'open' : ''}`}></span>
         <span className={`ham-line ${menuOpen ? 'open' : ''}`}></span>
         <span className={`ham-line ${menuOpen ? 'open' : ''}`}></span>
       </button>
       {/* Mobile menu overlay */}
-      {menuOpen &&
-      <div className="mobile-menu" onClick={() => setMenuOpen(false)}>
+      {menuOpen && (
+        <div className="mobile-menu" onClick={() => setMenuOpen(false)}>
           {links.map(([id, label]) =>
-        <a key={id} href={id === "footer" ? "#" : `#${id}`}
-        className={active === id ? "active" : ""}
-        onClick={(e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          setMenuOpen(false);
-          if (id === "footer") {
-            const el = document.getElementById("footer");
-            if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "smooth" });
-            return;
-          }
-          onJump(id);
-        }}>{label}</a>
-        )}
+          <a key={id} href={id === "footer" ? "#" : `#${id}`}
+          className={active === id ? "active" : ""}
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            setMenuOpen(false);
+            if (id === "why-choose") {
+              window.location.href = "Why Choose Us.html";
+              return;
+            }
+            if (id === "footer") {
+              const el = document.getElementById("footer");
+              if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "smooth" });
+              return;
+            }
+            onJump(id);
+          }}>{label}</a>
+          )}
 
         </div>
-      }
+      )}
     </nav>);
 
 }
@@ -227,7 +260,7 @@ function Hero({ heroVariant }) {
       </div>
       <div className="hud"></div>
 
-      <div className="hero-content" style={{ minHeight: "auto", padding: "39px 0px 41px", margin: "6px 76px 134px" }}>
+      <div className="hero-content" style={{ minHeight: "auto", padding: "100px 0px 100px", margin: "0 76px" }}>
         <div className="hero-tag">
           <span className="pill"><span className="dot"></span>OPERATIONAL · UAE 24°N 54°E</span>
           <span style={{ marginLeft: 12 }}>SECURE PROCUREMENT</span>
@@ -244,13 +277,38 @@ function Hero({ heroVariant }) {
           operations across the UAE.
         </p>
 
-        <div className="hero-actions">
-          <button className="btn primary" onClick={() => {const el = document.getElementById("capabilities");if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 8, behavior: "smooth" });
-          }}>
-            Explore Capabilities <span className="arrow">→</span>
-          </button>
+        <div className="hero-interactive-group" style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", marginTop: 40 }}>
+          <div className="hero-actions" style={{ marginTop: 0 }}>
+            <button className="btn primary" onClick={() => {const el = document.getElementById("capabilities");if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 8, behavior: "smooth" });
+            }}>
+              Explore Capabilities <span className="arrow">→</span>
+            </button>
+          </div>
 
+          {/* ISO Certificates */}
+          <div className="iso-certs-wrapper" style={{ marginTop: 32, width: "100%", maxWidth: 280 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
+              <div style={{ flex: 1, height: 1, background: "rgba(184,142,42,0.5)" }} />
+              <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 9, letterSpacing: "0.22em", color: "rgba(184,142,42,0.6)", textTransform: "uppercase", whiteSpace: "nowrap" }}>ISO CERTIFIED</span>
+              <div style={{ flex: 1, height: 1, background: "rgba(184,142,42,0.5)" }} />
+            </div>
+            <div style={{ display: "flex", gap: 24, alignItems: "flex-start", justifyContent: "center" }}>
+              {[{src:"uploads/ISO 9001 New Logo.jpg", label:"ISO\u00a09001:2015", sub:"Quality Management"},{src:"uploads/ISO 45001 New Logo.jpg", label:"ISO\u00a045001:2018", sub:"Occupational Health\u00a0& Safety"}].map((cert,i) => (
+                <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, flex: "0 0 auto" }}>
+                  <div style={{ width: 80, height: 80, borderRadius: "50%", border: "1px solid rgba(184,142,42,0.35)", background: "rgba(184,142,42,0.06)", overflow: "hidden", flexShrink: 0 }}>
+                    <img src={cert.src} alt={cert.label}
+                      style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                  </div>
+                  <div style={{ textAlign: "center" }}>
+                    <div style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 9, letterSpacing: "0.14em", color: "rgba(184,142,42,0.85)", textTransform: "uppercase", whiteSpace: "nowrap" }}>{cert.label}</div>
+                    <div style={{ fontFamily: "Inter, sans-serif", fontSize: 9, color: "rgba(255,255,255,0.35)", marginTop: 2, letterSpacing: "0.04em", maxWidth: 90, textAlign: "center" }}>{cert.sub}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
+
       </div>
 
       <div className="hero-meta">
@@ -265,7 +323,7 @@ function Hero({ heroVariant }) {
 
 function Trust() {
   return (
-    <section id="trust" className="theme-light" data-screen-label="02 Trust" style={{ padding: "80px 0 0" }}>
+    <section id="trust" className="theme-light" data-screen-label="02 Trust">
       <div className="wrap">
         <Counters />
       </div>
@@ -357,19 +415,12 @@ function Capabilities() {
   { tag: "C-04", Icon: IconSecurity, title: "Chemical Defense", desc: "Protective measures and specialized equipment against chemical, biological, radiological, and nuclear hazards." }];
 
   return (
-    <section id="capabilities" className="theme-light" data-screen-label="03 Capabilities" style={{ padding: "40px 0 80px" }}>
+    <section id="capabilities" className="theme-light" data-screen-label="03 Capabilities">
       <div className="wrap">
         <div className="sec-header" style={{ marginBottom: 48 }}>
           <div>
             <div className="sec-tag">03 · Capabilities</div>
             <h2 className="sec-h">Military Equipment Trading</h2>
-          </div>
-          <div>
-            <p className="lede">
-
-
-
-            </p>
           </div>
         </div>
 
@@ -543,14 +594,7 @@ function Industries() {
         <div className="sec-header">
           <div>
             <div className="sec-tag">05 · Who We Serve</div>
-            <h2 className="sec-h"><br /></h2>
-          </div>
-          <div>
-            <p className="lede">
-
-
-
-            </p>
+            <h2 className="sec-h">Who We Serve</h2>
           </div>
         </div>
 
@@ -580,36 +624,45 @@ function About() {
     const cycle = setInterval(() => {
       setVisible(false);
       setTimeout(() => {
-        setLang((l) => l === "ar" ? "en" : "ar");
+        setLang(l => l === "ar" ? "en" : "ar");
         setVisible(true);
       }, 600);
     }, 12000);
   }, []);
 
-  const isAr = lang === "ar";
-  const contentStyle = {
-    transition: "opacity 0.6s ease",
-    opacity: visible ? 1 : 0,
-    fontFamily: isAr ? "'Cairo', 'Noto Sans Arabic', sans-serif" : "inherit"
-  };
+
+  const renderContent = (isAr) => (
+    <div style={{
+      transition: "opacity 0.6s ease",
+      opacity: (lang === (isAr ? "ar" : "en")) && visible ? 1 : 0,
+      visibility: lang === (isAr ? "ar" : "en") ? "visible" : "hidden",
+      gridArea: "1 / 1",
+      width: "100%",
+      pointerEvents: lang === (isAr ? "ar" : "en") ? "auto" : "none",
+    }}>
+      <h2 style={{ fontFamily: isAr ? "'Cairo','Noto Sans Arabic',sans-serif" : "Bebas Neue, sans-serif", fontSize: "clamp(36px, 4vw, 56px)", margin: "0 0 16px", color: "white", letterSpacing: isAr ? "0" : "0.03em", lineHeight: 1.1, textAlign: isAr ? "right" : "left", direction: isAr ? "rtl" : "ltr" }}>
+        {isAr ? "من نحن" : "ABOUT US"}
+      </h2>
+      <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--fg-mute)", margin: 0, textAlign: "justify", direction: isAr ? "rtl" : "ltr", fontFamily: isAr ? "'Cairo', 'Noto Sans Arabic', sans-serif" : "inherit" }}>
+        {isAr ? arText : enText}
+      </p>
+    </div>
+  );
 
   return (
-    <section id="about" data-screen-label="06 About" style={{ background: "#0f1014", padding: "80px 0" }}>
+    <section id="about" data-screen-label="06 About" style={{ background: "#0f1014" }}>
       <div className="wrap">
         <div className="about-grid">
           <div className="about-img">
             <img src="assets/about-us.jpg" alt="About WolfSbane" style={{ objectFit: "cover", display: "block", width: "100%", height: "100%" }} />
           </div>
-          <div style={{ display: "flex", flexDirection: "column", flex: "1 1 400px", minWidth: 0, gap: "21px", padding: "0px 5px 0px 0px" }}>
-            <div style={contentStyle}>
-              <h2 style={{ fontFamily: isAr ? "'Cairo','Noto Sans Arabic',sans-serif" : "Bebas Neue, sans-serif", fontSize: "clamp(36px, 4vw, 56px)", color: "white", letterSpacing: isAr ? "0" : "0.03em", lineHeight: 1.1, textAlign: isAr ? "right" : "left", direction: isAr ? "rtl" : "ltr", margin: "0px -25px 16px 4px" }}>
-                {isAr ? "من نحن" : "ABOUT US"}
-              </h2>
-              <div style={{ maxHeight: "360px", overflowY: "auto", paddingRight: isAr ? 0 : 12, paddingLeft: isAr ? 12 : 0, height: "317px", width: "947px" }}>
-                <p style={{ fontSize: "16px", lineHeight: 1.8, color: "var(--fg-mute)", margin: 0, textAlign: isAr ? "right" : "left", direction: isAr ? "rtl" : "ltr", padding: "0px 12px 0px 0px", height: "241px" }}>
-                  {isAr ? arText : enText}
-                </p>
-              </div>
+          {/* Fixed-height text container — both versions live here always */}
+          <div style={{ display: "flex", flexDirection: "column", flex: "1 1 400px", minWidth: 0, gap: "21px", padding: "0px 5px 0px 0px", justifyContent: "flex-start" }}>
+            {/* Both language versions share the same CSS grid cell.
+                 The grid sizes to the tallest child — no height shift ever. */}
+            <div style={{ display: "grid" }}>
+              {renderContent(true)}
+              {renderContent(false)}
             </div>
           </div>
         </div>
@@ -629,7 +682,7 @@ function VisionMission() {
 
   // Manual nav only — no auto-advance
   function navigate() {
-    setShowAr((v) => !v);
+    setShowAr(v => !v);
   }
 
   // Both videos pre-roll together — crossfade opacity only, zero gap
@@ -642,9 +695,9 @@ function VisionMission() {
       if (entry.isIntersecting && !startedRef.current) {
         startedRef.current = true;
         // Start vid2 (loop) immediately at opacity 0 — no gap when vid1 ends
-        if (vid2Ref.current) {vid2Ref.current.currentTime = 0;vid2Ref.current.play().catch(() => {});}
+        if (vid2Ref.current) { vid2Ref.current.currentTime = 0; vid2Ref.current.play().catch(() => {}); }
         // Start vid1 (reveal) at opacity 1
-        if (vid1Ref.current) {vid1Ref.current.currentTime = 0;vid1Ref.current.play().catch(() => {});}
+        if (vid1Ref.current) { vid1Ref.current.currentTime = 0; vid1Ref.current.play().catch(() => {}); }
       }
     }, { threshold: 0.15 });
     observer.observe(section);
@@ -685,9 +738,8 @@ function VisionMission() {
   // Shared constants — identical for both layers so geometry never changes
   const vidBase = {
     position: "absolute", inset: 0,
-    width: "100%", height: "125%",
-    objectFit: "cover", objectPosition: "50% 30%", zIndex: 0,
-    transform: "translateY(calc(-18% - 10px))",
+    width: "100%", height: "100%",
+    objectFit: "cover", zIndex: 0,
     transition: "opacity 1.2s ease"
   };
 
@@ -695,9 +747,9 @@ function VisionMission() {
   const layerBase = {
     position: "absolute",
     top: 0, left: 0,
-    width: "100%", height: "100%",
+    width: "100%", height: "var(--vm-layer-height, 100%)",
     display: "flex",
-    flexDirection: "row",
+    flexDirection: "var(--vm-direction, row)",
     boxSizing: "border-box",
     overflow: "hidden",
     transform: "translateZ(0)",
@@ -708,15 +760,15 @@ function VisionMission() {
 
   // Cell — exactly half width, full height, content centered both axes
   const cellBase = {
-    width: "50%",
-    height: "100%",
+    width: "var(--vm-cell-width, 50%)",
+    height: "var(--vm-cell-height, 100%)",
     flexShrink: 0,
     display: "flex",
     flexDirection: "column",
     justifyContent: "center",
     alignItems: "center",
     textAlign: "center",
-    padding: "48px 48px",
+    padding: "var(--vm-cell-padding, 48px 48px)",
     boxSizing: "border-box"
   };
 
@@ -725,104 +777,125 @@ function VisionMission() {
 
   return (
     <section ref={sectionRef} id="vision" data-screen-label="08 Vision & Mission"
-    style={{ position: "relative", overflow: "hidden", background: "var(--bg-2)" }}>
+      style={{ position: "relative", overflow: "hidden", background: "var(--bg-2)", padding: "0", minHeight: 560 }}>
 
-      {/* Video 1 — always mounted */}
+      {/* Video 1 — full bleed across entire section */}
       <video ref={vid1Ref} src="assets/video1.mp4" muted playsInline preload="auto"
-      onEnded={handleVid1End}
-      style={{ ...vidBase, opacity: vid1Done ? 0 : 1, transition: "opacity 1.4s ease" }} />
+        onEnded={handleVid1End}
+        style={{
+          position: "absolute", inset: 0,
+          width: "100%", height: "125%",
+          objectFit: "cover", objectPosition: "50% 30%",
+          zIndex: 0,
+          transform: "translateY(calc(-18% - 10px))",
+          opacity: vid1Done ? 0 : 1,
+          transition: "opacity 1.4s ease"
+        }} />
 
-      {/* Video 2 — loops in background, pre-rolling at opacity 0 until vid1 ends */}
+      {/* Video 2 — loops full bleed */}
       <video ref={vid2Ref} src="assets/video2-loop.mp4" muted loop playsInline preload="auto"
-      style={{ ...vidBase, opacity: vid1Done ? 1 : 0, transition: "opacity 1.4s ease" }} />
+        style={{
+          position: "absolute", inset: 0,
+          width: "100%", height: "125%",
+          objectFit: "cover", objectPosition: "50% 30%",
+          zIndex: 0,
+          transform: "translateY(calc(-18% - 10px))",
+          opacity: vid1Done ? 1 : 0,
+          transition: "opacity 1.4s ease"
+        }} />
 
+      {/* Dim overlay — darkens video slightly, keeps text readable */}
+      <div style={{
+        position: "absolute", inset: 0, zIndex: 1,
+        background: "rgba(0,0,0,0.35)"
+      }} />
 
+      {/* Content wrap — text sits above videos */}
+      <div className="wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", height: 560 }}>
 
-      {/* Content — section pinned at 600px total height */}
-      <div className="wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", height: 600, overflow: "hidden", contain: "layout" }}>
-        {/* Header row */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 0 24px 0", flexShrink: 0 }}>
-          <div className="sec-tag" style={{ color: "rgba(255,255,255,0.5)" }}>08 · Strategic Posture</div>
-          {/* Language indicator + arrow controls */}
-          <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
-            {/* Left arrow */}
-            <button onClick={() => navigate(-1)} style={{
-              background: "none", border: "1px solid rgba(255,255,255,0.25)", borderRadius: "50%",
-              width: 34, height: 34, cursor: "pointer", color: "#fff", fontSize: 14,
-              display: "flex", alignItems: "center", justifyContent: "center",
-              transition: "border-color 0.3s, background 0.3s",
-              flexShrink: 0
-            }}
-            onMouseEnter={(e) => {e.currentTarget.style.background = "rgba(255,255,255,0.1)";e.currentTarget.style.borderColor = "var(--accent)";}}
-            onMouseLeave={(e) => {e.currentTarget.style.background = "none";e.currentTarget.style.borderColor = "rgba(255,255,255,0.25)";}}
-            aria-label="Previous">&#8592;</button>
+        {/* Text columns */}
 
-            {/* Lang dots */}
-            <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
-              <span style={{ width: 6, height: 6, borderRadius: "50%", background: showAr ? "var(--accent)" : "rgba(255,255,255,0.25)", transition: "background 0.8s" }}></span>
-              <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 9, color: "rgba(255,255,255,0.45)", letterSpacing: "0.2em", display: "inline-block", width: 20, textAlign: "center" }}>{showAr ? "AR" : "EN"}</span>
-              <span style={{ width: 6, height: 6, borderRadius: "50%", background: !showAr ? "var(--accent)" : "rgba(255,255,255,0.25)", transition: "background 0.8s" }}></span>
+            {/* Text columns — vertically centered inside remaining card space */}
+            <div style={{ position: "relative", flex: 1, overflow: "hidden", minHeight: 460 }}>
+
+              {/* AR layer */}
+              <div className={`vm-layer ${showAr ? "active" : ""}`} style={{
+                ...layerBase,
+                transform: showAr ? "translateX(0)" : "translateX(-100%)",
+                pointerEvents: showAr ? "auto" : "none",
+                fontFamily: "'Cairo','Noto Sans Arabic',sans-serif",
+                alignItems: "center"
+              }} dir="rtl">
+                <div style={cellBase}>
+                  <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{arC.visionLabel}</div>
+                  <h3 style={{ color: "#fff", margin: "0 0 16px", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{arC.visionTitle}</h3>
+                  <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.75, maxWidth: 420, textAlign: "justify", textAlignLast: "right", textJustify: "inter-word" }}>{arC.visionText}</p>
+                </div>
+                <div style={{ display: "var(--vm-divider-display, block)", width: "var(--vm-divider-width, 1px)", height: "var(--vm-divider-height, auto)", background: "rgba(255,255,255,0.12)", alignSelf: "stretch", flexShrink: 0, margin: "var(--vm-divider-margin, 40px 0)" }} />
+                <div style={cellBase}>
+                  <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{arC.missionLabel}</div>
+                  <h3 style={{ color: "#fff", margin: "0 0 16px", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{arC.missionTitle}</h3>
+                  <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.75, maxWidth: 420, textAlign: "justify", textAlignLast: "right", textJustify: "inter-word" }}>{arC.missionText}</p>
+                </div>
+              </div>
+
+              {/* EN layer */}
+              <div className={`vm-layer ${!showAr ? "active" : ""}`} style={{
+                ...layerBase,
+                transform: showAr ? "translateX(100%)" : "translateX(0)",
+                pointerEvents: showAr ? "none" : "auto",
+                alignItems: "center"
+              }} dir="ltr">
+                <div style={cellBase}>
+                  <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{enC.visionLabel}</div>
+                  <h3 style={{ color: "#fff", margin: "0 0 16px", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{enC.visionTitle}</h3>
+                  <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.75, maxWidth: 420, textAlign: "justify", textAlignLast: "left", textJustify: "inter-word" }}>{enC.visionText}</p>
+                </div>
+                <div style={{ display: "var(--vm-divider-display, block)", width: "var(--vm-divider-width, 1px)", height: "var(--vm-divider-height, auto)", background: "rgba(255,255,255,0.12)", alignSelf: "stretch", flexShrink: 0, margin: "var(--vm-divider-margin, 40px 0)" }} />
+                <div style={cellBase}>
+                  <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{enC.missionLabel}</div>
+                  <h3 style={{ color: "#fff", margin: "0 0 16px", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{enC.missionTitle}</h3>
+                  <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.75, maxWidth: 420, textAlign: "justify", textAlignLast: "left", textJustify: "inter-word" }}>{enC.missionText}</p>
+                </div>
+              </div>
+
+            </div>{/* end text columns */}
+            
+            {/* Footer row: nav controls */}
+            <div style={{ display: "flex", justifyContent: "center", alignItems: "center", padding: "0 32px 20px", flexShrink: 0 }}>
+              <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
+                {/* Left arrow */}
+                <button onClick={() => navigate(-1)} style={{
+                  background: "none", border: "1px solid rgba(255,255,255,0.25)", borderRadius: "50%",
+                  width: 34, height: 34, cursor: "pointer", color: "#fff", fontSize: 14,
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  transition: "border-color 0.3s, background 0.3s", flexShrink: 0
+                }}
+                onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.1)"; e.currentTarget.style.borderColor = "var(--accent)"; }}
+                onMouseLeave={e => { e.currentTarget.style.background = "none"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.25)"; }}
+                aria-label="Previous">&#8592;</button>
+
+                {/* Lang dots */}
+                <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
+                  <span style={{ width: 6, height: 6, borderRadius: "50%", background: showAr ? "var(--accent)" : "rgba(255,255,255,0.25)", transition: "background 0.8s" }}></span>
+                  <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 9, color: "rgba(255,255,255,0.45)", letterSpacing: "0.2em", display: "inline-block", width: 20, textAlign: "center" }}>{showAr ? "AR" : "EN"}</span>
+                  <span style={{ width: 6, height: 6, borderRadius: "50%", background: !showAr ? "var(--accent)" : "rgba(255,255,255,0.25)", transition: "background 0.8s" }}></span>
+                </div>
+
+                {/* Right arrow */}
+                <button onClick={() => navigate(1)} style={{
+                  background: "none", border: "1px solid rgba(255,255,255,0.25)", borderRadius: "50%",
+                  width: 34, height: 34, cursor: "pointer", color: "#fff", fontSize: 14,
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  transition: "border-color 0.3s, background 0.3s", flexShrink: 0
+                }}
+                onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.1)"; e.currentTarget.style.borderColor = "var(--accent)"; }}
+                onMouseLeave={e => { e.currentTarget.style.background = "none"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.25)"; }}
+                aria-label="Next">&#8594;</button>
+              </div>
             </div>
 
-            {/* Right arrow */}
-            <button onClick={() => navigate(1)} style={{
-              background: "none", border: "1px solid rgba(255,255,255,0.25)", borderRadius: "50%",
-              width: 34, height: 34, cursor: "pointer", color: "#fff", fontSize: 14,
-              display: "flex", alignItems: "center", justifyContent: "center",
-              transition: "border-color 0.3s, background 0.3s",
-              flexShrink: 0
-            }}
-            onMouseEnter={(e) => {e.currentTarget.style.background = "rgba(255,255,255,0.1)";e.currentTarget.style.borderColor = "var(--accent)";}}
-            onMouseLeave={(e) => {e.currentTarget.style.background = "none";e.currentTarget.style.borderColor = "rgba(255,255,255,0.25)";}}
-            aria-label="Next">&#8594;</button>
-          </div>
-        </div>
-
-        {/* Card container — consumes remaining space, fixed 480px */}
-        <div style={{
-          position: "relative",
-          flex: 1,
-          height: 480,
-          overflow: "hidden",
-          boxSizing: "border-box",
-          transform: "translateZ(0)"
-        }}>
-
-          {/* AR layer */}
-          <div style={{ ...layerBase, transform: showAr ? "translateX(0)" : "translateX(-100%)", pointerEvents: showAr ? "auto" : "none",
-            fontFamily: "'Cairo','Noto Sans Arabic',sans-serif" }} dir="rtl">
-            <div style={cellBase}>
-              <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{arC.visionLabel}</div>
-              <h3 style={{ color: "#fff", margin: "0 0 16px", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{arC.visionTitle}</h3>
-              <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "14px", lineHeight: 1.75, maxWidth: 420 }}>{arC.visionText}</p>
-            </div>
-            {/* Divider line */}
-            <div style={{ width: 1, height: "60%", background: "rgba(255,255,255,0.12)", alignSelf: "center", flexShrink: 0 }} />
-            <div style={cellBase}>
-              <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{arC.missionLabel}</div>
-              <h3 style={{ color: "#fff", margin: "0 0 16px", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{arC.missionTitle}</h3>
-              <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "14px", lineHeight: 1.75, maxWidth: 420 }}>{arC.missionText}</p>
-            </div>
-          </div>
-
-          {/* EN layer */}
-          <div style={{ ...layerBase, transform: showAr ? "translateX(100%)" : "translateX(0)", pointerEvents: showAr ? "none" : "auto" }} dir="ltr">
-            <div style={cellBase}>
-              <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{enC.visionLabel}</div>
-              <h3 style={{ color: "#fff", margin: "0 0 16px", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{enC.visionTitle}</h3>
-              <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "14px", lineHeight: 1.75, maxWidth: 420 }}>{enC.visionText}</p>
-            </div>
-            {/* Divider line */}
-            <div style={{ width: 1, height: "60%", background: "rgba(255,255,255,0.12)", alignSelf: "center", flexShrink: 0 }} />
-            <div style={cellBase}>
-              <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{enC.missionLabel}</div>
-              <h3 style={{ color: "#fff", margin: "0 0 16px", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{enC.missionTitle}</h3>
-              <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "14px", lineHeight: 1.75, maxWidth: 420 }}>{enC.missionText}</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
+      </div>{/* end wrap */}
     </section>);
 
 }
@@ -847,11 +920,8 @@ function Contact() {
     "نعيش في عالم متسارع ذي آفاق ممتدة، ومستقبلنا بات يعتمد على التكنولوجيا المتقدمة أكثر من أي وقت مضى، وهذا الأمر يحفز نشوء فكر جديدٍ في الأعمال والشراكات، لذلك في شركة وولف سبان نلتزم بدعم قطاع الدفاع والأمن في دولة الإمارات العربية المتحدة عبر توفير منتجات معتمدة وخدمات جديرة بالثقة وشراكات قوية. هدفنا هو ربط كبرى شركات التصنيع العالمية بالجهات الحكومية والعسكرية لضمان حصولها على حلول عالية الجودة تلبي احتياجاتها التشغيلية.",
     "نؤمن بأن النجاح يُبنى على الثقة والنزاهة والعلاقات طويلة الأمد. ولذلك، نعمل عن كثب مع شركائنا وعملائنا لتقديم أفضل التقنيات والخدمات، لا سيما في مجال الدفاع ضد الأسلحة الكيميائية والبيولوجية والإشعاعية والنووية، وغيرها من حلول الأمن المتخصصة.",
     "مع استمرار نمو شركتنا، نبقى ملتزمين بالتميز والاحترافية وإرضاء العملاء. ونفخر بمساهمتنا في تعزيز أمن وسلامة دولة الإمارات العربية المتحدة عبر دعم قطاعات الدفاع وإنفاذ القانون والاستجابة للطوارئ.",
-    "أود أن أتقدم بالشكر لعملائنا وشركائنا وفريقنا المتفاني على ثقتهم ودعمهم المستمر. معًا، سنواصل بناء شراكات قوية وخلق مستقبل أكثر أمانًا واستقرارًا.",
+    "أود أن أتقدم بالشكر لعملائنا وشركائنا وفريقنا المتفاني على ثقتهم ودعمهم المستمر. معًا، سنواصل بناء شراكات قوية وخلق مستقبل أكثر أمانًا\u00A0واستقرارًا.",
     "نشكركم على زيارة موقعنا الإلكتروني، ونتطلع إلى العمل معكم."],
-
-    sigRole: "رئيس مجلس الإدارة والمدير الإداري",
-    sigName: "خالد محمد بن خالد الظاهري",
     dir: "rtl",
     font: "'Cairo', 'Noto Sans Arabic', sans-serif"
   };
@@ -864,65 +934,70 @@ function Contact() {
     "As our company continues to grow, we remain focused on excellence, professionalism, and customer satisfaction. We are proud to contribute to the safety, preparedness, and security of the UAE by supporting its defense, law enforcement, and emergency response sectors.",
     "I would like to thank our clients, partners, and dedicated team for their continued trust and support. Together, we will continue to build strong partnerships and create a safer and more secure future.",
     "Thank you for visiting our website, and we look forward to working with you."],
-
-    sigRole: "Chairman & Managing Director",
-    sigName: "Khaled Mohamed Bin Khaled Aldhaheri",
     dir: "ltr",
     font: "inherit"
   };
 
-  const c = lang === "ar" ? arContent : enContent;
 
-  const fadeStyle = {
-    transition: "opacity 0.6s ease",
-    opacity: visible ? 1 : 0
-  };
+  const renderLang = (c, isActive) => (
+    <div style={{
+      transition: "opacity 0.6s ease",
+      opacity: isActive && visible ? 1 : 0,
+      visibility: isActive ? "visible" : "hidden",
+      gridArea: "1 / 1",
+      width: "100%",
+      pointerEvents: isActive ? "auto" : "none",
+    }} dir={c.dir}>
+      <h2 style={{
+        fontSize: "clamp(26px, 3vw, 38px)",
+        fontWeight: 700,
+        color: "#0a0a0a",
+        lineHeight: 1.4,
+        fontFamily: c.font,
+        textAlign: "center", margin: "12px 0px 12px"
+      }}>{c.heading}</h2>
+      <div style={{ width: 48, height: 2, background: "var(--accent)", margin: "0 auto 16px" }}></div>
+      <div style={{ width: "100%", padding: "0" }}>
+        {c.paras.map((para, i) =>
+        <p key={i} style={{
+          lineHeight: 1.8,
+          color: "rgba(10,10,10,0.75)",
+          fontFamily: c.font,
+          fontSize: 15,
+          maxWidth: "100%",
+          margin: "0 0 8px",
+          textAlign: "justify"
+        }}>{para}</p>
+        )}
+      </div>
+    </div>
+  );
 
   return (
-    <section id="contact" data-screen-label="09 Chairman" style={{ background: "#ffffff", color: "#0a0a0a", padding: "41px 0px 55px", borderTop: "none" }}>
-      <div style={{ maxWidth: "100%", margin: "0 auto", padding: "0", textAlign: "center" }}>
+    <section id="contact" data-screen-label="09 Chairman" style={{ position: "relative", background: "#ffffff", color: "#0a0a0a", borderTop: "none", overflow: "hidden" }}>
+      {/* UAE Flag watermark background */}
+      <div style={{
+        position: "absolute",
+        inset: 0,
+        backgroundImage: "url('assets/uae-flag.webp')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        opacity: 0.12, // Subtle watermark to keep text highly readable
+        zIndex: 0,
+        pointerEvents: "none"
+      }} />
+      <div style={{ position: "relative", zIndex: 1, maxWidth: "860px", margin: "0 auto", padding: "0", textAlign: "center" }}>
 
-{/* Section tag + lang dots */}
-        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 16, marginBottom: 20, margin: "1px 0px 20px" }}>
-          <div style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 10, color: "var(--accent)", letterSpacing: "0.28em", textTransform: "uppercase" }}>09 · CHAIRMAN'S MESSAGE</div>
-          <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
-            <span style={{ width: 6, height: 6, borderRadius: "50%", background: lang === "ar" ? "var(--accent)" : "rgba(0,0,0,0.2)", transition: "background 0.6s" }}></span>
-            <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 9, color: "rgba(0,0,0,0.4)", letterSpacing: "0.2em" }}>{lang.toUpperCase()}</span>
-            <span style={{ width: 6, height: 6, borderRadius: "50%", background: lang === "en" ? "var(--accent)" : "rgba(0,0,0,0.2)", transition: "background 0.6s" }}></span>
-          </div>
-        </div>
 
-        {/* Animated content */}
-        <div style={fadeStyle} dir={c.dir}>
-          <h2 style={{
-            fontSize: "clamp(26px, 3vw, 38px)",
-            fontWeight: 700,
-            color: "#0a0a0a",
-            marginBottom: 40,
-            lineHeight: 1.4,
-            fontFamily: c.font,
-            textAlign: "center", margin: "20px 0px 40px"
-          }}>{c.heading}</h2>
 
-          <div style={{ width: 48, height: 2, background: "var(--accent)", margin: "-16px 768px 32px" }}></div>
-
-          <div style={{ textAlign: "center", width: "100%", padding: "0 24px" }}>
-            {c.paras.map((para, i) =>
-            <p key={i} style={{
-              lineHeight: 2,
-              color: "rgba(10,10,10,0.75)",
-              fontFamily: c.font,
-              fontSize: 16,
-              maxWidth: "100%",
-              margin: "0 auto 16px", width: "1541px"
-            }}>{para}</p>
-            )}
-          </div>
-
-          <div style={{ marginTop: 40, paddingTop: 28, borderTop: "1px solid rgba(0,0,0,0.12)", textAlign: "center" }}>
-            <div style={{ color: "rgba(0,0,0,0.45)", fontSize: 13, marginBottom: 8, fontFamily: c.font }}>{c.sigRole}</div>
-            <div style={{ fontSize: 20, fontWeight: 700, color: "var(--accent)", fontFamily: c.font }}>{c.sigName}</div>
-          </div>
+        {/* Both language versions share the same CSS grid cell (grid-area: 1/1).
+             The grid wrapper auto-sizes to the tallest child at all times.
+             The inactive version is invisible but still occupies full grid row height.
+             This guarantees zero height shift when switching languages. */}
+        <div style={{ display: "grid" }}>
+          {renderLang(arContent, lang === "ar")}
+          {renderLang(enContent, lang === "en")}
         </div>
 
       </div>
@@ -931,6 +1006,250 @@ function Contact() {
 }
 
 /* simplified UAE-region map */
+/* ── EXHIBITIONS CAROUSEL ── */
+function Exhibitions() {
+  const trackRef   = useRef(null);
+  const wrapperRef = useRef(null);   // native touch target
+  const animRef    = useRef(null);
+  const momentumRef = useRef(null);
+  const isDragging = useRef(false);
+  const posRef     = useRef(0);
+  const SPEED      = 0.55;
+
+  // Mouse-drag refs
+  const [hovIdx, setHovIdx] = React.useState(null);
+  const dragStartX    = useRef(0);
+  const dragStartScroll = useRef(0);
+
+  // Touch-drag refs
+  const touchStartX   = useRef(0);
+  const touchStartY   = useRef(0);
+  const touchStartPos = useRef(0);
+  const touchLastX    = useRef(0);
+  const touchVel      = useRef(0);
+  const lastTouchTime = useRef(0);
+  const lockAxis      = useRef(null); // "h" | "v" | null — locked after first 8px
+
+  const ITEMS = [
+    { abbr: "IDEX",       name: "International Defence Exhibition and Conference",          date: "FEB 2025", location: "ABU DHABI, UAE", photo: "uploads/IDEX_exhibition_1.jpg",                      logo: "uploads/IDEX_logo.png" },
+    { abbr: "IDEX",       name: "International Defence Exhibition and Conference",          date: "FEB 2023", location: "ABU DHABI, UAE", photo: "uploads/IDEX_exhibition_2.jpg",                      logo: "uploads/IDEX_logo.png" },
+    { abbr: "IDEX",       name: "International Defence Exhibition and Conference",          date: "FEB 2021", location: "ABU DHABI, UAE", photo: "uploads/IDEX_exhibition_3.jpg",                      logo: "uploads/IDEX_logo.png" },
+    { abbr: "EUROSATORY", name: "Eurosatory",                                              date: "JUN 2026", location: "PARIS, FRANCE",  photo: "uploads/Eurosatory_exhibition_3-b8887955.jpg",      logo: "uploads/Eurosatory_logo.png" },
+    { abbr: "EUROSATORY", name: "Eurosatory",                                              date: "JUN 2024", location: "PARIS, FRANCE",  photo: "uploads/Eurosatory_exhibition_2.jpg",               logo: "uploads/Eurosatory_logo.png" },
+    { abbr: "DSEI",       name: "Defence and Security Equipment International",             date: "SEP 2025", location: "EXCEL LONDON",   photo: "uploads/DSEI_exhibition_1.jpg",                     logo: "uploads/DSEI_logo.png" },
+    { abbr: "DSEI",       name: "Defence and Security Equipment International",             date: "SEP 2023", location: "EXCEL LONDON",   photo: "uploads/DSEI_exhibition_2.jpg",                     logo: "uploads/DSEI_logo.png" },
+    { abbr: "DSEI",       name: "Defence and Security Equipment International",             date: "MAR 2023", location: "CHIBA, JAPAN",   photo: "uploads/International%20(DSEI).jpg",                logo: "uploads/DSEI_logo.png" },
+    { abbr: "ISNR",       name: "Intl. Exhibition for National Security & Resilience",      date: "MAY 2024", location: "ABU DHABI, UAE", photo: "uploads/ISNR1.jpg",                                  logo: "uploads/ISNR_logo.png" },
+    { abbr: "ISNR",       name: "Intl. Exhibition for National Security & Resilience",      date: "OCT 2022", location: "ABU DHABI, UAE", photo: "uploads/ISNR2.jpg",                                  logo: "uploads/ISNR_logo.png" },
+    { abbr: "ADIPEC",     name: "Abu Dhabi Intl. Petroleum Exhibition & Conference",        date: "OCT 2023", location: "ABU DHABI, UAE", photo: "uploads/ADIPEC_exhibition_1.jpg",                   logo: "uploads/ADIPEC_logo.jpg" },
+    { abbr: "ADIPEC",     name: "Abu Dhabi Intl. Petroleum Exhibition & Conference",        date: "OCT 2022", location: "ABU DHABI, UAE", photo: "uploads/ADIPEC_exhibition_2.jpg",                   logo: "uploads/ADIPEC_logo.jpg" },
+    { abbr: "ARABLAB",    name: "ARABLAB LIVE",                                             date: "OCT 2022", location: "DUBAI, UAE",     photo: "uploads/ARABLAB_exhibition_1.jpg",                  logo: "uploads/ARABLAB_logo.png" },
+    { abbr: "INTERSEC",   name: "INTERSEC",                                                date: "JAN 2023", location: "DUBAI, UAE",     photo: "uploads/Intersec_exhibition_1.jpg",                 logo: "uploads/INTERSEC.jpg" },
+    { abbr: "UMEX",       name: "Unmanned Systems Simulation Training (UMEX – SIMTEX)",    date: "FEB 2022", location: "ABU DHABI, UAE", photo: "uploads/TRAINING%20(UMEX%20-%20SIMTEX).png",        logo: "uploads/UMEX_logo.png" },
+  ];
+
+  const allItems = [...ITEMS, ...ITEMS];
+
+  /* ── Auto-scroll animation loop ── */
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    function tick() {
+      if (!isDragging.current) {
+        posRef.current += SPEED;
+        const half = track.scrollWidth / 2;
+        if (posRef.current >= half) posRef.current -= half;
+        track.style.transform = `translateX(${-posRef.current}px)`;
+      }
+      animRef.current = requestAnimationFrame(tick);
+    }
+    animRef.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(animRef.current);
+  }, []);
+
+  /* ── Native touch listeners — { passive: false } so we can call preventDefault ── */
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el) return;
+
+    function handleTouchStart(e) {
+      cancelAnimationFrame(momentumRef.current);
+      isDragging.current  = true;
+      lockAxis.current    = null;
+      const t = e.touches[0];
+      touchStartX.current   = t.clientX;
+      touchStartY.current   = t.clientY;
+      touchLastX.current    = t.clientX;
+      touchStartPos.current = posRef.current;
+      touchVel.current      = 0;
+      lastTouchTime.current = Date.now();
+    }
+
+    function handleTouchMove(e) {
+      if (!isDragging.current || !trackRef.current) return;
+      const t  = e.touches[0];
+      const dx = t.clientX - touchStartX.current;   // +ve = finger moved right
+      const dy = t.clientY - touchStartY.current;
+
+      // Lock axis after first 8px of movement
+      if (!lockAxis.current && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+        lockAxis.current = Math.abs(dx) >= Math.abs(dy) ? "h" : "v";
+      }
+
+      // Vertical swipe → let page scroll normally
+      if (lockAxis.current !== "h") return;
+
+      // Horizontal swipe → block page scroll, move carousel
+      e.preventDefault();
+
+      const half = trackRef.current.scrollWidth / 2;
+      let p = touchStartPos.current - dx; // finger right → p decreases → track moves right
+      if (p < 0) p += half;
+      if (p >= half) p -= half;
+      posRef.current = p;
+      trackRef.current.style.transform = `translateX(${-p}px)`;
+
+      // Capture velocity for momentum glide on release
+      const now = Date.now();
+      const dt  = Math.max(now - lastTouchTime.current, 1);
+      touchVel.current      = -(t.clientX - touchLastX.current) / dt * 16; // px/frame
+      touchLastX.current    = t.clientX;
+      lastTouchTime.current = now;
+    }
+
+    function handleTouchEnd() {
+      isDragging.current = false;
+      lockAxis.current   = null;
+      // Momentum glide: decelerates until < 0.3 px/frame
+      let vel = touchVel.current;
+      function glide() {
+        if (Math.abs(vel) < 0.3 || !trackRef.current) return;
+        vel *= 0.91;
+        const half = trackRef.current.scrollWidth / 2;
+        let p = posRef.current + vel;
+        if (p < 0) p += half;
+        if (p >= half) p -= half;
+        posRef.current = p;
+        trackRef.current.style.transform = `translateX(${-p}px)`;
+        momentumRef.current = requestAnimationFrame(glide);
+      }
+      momentumRef.current = requestAnimationFrame(glide);
+    }
+
+    el.addEventListener("touchstart",  handleTouchStart, { passive: true  });
+    el.addEventListener("touchmove",   handleTouchMove,  { passive: false }); // non-passive to call preventDefault
+    el.addEventListener("touchend",    handleTouchEnd,   { passive: true  });
+    el.addEventListener("touchcancel", handleTouchEnd,   { passive: true  });
+
+    return () => {
+      el.removeEventListener("touchstart",  handleTouchStart);
+      el.removeEventListener("touchmove",   handleTouchMove);
+      el.removeEventListener("touchend",    handleTouchEnd);
+      el.removeEventListener("touchcancel", handleTouchEnd);
+      cancelAnimationFrame(momentumRef.current);
+    };
+  }, []);
+
+  /* ── Mouse drag (desktop) ── */
+  const onMouseDown = (e) => {
+    cancelAnimationFrame(momentumRef.current);
+    isDragging.current      = true;
+    dragStartX.current      = e.clientX;
+    dragStartScroll.current = posRef.current;
+  };
+  const onMouseMove = (e) => {
+    if (!isDragging.current) return;
+    const dx   = dragStartX.current - e.clientX;
+    const half = trackRef.current.scrollWidth / 2;
+    let p = dragStartScroll.current + dx;
+    if (p < 0) p += half;
+    if (p >= half) p -= half;
+    posRef.current = p;
+    trackRef.current.style.transform = `translateX(${-p}px)`;
+  };
+  const onMouseUp = () => { isDragging.current = false; };
+
+  return (
+    <section id="exhibitions" data-screen-label="09 Exhibitions"
+      style={{ background: "#F6F7F8", overflow: "hidden", marginBottom: 0 }}>
+      <div className="wrap" style={{ marginBottom: 44 }}>
+        <div className="sec-tag" style={{ color: "rgba(0,0,0,0.4)", marginBottom: 12 }}>Previous Events</div>
+        <h2 style={{ fontFamily: "Bebas Neue, sans-serif", fontSize: "clamp(38px, 5vw, 68px)",
+          color: "#111", margin: "4px 0 0", letterSpacing: "0.03em", lineHeight: 1 }}>
+          EXHIBITIONS &amp; EVENTS
+        </h2>
+      </div>
+
+      {/* Touch events handled by native listeners (passive:false) in useEffect above.
+          Mouse events handled via React props below. */}
+      <div
+        ref={wrapperRef}
+        style={{
+          overflow: "hidden", cursor: "grab", userSelect: "none", padding: "4px 0 8px",
+          WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)",
+          maskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)"
+        }}
+        onMouseDown={onMouseDown} onMouseMove={onMouseMove}
+        onMouseUp={onMouseUp}   onMouseLeave={onMouseUp}>
+        <div ref={trackRef}
+          style={{ display: "flex", gap: "24px", width: "max-content", willChange: "transform", padding: "8px 4px 24px" }}>
+          {allItems.map((item, i) => (
+            <div key={i}
+              onMouseEnter={() => setHovIdx(i)}
+              onMouseLeave={() => setHovIdx(null)}
+              style={{
+                width: 320, height: 280, flexShrink: 0,
+                background: "#fff",
+                borderRadius: 18,
+                overflow: "hidden",
+                position: "relative",
+                boxShadow: hovIdx === i
+                  ? "0 8px 32px rgba(0,0,0,0.13)"
+                  : "0 4px 20px rgba(0,0,0,0.06)",
+                transform: hovIdx === i ? "translateY(-4px)" : "translateY(0)",
+                transition: "box-shadow 300ms ease, transform 300ms ease",
+                cursor: "grab"
+              }}>
+              {/* Photo — rounded top only */}
+              <div style={{ height: 190, overflow: "hidden", borderRadius: "18px 18px 0 0" }}>
+                <div style={{
+                  height: "100%",
+                  backgroundImage: `url('${item.photo}')`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  transform: hovIdx === i ? "scale(1.05)" : "scale(1)",
+                  transition: "transform 300ms ease"
+                }} />
+              </div>
+              {/* Info strip */}
+              <div style={{
+                padding: "13px 18px 14px",
+                background: "#fff",
+                display: "flex", flexDirection: "column", gap: 5
+              }}>
+                <div style={{
+                  fontSize: 11, fontWeight: 500,
+                  color: "rgba(0,0,0,0.35)",
+                  letterSpacing: "0.03em",
+                  fontFamily: "Inter, Manrope, system-ui, sans-serif"
+                }}>{item.date} &middot; {item.location}</div>
+                <img src={item.logo} alt={item.abbr}
+                  style={{ height: 24, maxWidth: 130, objectFit: "contain", objectPosition: "left center", display: "block" }} />
+                <div style={{
+                  fontSize: 13, fontWeight: 600,
+                  color: "#214E43",
+                  lineHeight: 1.3,
+                  fontFamily: "Inter, Manrope, system-ui, sans-serif",
+                  whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis"
+                }}>{item.name}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>);
+}
+
 function SVGMap() {
   return (
     <svg viewBox="0 0 600 450" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"
@@ -994,12 +1313,12 @@ function Footer() {
   return (
     <footer className="foot" id="footer">
       <div className="foot-grid">
-        <div style={{ maxWidth: 265 }}>
-          <div className="brand" style={{ display: "flex", alignItems: "center", marginBottom: 18 }}>
-            <img src="assets/wolfsbane-logo-new.png" alt="WolfSbane — Military Equipment"
-            style={{ width: "100%", height: "auto", display: "block", objectFit: "contain", mixBlendMode: "screen" }} />
+        <div style={{ display: "inline-block", verticalAlign: "top", maxWidth: 265 }}>
+          <div className="brand" style={{ marginBottom: 18 }}>
+            <img src="assets/wolfsbane-logo-new.png" alt="WolfSbane"
+            style={{ width: "100%", height: "auto", display: "block", objectFit: "contain", mixBlendMode: "screen", marginLeft: -7 }} />
           </div>
-          <p style={{ color: "var(--fg-mute)", fontSize: 14, lineHeight: 1.6, textAlign: "left" }}>
+          <p style={{ color: "var(--fg-mute)", fontSize: 13, lineHeight: 1.6, width: "100%", margin: 0, textAlign: "left", wordBreak: "break-word" }}>
             UAE-based defense equipment supplier. Tactical, CBRN, communication,
             and military support equipment for those who operate at the edge.
           </p>
@@ -1012,15 +1331,15 @@ function Footer() {
             <li><a href="#capabilities">Tactical Equipment</a></li>
             <li><a href="#capabilities">Communication Systems</a></li>
             <li><a href="#capabilities">Field Engineering</a></li>
-            <li><a href="#capabilities">Tents & Shelters</a></li>
+            <li><a href="#capabilities">Tents &amp; Shelters</a></li>
           </ul>
         </div>
         <div>
           <h4>Quick Links</h4>
           <ul>
             <li><a href="#about">About</a></li>
-            <li><a href="#why">Why Wolfsbane</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="Why Choose Us.html">Why WolfSbane</a></li>
+            <li><a href="#footer">Contact</a></li>
           </ul>
         </div>
         <div>
@@ -1031,27 +1350,28 @@ function Footer() {
             <li>+971 2 677 9991</li>
           </ul>
           <a href="https://maps.app.goo.gl/2Ug5XCJnb61bKFUJA" target="_blank" rel="noopener noreferrer"
-          style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 14,
-            fontSize: 11, fontFamily: "JetBrains Mono, monospace", letterSpacing: "0.1em",
-            color: "var(--accent)", textDecoration: "none", opacity: 0.85,
-            transition: "opacity 0.2s" }}
-          onMouseEnter={(e) => e.currentTarget.style.opacity = 1}
-          onMouseLeave={(e) => e.currentTarget.style.opacity = 0.85}>
+            style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 14,
+              fontSize: 11, fontFamily: "JetBrains Mono, monospace", letterSpacing: "0.1em",
+              color: "var(--accent)", textDecoration: "none", opacity: 0.85,
+              transition: "opacity 0.2s" }}
+            onMouseEnter={e => e.currentTarget.style.opacity = 1}
+            onMouseLeave={e => e.currentTarget.style.opacity = 0.85}>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-              <circle cx="12" cy="9" r="2.5" />
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+              <circle cx="12" cy="9" r="2.5"/>
             </svg>
             VIEW ON MAP
           </a>
-          {/* Embedded map */}
-          <div className="foot-map">
+        </div>
+        <div>
+          <div className="foot-map" style={{ marginTop: 0, width: "100%", height: 120 }}>
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3631.234567890123!2d54.38602!3d24.46349!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDI3JzQ4LjYiTiA1NMKwMjMnMDkuOSJF!5e0!3m2!1sen!2sae!4v1700000000000"
+              src="https://maps.google.com/maps?q=24.46349,54.38602&z=15&output=embed"
               allowFullScreen={false}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Wolfsbane HQ Location" />
-            
+              title="Wolfsbane HQ Location"
+            />
           </div>
         </div>
       </div>
@@ -1060,7 +1380,6 @@ function Footer() {
         <span>BUILD 24.05 · UAE</span>
       </div>
     </footer>);
-
 }
 
 /* ============================================================ */
@@ -1141,6 +1460,8 @@ function useHashRoute() {
     const h = window.location.hash || "";
     const productMatch = h.match(/#product=(.+)/);
     if (productMatch) return { kind: "product", code: decodeURIComponent(productMatch[1]) };
+    const catalogMatch = h.match(/#catalog=(.+)/);
+    if (catalogMatch) return { kind: "catalog", name: decodeURIComponent(catalogMatch[1]) };
     if (h === "#suppliers") return { kind: "suppliers" };
     return { kind: "home" };
   };
@@ -1670,7 +1991,7 @@ function Suppliers() {
 
                 <p style={{
                 marginTop: 14, marginBottom: 18,
-                color: "#5A6068", fontSize: 13.5, lineHeight: 1.55,
+                color: "#5A6068", fontSize: 13, lineHeight: 1.55,
                 flex: 1
               }}>{s.role}</p>
 
@@ -1749,6 +2070,101 @@ function Suppliers() {
 }
 
 /* ============================================================ */
+/* Supplier Catalog                                              */
+/* ============================================================ */
+
+function ProductDetailsModal({ product, onClose }) {
+  if (!product) return null;
+  return (
+    <div style={{
+      position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
+      backgroundColor: "rgba(0,0,0,0.8)", zIndex: 9999,
+      display: "flex", justifyContent: "center", alignItems: "center",
+      padding: 24, backdropFilter: "blur(4px)"
+    }} onClick={onClose}>
+      <div style={{
+        backgroundColor: "#111214", border: "1px solid #30343D",
+        borderRadius: 8, maxWidth: 600, width: "100%", padding: 24,
+        position: "relative"
+      }} onClick={e => e.stopPropagation()}>
+        <button onClick={onClose} style={{
+          position: "absolute", top: 12, right: 12,
+          background: "none", border: "none", color: "#9097A0",
+          fontSize: 24, cursor: "pointer"
+        }}>×</button>
+        <div style={{ textAlign: "center", marginBottom: 20 }}>
+          <img src={product.image} alt={product.name} style={{
+            maxWidth: "100%", maxHeight: 300, objectFit: "contain", borderRadius: 4
+          }} />
+        </div>
+        <h3 style={{
+          fontFamily: "Bebas Neue, sans-serif", fontSize: 28, color: "white", margin: "0 0 12px 0", letterSpacing: "0.02em"
+        }}>{product.name}</h3>
+        <p style={{
+          color: "#A0A7B0", fontSize: 14, lineHeight: 1.6, margin: 0
+        }}>{product.description}</p>
+      </div>
+    </div>
+  );
+}
+
+function SupplierCatalog({ name }) {
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  
+  const products = name === "FAST-ACT" ? FAST_ACT_PRODUCTS : [];
+  const logo = name === "FAST-ACT" ? "assets/suppliers/fastact-logo-new.png" : null;
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
+
+  return (
+    <main style={{ backgroundColor: "#0B0B0D", minHeight: "100vh", padding: "120px 24px 60px" }}>
+      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 48 }}>
+          <div>
+            <a href="#suppliers" className="btn" style={{ marginBottom: 24, display: "inline-flex" }}>
+              ← Back to Directory
+            </a>
+            <h1 className="display" style={{ color: "white", fontSize: "clamp(32px, 4vw, 56px)", margin: 0 }}>
+              {name} Catalog
+            </h1>
+          </div>
+          {logo && <img src={logo} alt={name} style={{ height: 60, objectFit: "contain", backgroundColor: "black", padding: 8, borderRadius: 8 }} />}
+        </div>
+        
+        {products.length === 0 ? (
+          <p style={{ color: "#9097A0" }}>No products found for this catalog.</p>
+        ) : (
+          <div style={{
+            display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 24
+          }}>
+            {products.map(p => (
+              <div key={p.id} onClick={() => setSelectedProduct(p)} style={{
+                backgroundColor: "#16181A", border: "1px solid #30343D", borderRadius: 8,
+                overflow: "hidden", cursor: "pointer", transition: "transform 0.2s, borderColor 0.2s"
+              }}
+              onMouseEnter={e => e.currentTarget.style.borderColor = "var(--accent)"}
+              onMouseLeave={e => e.currentTarget.style.borderColor = "#30343D"}>
+                <div style={{ height: 200, backgroundColor: "#111214", padding: 16, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <img src={p.image} alt={p.name} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }} />
+                </div>
+                <div style={{ padding: 16 }}>
+                  <h4 style={{
+                    fontFamily: "Bebas Neue, sans-serif", fontSize: 20, color: "white", margin: 0, letterSpacing: "0.02em"
+                  }}>{p.name}</h4>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+      <ProductDetailsModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
+    </main>
+  );
+}
+
+/* ============================================================ */
 /* App                                                           */
 /* ============================================================ */
 
@@ -1802,6 +2218,16 @@ function App() {
     window.scrollTo({ top, behavior: "smooth" });
   };
 
+  if (route.kind === "catalog") {
+    return (
+      <>
+        <Nav active={"suppliers"} onJump={onJump} />
+        <SupplierCatalog name={route.name} />
+        <Footer />
+        <WBTweaks onHeroVariantChange={setHeroVariant} />
+      </>);
+  }
+
   if (route.kind === "product") {
     return (
       <>
@@ -1833,6 +2259,7 @@ function App() {
       <About />
       <VisionMission />
       <Contact />
+      <Exhibitions />
       <Footer />
       <WBTweaks onHeroVariantChange={setHeroVariant} />
     </>);

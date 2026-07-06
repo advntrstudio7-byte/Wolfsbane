@@ -1,6 +1,30 @@
 /* global React, ReactDOM */
 const { useEffect, useState, useRef } = React;
 
+const FAST_ACT_PRODUCTS = [
+  { id: 'Ambulance Kit', name: 'Ambulance Kit', image: 'assets/suppliers/fastact/Ambulance Kit.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Bulk Pail', name: 'Bulk Pail', image: 'assets/suppliers/fastact/Bulk Pail.jpeg', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Civilian Humanitarian Kit (CHK)', name: 'Civilian Humanitarian Kit (CHK)', image: 'assets/suppliers/fastact/Civilian Humanitarian Kit (CHK).png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Decon Mitt', name: 'Decon Mitt', image: 'assets/suppliers/fastact/Decon Mitt.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Decon Powder', name: 'Decon Powder', image: 'assets/suppliers/fastact/Decon Powder.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Decon Wipes', name: 'Decon Wipes', image: 'assets/suppliers/fastact/Decon Wipes.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Defend Kit', name: 'Defend Kit', image: 'assets/suppliers/fastact/Defend Kit.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'FAST-ACT RDK', name: 'FAST-ACT RDK', image: 'assets/suppliers/fastact/FAST-ACT RDK.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'General - photoshop', name: 'General - photoshop', image: 'assets/suppliers/fastact/General - photoshop.jpg', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Individual Decontamination Kit', name: 'Individual Decontamination Kit', image: 'assets/suppliers/fastact/Individual Decontamination Kit.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Lithium hazard response station', name: 'Lithium hazard response station', image: 'assets/suppliers/fastact/Lithium hazard response station.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Microfiber Towel Pack', name: 'Microfiber Towel Pack', image: 'assets/suppliers/fastact/Microfiber Towel Pack.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'ODK', name: 'ODK', image: 'assets/suppliers/fastact/ODK.JPG', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Police Responder Kit', name: 'Police Responder Kit', image: 'assets/suppliers/fastact/Police Responder Kit.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Powder Bottle Pack', name: 'Powder Bottle Pack', image: 'assets/suppliers/fastact/Powder Bottle Pack.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Pressurized Cylinders (1kg, 2kg, 4kg, 400G)', name: 'Pressurized Cylinders (1kg, 2kg, 4kg, 400G)', image: 'assets/suppliers/fastact/Pressurized Cylinders (1kg, 2kg, 4kg, 400G).png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Scots Bag II', name: 'Scots Bag II', image: 'assets/suppliers/fastact/Scots Bag II.jpeg', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'SCOTS Kit', name: 'SCOTS Kit', image: 'assets/suppliers/fastact/SCOTS Kit.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Shaker Bottle', name: 'Shaker Bottle', image: 'assets/suppliers/fastact/Shaker Bottle.jpg', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Speeds Kit', name: 'Speeds Kit', image: 'assets/suppliers/fastact/Speeds Kit.jpeg', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
+  { id: 'Wipe Bucket', name: 'Wipe Bucket', image: 'assets/suppliers/fastact/Wipe Bucket.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' }
+];
+
 /* ============================================================ */
 /* Icons — minimal geometric line icons (24x24 viewbox)         */
 /* ============================================================ */
@@ -1436,6 +1460,8 @@ function useHashRoute() {
     const h = window.location.hash || "";
     const productMatch = h.match(/#product=(.+)/);
     if (productMatch) return { kind: "product", code: decodeURIComponent(productMatch[1]) };
+    const catalogMatch = h.match(/#catalog=(.+)/);
+    if (catalogMatch) return { kind: "catalog", name: decodeURIComponent(catalogMatch[1]) };
     if (h === "#suppliers") return { kind: "suppliers" };
     return { kind: "home" };
   };
@@ -2044,6 +2070,101 @@ function Suppliers() {
 }
 
 /* ============================================================ */
+/* Supplier Catalog                                              */
+/* ============================================================ */
+
+function ProductDetailsModal({ product, onClose }) {
+  if (!product) return null;
+  return (
+    <div style={{
+      position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
+      backgroundColor: "rgba(0,0,0,0.8)", zIndex: 9999,
+      display: "flex", justifyContent: "center", alignItems: "center",
+      padding: 24, backdropFilter: "blur(4px)"
+    }} onClick={onClose}>
+      <div style={{
+        backgroundColor: "#111214", border: "1px solid #30343D",
+        borderRadius: 8, maxWidth: 600, width: "100%", padding: 24,
+        position: "relative"
+      }} onClick={e => e.stopPropagation()}>
+        <button onClick={onClose} style={{
+          position: "absolute", top: 12, right: 12,
+          background: "none", border: "none", color: "#9097A0",
+          fontSize: 24, cursor: "pointer"
+        }}>×</button>
+        <div style={{ textAlign: "center", marginBottom: 20 }}>
+          <img src={product.image} alt={product.name} style={{
+            maxWidth: "100%", maxHeight: 300, objectFit: "contain", borderRadius: 4
+          }} />
+        </div>
+        <h3 style={{
+          fontFamily: "Bebas Neue, sans-serif", fontSize: 28, color: "white", margin: "0 0 12px 0", letterSpacing: "0.02em"
+        }}>{product.name}</h3>
+        <p style={{
+          color: "#A0A7B0", fontSize: 14, lineHeight: 1.6, margin: 0
+        }}>{product.description}</p>
+      </div>
+    </div>
+  );
+}
+
+function SupplierCatalog({ name }) {
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  
+  const products = name === "FAST-ACT" ? FAST_ACT_PRODUCTS : [];
+  const logo = name === "FAST-ACT" ? "assets/suppliers/fastact-logo-new.png" : null;
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
+
+  return (
+    <main style={{ backgroundColor: "#0B0B0D", minHeight: "100vh", padding: "120px 24px 60px" }}>
+      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 48 }}>
+          <div>
+            <a href="#suppliers" className="btn" style={{ marginBottom: 24, display: "inline-flex" }}>
+              ← Back to Directory
+            </a>
+            <h1 className="display" style={{ color: "white", fontSize: "clamp(32px, 4vw, 56px)", margin: 0 }}>
+              {name} Catalog
+            </h1>
+          </div>
+          {logo && <img src={logo} alt={name} style={{ height: 60, objectFit: "contain", backgroundColor: "black", padding: 8, borderRadius: 8 }} />}
+        </div>
+        
+        {products.length === 0 ? (
+          <p style={{ color: "#9097A0" }}>No products found for this catalog.</p>
+        ) : (
+          <div style={{
+            display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 24
+          }}>
+            {products.map(p => (
+              <div key={p.id} onClick={() => setSelectedProduct(p)} style={{
+                backgroundColor: "#16181A", border: "1px solid #30343D", borderRadius: 8,
+                overflow: "hidden", cursor: "pointer", transition: "transform 0.2s, borderColor 0.2s"
+              }}
+              onMouseEnter={e => e.currentTarget.style.borderColor = "var(--accent)"}
+              onMouseLeave={e => e.currentTarget.style.borderColor = "#30343D"}>
+                <div style={{ height: 200, backgroundColor: "#111214", padding: 16, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <img src={p.image} alt={p.name} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }} />
+                </div>
+                <div style={{ padding: 16 }}>
+                  <h4 style={{
+                    fontFamily: "Bebas Neue, sans-serif", fontSize: 20, color: "white", margin: 0, letterSpacing: "0.02em"
+                  }}>{p.name}</h4>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+      <ProductDetailsModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
+    </main>
+  );
+}
+
+/* ============================================================ */
 /* App                                                           */
 /* ============================================================ */
 
@@ -2096,6 +2217,16 @@ function App() {
     const top = el.getBoundingClientRect().top + window.scrollY - 96;
     window.scrollTo({ top, behavior: "smooth" });
   };
+
+  if (route.kind === "catalog") {
+    return (
+      <>
+        <Nav active={"suppliers"} onJump={onJump} />
+        <SupplierCatalog name={route.name} />
+        <Footer />
+        <WBTweaks onHeroVariantChange={setHeroVariant} />
+      </>);
+  }
 
   if (route.kind === "product") {
     return (
