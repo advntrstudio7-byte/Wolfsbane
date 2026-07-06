@@ -1,5 +1,1 @@
-{
-  "rewrites": [
-    { "source": "/", "destination": "/Wolfsbane.html" }
-  ]
-}
+{"cleanUrls": true, "trailingSlash": false}

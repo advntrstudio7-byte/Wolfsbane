@@ -193,7 +193,7 @@ function Nav({ active, onJump }) {
           e.preventDefault();
           e.stopPropagation();
           if (id === "why-choose") {
-            window.location.href = "Why Choose Us.html";
+            window.location.href = "why-choose-us.html";
             return;
           }
           if (id === "footer") {
@@ -223,7 +223,7 @@ function Nav({ active, onJump }) {
             e.stopPropagation();
             setMenuOpen(false);
             if (id === "why-choose") {
-              window.location.href = "Why Choose Us.html";
+              window.location.href = "why-choose-us.html";
               return;
             }
             if (id === "footer") {
@@ -1338,7 +1338,7 @@ function Footer() {
           <h4>Quick Links</h4>
           <ul>
             <li><a href="#about">About</a></li>
-            <li><a href="Why Choose Us.html">Why WolfSbane</a></li>
+            <li><a href="why-choose-us.html">Why WolfSbane</a></li>
             <li><a href="#footer">Contact</a></li>
           </ul>
         </div>
