@@ -253,35 +253,38 @@ function Hero({ heroVariant }) {
           operations across the UAE.
         </p>
 
-        <div className="hero-actions">
-          <button className="btn primary" onClick={() => {const el = document.getElementById("capabilities");if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 8, behavior: "smooth" });
-          }}>
-            Explore Capabilities <span className="arrow">→</span>
-          </button>
+        <div className="hero-interactive-group" style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", marginTop: 40 }}>
+          <div className="hero-actions" style={{ marginTop: 0 }}>
+            <button className="btn primary" onClick={() => {const el = document.getElementById("capabilities");if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 8, behavior: "smooth" });
+            }}>
+              Explore Capabilities <span className="arrow">→</span>
+            </button>
+          </div>
+
+          {/* ISO Certificates */}
+          <div className="iso-certs-wrapper" style={{ marginTop: 32, width: "100%", maxWidth: 280 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
+              <div style={{ flex: 1, height: 1, background: "rgba(184,142,42,0.5)" }} />
+              <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 9, letterSpacing: "0.22em", color: "rgba(184,142,42,0.6)", textTransform: "uppercase", whiteSpace: "nowrap" }}>ISO CERTIFIED</span>
+              <div style={{ flex: 1, height: 1, background: "rgba(184,142,42,0.5)" }} />
+            </div>
+            <div style={{ display: "flex", gap: 24, alignItems: "flex-start", justifyContent: "center" }}>
+              {[{src:"uploads/ISO 9001 New Logo.jpg", label:"ISO\u00a09001:2015", sub:"Quality Management"},{src:"uploads/ISO 45001 New Logo.jpg", label:"ISO\u00a045001:2018", sub:"Occupational Health\u00a0& Safety"}].map((cert,i) => (
+                <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, flex: "0 0 auto" }}>
+                  <div style={{ width: 80, height: 80, borderRadius: "50%", border: "1px solid rgba(184,142,42,0.35)", background: "rgba(184,142,42,0.06)", overflow: "hidden", flexShrink: 0 }}>
+                    <img src={cert.src} alt={cert.label}
+                      style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                  </div>
+                  <div style={{ textAlign: "center" }}>
+                    <div style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 9, letterSpacing: "0.14em", color: "rgba(184,142,42,0.85)", textTransform: "uppercase", whiteSpace: "nowrap" }}>{cert.label}</div>
+                    <div style={{ fontFamily: "Inter, sans-serif", fontSize: 9, color: "rgba(255,255,255,0.35)", marginTop: 2, letterSpacing: "0.04em", maxWidth: 90, textAlign: "center" }}>{cert.sub}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* ISO Certificates */}
-        <div style={{ marginTop: 32, width: 220 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
-            <div style={{ flex: 1, height: 1, background: "rgba(184,142,42,0.5)" }} />
-            <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 9, letterSpacing: "0.22em", color: "rgba(184,142,42,0.6)", textTransform: "uppercase", whiteSpace: "nowrap" }}>ISO CERTIFIED</span>
-            <div style={{ flex: 1, height: 1, background: "rgba(184,142,42,0.5)" }} />
-          </div>
-          <div style={{ display: "flex", gap: 28, alignItems: "flex-start", justifyContent: "center" }}>
-            {[{src:"uploads/ISO 9001 New Logo.jpg", label:"ISO 9001:2015", sub:"Quality Management"},{src:"uploads/ISO 45001 New Logo.jpg", label:"ISO 45001:2018", sub:"Occupational Health & Safety"}].map((cert,i) => (
-              <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
-                <div style={{ padding: 3, borderRadius: "50%", border: "1px solid rgba(184,142,42,0.3)", background: "rgba(184,142,42,0.05)" }}>
-                  <img src={cert.src} alt={cert.label}
-                    style={{ height: 80, width: 80, objectFit: "contain", borderRadius: "50%", display: "block" }} />
-                </div>
-                <div style={{ textAlign: "center" }}>
-                  <div style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 9, letterSpacing: "0.14em", color: "rgba(184,142,42,0.85)", textTransform: "uppercase" }}>{cert.label}</div>
-                  <div style={{ fontFamily: "Inter, sans-serif", fontSize: 9, color: "rgba(255,255,255,0.35)", marginTop: 2, letterSpacing: "0.04em" }}>{cert.sub}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
 
       <div className="hero-meta">
@@ -603,24 +606,20 @@ function About() {
     }, 12000);
   }, []);
 
-  // Render both versions always — use opacity only to switch.
-  // The invisible version (visibility:hidden, opacity:0) still takes up space,
-  // so the container height never changes between transitions.
-  const makeContentStyle = (isActive) => ({
-    transition: "opacity 0.6s ease",
-    opacity: isActive && visible ? 1 : 0,
-    visibility: isActive ? "visible" : "hidden",
-    position: isActive ? "relative" : "absolute",
-    top: 0, left: 0, width: "100%",
-    pointerEvents: isActive ? "auto" : "none",
-  });
 
   const renderContent = (isAr) => (
-    <div style={makeContentStyle(lang === (isAr ? "ar" : "en"))}>
+    <div style={{
+      transition: "opacity 0.6s ease",
+      opacity: (lang === (isAr ? "ar" : "en")) && visible ? 1 : 0,
+      visibility: lang === (isAr ? "ar" : "en") ? "visible" : "hidden",
+      gridArea: "1 / 1",
+      width: "100%",
+      pointerEvents: lang === (isAr ? "ar" : "en") ? "auto" : "none",
+    }}>
       <h2 style={{ fontFamily: isAr ? "'Cairo','Noto Sans Arabic',sans-serif" : "Bebas Neue, sans-serif", fontSize: "clamp(36px, 4vw, 56px)", margin: "0 0 16px", color: "white", letterSpacing: isAr ? "0" : "0.03em", lineHeight: 1.1, textAlign: isAr ? "right" : "left", direction: isAr ? "rtl" : "ltr" }}>
         {isAr ? "من نحن" : "ABOUT US"}
       </h2>
-      <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--fg-mute)", margin: 0, textAlign: isAr ? "right" : "left", direction: isAr ? "rtl" : "ltr", fontFamily: isAr ? "'Cairo', 'Noto Sans Arabic', sans-serif" : "inherit" }}>
+      <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--fg-mute)", margin: 0, textAlign: "justify", direction: isAr ? "rtl" : "ltr", fontFamily: isAr ? "'Cairo', 'Noto Sans Arabic', sans-serif" : "inherit" }}>
         {isAr ? arText : enText}
       </p>
     </div>
@@ -635,7 +634,9 @@ function About() {
           </div>
           {/* Fixed-height text container — both versions live here always */}
           <div style={{ display: "flex", flexDirection: "column", flex: "1 1 400px", minWidth: 0, gap: "21px", padding: "0px 5px 0px 0px", justifyContent: "flex-start" }}>
-            <div style={{ position: "relative" }}>
+            {/* Both language versions share the same CSS grid cell.
+                 The grid sizes to the tallest child — no height shift ever. */}
+            <div style={{ display: "grid" }}>
               {renderContent(true)}
               {renderContent(false)}
             </div>
@@ -804,13 +805,13 @@ function VisionMission() {
                 <div style={cellBase}>
                   <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{arC.visionLabel}</div>
                   <h3 style={{ color: "#fff", margin: "0 0 16px", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{arC.visionTitle}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.75, maxWidth: 420 }}>{arC.visionText}</p>
+                  <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.75, maxWidth: 420, textAlign: "justify", textAlignLast: "right", textJustify: "inter-word" }}>{arC.visionText}</p>
                 </div>
                 <div style={{ display: "var(--vm-divider-display, block)", width: "var(--vm-divider-width, 1px)", height: "var(--vm-divider-height, auto)", background: "rgba(255,255,255,0.12)", alignSelf: "stretch", flexShrink: 0, margin: "var(--vm-divider-margin, 40px 0)" }} />
                 <div style={cellBase}>
                   <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{arC.missionLabel}</div>
                   <h3 style={{ color: "#fff", margin: "0 0 16px", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{arC.missionTitle}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.75, maxWidth: 420 }}>{arC.missionText}</p>
+                  <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.75, maxWidth: 420, textAlign: "justify", textAlignLast: "right", textJustify: "inter-word" }}>{arC.missionText}</p>
                 </div>
               </div>
 
@@ -824,13 +825,13 @@ function VisionMission() {
                 <div style={cellBase}>
                   <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{enC.visionLabel}</div>
                   <h3 style={{ color: "#fff", margin: "0 0 16px", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{enC.visionTitle}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.75, maxWidth: 420 }}>{enC.visionText}</p>
+                  <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.75, maxWidth: 420, textAlign: "justify", textAlignLast: "left", textJustify: "inter-word" }}>{enC.visionText}</p>
                 </div>
                 <div style={{ display: "var(--vm-divider-display, block)", width: "var(--vm-divider-width, 1px)", height: "var(--vm-divider-height, auto)", background: "rgba(255,255,255,0.12)", alignSelf: "stretch", flexShrink: 0, margin: "var(--vm-divider-margin, 40px 0)" }} />
                 <div style={cellBase}>
                   <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{enC.missionLabel}</div>
                   <h3 style={{ color: "#fff", margin: "0 0 16px", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{enC.missionTitle}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.75, maxWidth: 420 }}>{enC.missionText}</p>
+                  <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.75, maxWidth: 420, textAlign: "justify", textAlignLast: "left", textJustify: "inter-word" }}>{enC.missionText}</p>
                 </div>
               </div>
 
@@ -895,7 +896,7 @@ function Contact() {
     "نعيش في عالم متسارع ذي آفاق ممتدة، ومستقبلنا بات يعتمد على التكنولوجيا المتقدمة أكثر من أي وقت مضى، وهذا الأمر يحفز نشوء فكر جديدٍ في الأعمال والشراكات، لذلك في شركة وولف سبان نلتزم بدعم قطاع الدفاع والأمن في دولة الإمارات العربية المتحدة عبر توفير منتجات معتمدة وخدمات جديرة بالثقة وشراكات قوية. هدفنا هو ربط كبرى شركات التصنيع العالمية بالجهات الحكومية والعسكرية لضمان حصولها على حلول عالية الجودة تلبي احتياجاتها التشغيلية.",
     "نؤمن بأن النجاح يُبنى على الثقة والنزاهة والعلاقات طويلة الأمد. ولذلك، نعمل عن كثب مع شركائنا وعملائنا لتقديم أفضل التقنيات والخدمات، لا سيما في مجال الدفاع ضد الأسلحة الكيميائية والبيولوجية والإشعاعية والنووية، وغيرها من حلول الأمن المتخصصة.",
     "مع استمرار نمو شركتنا، نبقى ملتزمين بالتميز والاحترافية وإرضاء العملاء. ونفخر بمساهمتنا في تعزيز أمن وسلامة دولة الإمارات العربية المتحدة عبر دعم قطاعات الدفاع وإنفاذ القانون والاستجابة للطوارئ.",
-    "أود أن أتقدم بالشكر لعملائنا وشركائنا وفريقنا المتفاني على ثقتهم ودعمهم المستمر. معًا، سنواصل بناء شراكات قوية وخلق مستقبل أكثر أمانًا واستقرارًا.",
+    "أود أن أتقدم بالشكر لعملائنا وشركائنا وفريقنا المتفاني على ثقتهم ودعمهم المستمر. معًا، سنواصل بناء شراكات قوية وخلق مستقبل أكثر أمانًا\u00A0واستقرارًا.",
     "نشكركم على زيارة موقعنا الإلكتروني، ونتطلع إلى العمل معكم."],
     dir: "rtl",
     font: "'Cairo', 'Noto Sans Arabic', sans-serif"
@@ -913,37 +914,35 @@ function Contact() {
     font: "inherit"
   };
 
-  // Render BOTH versions always — only opacity changes, not DOM presence.
-  // This guarantees the container height is locked to the taller version at all times.
-  const makeLayerStyle = (isActive) => ({
-    transition: "opacity 0.6s ease",
-    opacity: isActive && visible ? 1 : 0,
-    visibility: isActive ? "visible" : "hidden",
-    position: isActive ? "relative" : "absolute",
-    top: 0, left: 0, width: "100%",
-    pointerEvents: isActive ? "auto" : "none",
-  });
 
   const renderLang = (c, isActive) => (
-    <div style={makeLayerStyle(isActive)} dir={c.dir}>
+    <div style={{
+      transition: "opacity 0.6s ease",
+      opacity: isActive && visible ? 1 : 0,
+      visibility: isActive ? "visible" : "hidden",
+      gridArea: "1 / 1",
+      width: "100%",
+      pointerEvents: isActive ? "auto" : "none",
+    }} dir={c.dir}>
       <h2 style={{
         fontSize: "clamp(26px, 3vw, 38px)",
         fontWeight: 700,
         color: "#0a0a0a",
         lineHeight: 1.4,
         fontFamily: c.font,
-        textAlign: "center", margin: "20px 0px 40px"
+        textAlign: "center", margin: "12px 0px 12px"
       }}>{c.heading}</h2>
-      <div style={{ width: 48, height: 2, background: "var(--accent)", margin: "-16px auto 32px" }}></div>
-      <div style={{ textAlign: "center", width: "100%", padding: "0 24px" }}>
+      <div style={{ width: 48, height: 2, background: "var(--accent)", margin: "0 auto 16px" }}></div>
+      <div style={{ width: "100%", padding: "0" }}>
         {c.paras.map((para, i) =>
         <p key={i} style={{
-          lineHeight: 2,
+          lineHeight: 1.8,
           color: "rgba(10,10,10,0.75)",
           fontFamily: c.font,
           fontSize: 15,
           maxWidth: "100%",
-          margin: "0 auto 16px"
+          margin: "0 0 8px",
+          textAlign: "justify"
         }}>{para}</p>
         )}
       </div>
@@ -951,21 +950,28 @@ function Contact() {
   );
 
   return (
-    <section id="contact" data-screen-label="09 Chairman" style={{ background: "#ffffff", color: "#0a0a0a", borderTop: "none" }}>
-      <div style={{ maxWidth: "100%", margin: "0 auto", padding: "0", textAlign: "center" }}>
+    <section id="contact" data-screen-label="09 Chairman" style={{ position: "relative", background: "#ffffff", color: "#0a0a0a", borderTop: "none", overflow: "hidden" }}>
+      {/* UAE Flag watermark background */}
+      <div style={{
+        position: "absolute",
+        inset: 0,
+        backgroundImage: "url('assets/uae-flag.webp')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        opacity: 0.12, // Subtle watermark to keep text highly readable
+        zIndex: 0,
+        pointerEvents: "none"
+      }} />
+      <div style={{ position: "relative", zIndex: 1, maxWidth: "860px", margin: "0 auto", padding: "0", textAlign: "center" }}>
 
-        {/* Section tag + lang dots */}
-        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 16, marginBottom: 20, margin: "1px 0px 20px" }}>
-          <div style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 10, color: "var(--accent)", letterSpacing: "0.28em", textTransform: "uppercase" }}>09 · CHAIRMAN'S MESSAGE</div>
-          <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
-            <span style={{ width: 6, height: 6, borderRadius: "50%", background: lang === "ar" ? "var(--accent)" : "rgba(0,0,0,0.2)", transition: "background 0.6s" }}></span>
-            <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 9, color: "rgba(0,0,0,0.4)", letterSpacing: "0.2em" }}>{lang.toUpperCase()}</span>
-            <span style={{ width: 6, height: 6, borderRadius: "50%", background: lang === "en" ? "var(--accent)" : "rgba(0,0,0,0.2)", transition: "background 0.6s" }}></span>
-          </div>
-        </div>
 
-        {/* Both language versions rendered simultaneously — position:absolute for inactive */}
-        <div style={{ position: "relative" }}>
+
+        {/* Both language versions share the same CSS grid cell (grid-area: 1/1).
+             The grid wrapper auto-sizes to the tallest child at all times.
+             The inactive version is invisible but still occupies full grid row height.
+             This guarantees zero height shift when switching languages. */}
+        <div style={{ display: "grid" }}>
           {renderLang(arContent, lang === "ar")}
           {renderLang(enContent, lang === "en")}
         </div>
@@ -978,14 +984,27 @@ function Contact() {
 /* simplified UAE-region map */
 /* ── EXHIBITIONS CAROUSEL ── */
 function Exhibitions() {
-  const trackRef = useRef(null);
-  const animRef  = useRef(null);
-  const isDragging    = useRef(false);
+  const trackRef   = useRef(null);
+  const wrapperRef = useRef(null);   // native touch target
+  const animRef    = useRef(null);
+  const momentumRef = useRef(null);
+  const isDragging = useRef(false);
+  const posRef     = useRef(0);
+  const SPEED      = 0.55;
+
+  // Mouse-drag refs
   const [hovIdx, setHovIdx] = React.useState(null);
   const dragStartX    = useRef(0);
   const dragStartScroll = useRef(0);
-  const posRef  = useRef(0);
-  const SPEED   = 0.55;
+
+  // Touch-drag refs
+  const touchStartX   = useRef(0);
+  const touchStartY   = useRef(0);
+  const touchStartPos = useRef(0);
+  const touchLastX    = useRef(0);
+  const touchVel      = useRef(0);
+  const lastTouchTime = useRef(0);
+  const lockAxis      = useRef(null); // "h" | "v" | null — locked after first 8px
 
   const ITEMS = [
     { abbr: "IDEX",       name: "International Defence Exhibition and Conference",          date: "FEB 2025", location: "ABU DHABI, UAE", photo: "uploads/IDEX_exhibition_1.jpg",                      logo: "uploads/IDEX_logo.png" },
@@ -1007,6 +1026,7 @@ function Exhibitions() {
 
   const allItems = [...ITEMS, ...ITEMS];
 
+  /* ── Auto-scroll animation loop ── */
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -1023,14 +1043,99 @@ function Exhibitions() {
     return () => cancelAnimationFrame(animRef.current);
   }, []);
 
+  /* ── Native touch listeners — { passive: false } so we can call preventDefault ── */
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el) return;
+
+    function handleTouchStart(e) {
+      cancelAnimationFrame(momentumRef.current);
+      isDragging.current  = true;
+      lockAxis.current    = null;
+      const t = e.touches[0];
+      touchStartX.current   = t.clientX;
+      touchStartY.current   = t.clientY;
+      touchLastX.current    = t.clientX;
+      touchStartPos.current = posRef.current;
+      touchVel.current      = 0;
+      lastTouchTime.current = Date.now();
+    }
+
+    function handleTouchMove(e) {
+      if (!isDragging.current || !trackRef.current) return;
+      const t  = e.touches[0];
+      const dx = t.clientX - touchStartX.current;   // +ve = finger moved right
+      const dy = t.clientY - touchStartY.current;
+
+      // Lock axis after first 8px of movement
+      if (!lockAxis.current && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+        lockAxis.current = Math.abs(dx) >= Math.abs(dy) ? "h" : "v";
+      }
+
+      // Vertical swipe → let page scroll normally
+      if (lockAxis.current !== "h") return;
+
+      // Horizontal swipe → block page scroll, move carousel
+      e.preventDefault();
+
+      const half = trackRef.current.scrollWidth / 2;
+      let p = touchStartPos.current - dx; // finger right → p decreases → track moves right
+      if (p < 0) p += half;
+      if (p >= half) p -= half;
+      posRef.current = p;
+      trackRef.current.style.transform = `translateX(${-p}px)`;
+
+      // Capture velocity for momentum glide on release
+      const now = Date.now();
+      const dt  = Math.max(now - lastTouchTime.current, 1);
+      touchVel.current      = -(t.clientX - touchLastX.current) / dt * 16; // px/frame
+      touchLastX.current    = t.clientX;
+      lastTouchTime.current = now;
+    }
+
+    function handleTouchEnd() {
+      isDragging.current = false;
+      lockAxis.current   = null;
+      // Momentum glide: decelerates until < 0.3 px/frame
+      let vel = touchVel.current;
+      function glide() {
+        if (Math.abs(vel) < 0.3 || !trackRef.current) return;
+        vel *= 0.91;
+        const half = trackRef.current.scrollWidth / 2;
+        let p = posRef.current + vel;
+        if (p < 0) p += half;
+        if (p >= half) p -= half;
+        posRef.current = p;
+        trackRef.current.style.transform = `translateX(${-p}px)`;
+        momentumRef.current = requestAnimationFrame(glide);
+      }
+      momentumRef.current = requestAnimationFrame(glide);
+    }
+
+    el.addEventListener("touchstart",  handleTouchStart, { passive: true  });
+    el.addEventListener("touchmove",   handleTouchMove,  { passive: false }); // non-passive to call preventDefault
+    el.addEventListener("touchend",    handleTouchEnd,   { passive: true  });
+    el.addEventListener("touchcancel", handleTouchEnd,   { passive: true  });
+
+    return () => {
+      el.removeEventListener("touchstart",  handleTouchStart);
+      el.removeEventListener("touchmove",   handleTouchMove);
+      el.removeEventListener("touchend",    handleTouchEnd);
+      el.removeEventListener("touchcancel", handleTouchEnd);
+      cancelAnimationFrame(momentumRef.current);
+    };
+  }, []);
+
+  /* ── Mouse drag (desktop) ── */
   const onMouseDown = (e) => {
-    isDragging.current = true;
-    dragStartX.current = e.clientX;
+    cancelAnimationFrame(momentumRef.current);
+    isDragging.current      = true;
+    dragStartX.current      = e.clientX;
     dragStartScroll.current = posRef.current;
   };
   const onMouseMove = (e) => {
     if (!isDragging.current) return;
-    const dx = dragStartX.current - e.clientX;
+    const dx   = dragStartX.current - e.clientX;
     const half = trackRef.current.scrollWidth / 2;
     let p = dragStartScroll.current + dx;
     if (p < 0) p += half;
@@ -1044,14 +1149,17 @@ function Exhibitions() {
     <section id="exhibitions" data-screen-label="09 Exhibitions"
       style={{ background: "#F6F7F8", overflow: "hidden", marginBottom: 0 }}>
       <div className="wrap" style={{ marginBottom: 44 }}>
-        <div className="sec-tag" style={{ color: "rgba(0,0,0,0.4)" }}>Previous Events</div>
+        <div className="sec-tag" style={{ color: "rgba(0,0,0,0.4)", marginBottom: 12 }}>Previous Events</div>
         <h2 style={{ fontFamily: "Bebas Neue, sans-serif", fontSize: "clamp(38px, 5vw, 68px)",
-          color: "#111", margin: "10px 0 0", letterSpacing: "0.03em", lineHeight: 1 }}>
+          color: "#111", margin: "4px 0 0", letterSpacing: "0.03em", lineHeight: 1 }}>
           EXHIBITIONS &amp; EVENTS
         </h2>
       </div>
 
+      {/* Touch events handled by native listeners (passive:false) in useEffect above.
+          Mouse events handled via React props below. */}
       <div
+        ref={wrapperRef}
         style={{
           overflow: "hidden", cursor: "grab", userSelect: "none", padding: "4px 0 8px",
           WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)",
@@ -1181,18 +1289,16 @@ function Footer() {
   return (
     <footer className="foot" id="footer">
       <div className="foot-grid">
-        <div>
-          <div className="brand" style={{ display: "flex", alignItems: "center", marginBottom: 18 }}>
+        <div style={{ display: "inline-block", verticalAlign: "top", maxWidth: 265 }}>
+          <div className="brand" style={{ marginBottom: 18 }}>
             <img src="assets/wolfsbane-logo-new.png" alt="WolfSbane"
-            style={{ height: 64, width: "auto", display: "block", objectFit: "contain", mixBlendMode: "screen" }} />
+            style={{ width: "100%", height: "auto", display: "block", objectFit: "contain", mixBlendMode: "screen", marginLeft: -7 }} />
           </div>
-          <p style={{ color: "var(--fg-mute)", fontSize: 13, lineHeight: 1.6, maxWidth: "200px" }}>
+          <p style={{ color: "var(--fg-mute)", fontSize: 13, lineHeight: 1.6, width: "100%", margin: 0, textAlign: "left", wordBreak: "break-word" }}>
             UAE-based defense equipment supplier. Tactical, CBRN, communication,
             and military support equipment for those who operate at the edge.
           </p>
-          <div style={{ marginTop: 20 }}>
-            <span className="pill"><span className="dot"></span>SECURE PROCUREMENT</span>
-          </div>
+
         </div>
         <div>
           <h4>Capabilities</h4>
@@ -1236,7 +1342,7 @@ function Footer() {
         <div>
           <div className="foot-map" style={{ marginTop: 0, width: "100%", height: 120 }}>
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3631.234567890123!2d54.38602!3d24.46349!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDI3JzQ4LjYiTiA1NMKwMjMnMDkuOSJF!5e0!3m2!1sen!2sae!4v1700000000000"
+              src="https://maps.google.com/maps?q=24.46349,54.38602&z=15&output=embed"
               allowFullScreen={false}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -1980,14 +2086,14 @@ function App() {
       setTimeout(() => {
         const el = document.getElementById(id);
         if (!el) return;
-        const top = el.getBoundingClientRect().top + window.scrollY - 8;
+        const top = el.getBoundingClientRect().top + window.scrollY - 96;
         window.scrollTo({ top, behavior: "smooth" });
       }, 80);
       return;
     }
     const el = document.getElementById(id);
     if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY - 8;
+    const top = el.getBoundingClientRect().top + window.scrollY - 96;
     window.scrollTo({ top, behavior: "smooth" });
   };
 

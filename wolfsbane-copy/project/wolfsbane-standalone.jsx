@@ -1130,18 +1130,16 @@ function Footer() {
   return (
     <footer className="foot">
       <div className="foot-grid">
-        <div>
+        <div style={{ maxWidth: 265 }}>
           <div className="brand" style={{ display: "flex", alignItems: "center", marginBottom: 18 }}>
             <img src={window.__resources.logo} alt="WolfSbane — Military Equipment"
-            style={{ height: 60, width: "auto", display: "block", objectFit: "contain" }} />
+            style={{ width: "100%", height: "auto", display: "block", objectFit: "contain" }} />
           </div>
-          <p style={{ color: "var(--fg-mute)", fontSize: 14, lineHeight: 1.6, maxWidth: "44ch" }}>
+          <p style={{ color: "var(--fg-mute)", fontSize: 14, lineHeight: 1.6, textAlign: "left" }}>
             UAE-based defense equipment supplier. Tactical, CBRN, communication,
             and military support equipment for those who operate at the edge.
           </p>
-          <div className="row" style={{ marginTop: 20 }}>
-            <span className="pill"><span className="dot"></span>SECURE PROCUREMENT</span>
-          </div>
+
         </div>
         <div>
           <h4>Capabilities</h4>
@@ -1266,7 +1264,7 @@ function App() {
   const onJump = (id) => {
     const el = document.getElementById(id);
     if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY - 8;
+    const top = el.getBoundingClientRect().top + window.scrollY - 96;
     window.scrollTo({ top, behavior: "smooth" });
   };
 

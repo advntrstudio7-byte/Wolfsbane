@@ -453,10 +453,13 @@
     footer.foot .copy { flex-direction: column; gap: 12px; }
   }
   @media (max-width: 600px) {
-    footer.foot { padding: 40px 20px 20px; }
-    footer.foot .foot-grid { grid-template-columns: 1fr !important; gap: 28px; }
+    footer.foot { padding: 40px 20px 20px; overflow-x: hidden; box-sizing: border-box; width: 100%; }
+    footer.foot .foot-grid { grid-template-columns: 1fr !important; gap: 28px; width: 100%; box-sizing: border-box; }
+    footer.foot .foot-grid > div { width: 100% !important; max-width: 100% !important; box-sizing: border-box; }
+    footer.foot p { max-width: 100% !important; width: 100%; }
+    footer.foot .pill { display: inline-flex; max-width: 100%; }
     footer.foot .copy { flex-direction: column; gap: 8px; font-size: 10px; }
-    footer.foot * { word-break: break-word; overflow-wrap: break-word; }
+    footer.foot * { word-break: break-word; overflow-wrap: break-word; max-width: 100%; box-sizing: border-box; }
   }
 
   /* ── RESPONSIVE ── */
@@ -772,17 +775,46 @@
     if (!rafId) rafId = requestAnimationFrame(tick);
   }, { passive: false });
 
-  let touchX = null;
-  document.getElementById('carousel-root').addEventListener('touchstart', function(e) {
+  let touchX = null, touchY = null, touchLocked = null, lastDx = 0;
+  const touchRoot = document.getElementById('carousel-root');
+
+  touchRoot.addEventListener('touchstart', function(e) {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    vel = 0; lastDx = 0; touchLocked = null;
     touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
   }, { passive: true });
-  document.getElementById('carousel-root').addEventListener('touchmove', function(e) {
+
+  touchRoot.addEventListener('touchmove', function(e) {
     if (touchX === null) return;
-    const dx = touchX - e.touches[0].clientX;
-    touchX = e.touches[0].clientX;
-    vel += dx * 0.8;
-    vel = Math.max(-52, Math.min(52, vel));
-    if (!rafId) rafId = requestAnimationFrame(tick);
+    const curX = e.touches[0].clientX;
+    const curY = e.touches[0].clientY;
+    const dx = touchX - curX;
+    const dy = touchY - curY;
+
+    if (touchLocked === null) {
+      if (Math.abs(dx) > 5) touchLocked = 'h';
+      else if (Math.abs(dy) > 5) touchLocked = 'v';
+      else return;
+    }
+    if (touchLocked !== 'h') return;
+
+    e.preventDefault();
+    lastDx = dx;
+    liveOffset += dx;
+    touchX = curX;
+    applyStyles(liveOffset);
+    updateCardNum();
+  }, { passive: false });
+
+  touchRoot.addEventListener('touchend', function() {
+    touchX = null; touchY = null;
+    if (touchLocked === 'h') {
+      vel = lastDx * 0.75;
+      vel = Math.max(-40, Math.min(40, vel));
+      rafId = requestAnimationFrame(tick);
+    }
+    touchLocked = null;
   }, { passive: true });
 
   window.addEventListener('resize', function() {
@@ -802,17 +834,15 @@
 <!-- FOOTER -->
 <footer class="foot" id="footer">
   <div class="foot-grid">
-    <div>
+    <div style="max-width:265px;">
       <div style="display:flex;align-items:center;margin-bottom:18px">
-        <img src="assets/wolfsbane-logo-new.png" alt="WolfSbane" style="height:64px;width:auto;display:block;object-fit:contain;mix-blend-mode:screen" />
+        <img src="assets/wolfsbane-logo-new.png" alt="WolfSbane" style="width:100%;height:auto;display:block;object-fit:contain;mix-blend-mode:screen" />
       </div>
-      <p style="color:#9097a0;font-size:13px;line-height:1.6;max-width:200px;">
+      <p style="color:#9097a0;font-size:13px;line-height:1.6;text-align:left;">
         UAE-based defense equipment supplier. Tactical, CBRN, communication,
         and military support equipment for those who operate at the edge.
       </p>
-      <div style="margin-top:20px">
-        <span class="pill"><span class="dot"></span>SECURE PROCUREMENT</span>
-      </div>
+
     </div>
     <div>
       <h4>Capabilities</h4>
