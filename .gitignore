@@ -1,0 +1,18 @@
+# Secrets / local env
+.env
+.env.local
+.env*.local
+
+# Vercel
+.vercel
+
+# OS junk
+Thumbs.db
+.DS_Store
+
+# Raw production material — large media, not part of the deployed site
+Source-Materials/
+Video/
+
+# Old unused prototype assets — kept locally for reference, not part of the deployed site
+/assets/

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>WOLFSBANE â€” Advanced Defense Solutions</title>
+<title>WOLFSBANE — Advanced Defense Solutions</title>
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -10,17 +10,17 @@
 
 <style>
   :root {
-    /* â€” Wolfsbane palette (from attached design system) â€” */
-    --bg:        #0B0B0D;     /* Primary Â· Charcoal */
+    /* — Wolfsbane palette (from attached design system) — */
+    --bg:        #0B0B0D;     /* Primary · Charcoal */
     --bg-2:      #15171c;     /* between Charcoal & Slate */
     --panel:     #1c1f25;
-    --slate:     #2A2E34;     /* Secondary Â· Slate */
+    --slate:     #2A2E34;     /* Secondary · Slate */
     --line:      #23262d;
     --line-2:    #32363e;
-    --fg:        #F2F4F5;     /* Tertiary Â· Light Gray (body fg) */
+    --fg:        #F2F4F5;     /* Tertiary · Light Gray (body fg) */
     --fg-mute:   #9097a0;
     --fg-dim:    #5a6068;
-    --accent:    #B39255;     /* Accent Â· Gold / Ochre */
+    --accent:    #B39255;     /* Accent · Gold / Ochre */
     --accent-2:  #D4AF78;     /* Accent gradient top */
     --accent-dim:#8a6f3f;
     --hud:       rgba(179, 146, 85, 0.9);
@@ -75,7 +75,7 @@
 
   ::selection { background: var(--accent); color: white; }
 
-  /* Tactical placeholder image â€” striped dark block with mono caption */
+  /* Tactical placeholder image — striped dark block with mono caption */
   .ph {
     position: relative;
     background:
@@ -907,7 +907,7 @@
   @keyframes blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0; } }
   .blink { animation: blink 1.6s infinite; }
 
-  /* Density: compact vs spacious â€” applied via [data-density] on body */
+  /* Density: compact vs spacious — applied via [data-density] on body */
   @media (max-width: 900px) {
     .product-row { grid-template-columns: repeat(2, 1fr) !important; }
   }
@@ -945,11 +945,11 @@
   body[data-density="compact"] section { padding: 56px 56px; }
   body[data-density="spacious"] section { padding: 120px 56px; }
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     Light theme â€” applied per-section via className="theme-light"
+  /* ─────────────────────────────────────────────────────────────
+     Light theme — applied per-section via className="theme-light"
      Flips background to white/F2F4F5, body fg to charcoal, lines
      to neutral grays. Accent (gold) stays the same.
-     â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+     ──────────────────────────────────────────────────────────── */
   section.theme-light {
     background: #FFFFFF;
     color: #0B0B0D;
@@ -1015,7 +1015,7 @@
   section.theme-light .form-row select:focus { border-bottom-color: var(--accent); }
   section.theme-light .map { border-color: #E5E7EB; }
 
-  /* Buttons within light sections â€” secondary becomes dark outline */
+  /* Buttons within light sections — secondary becomes dark outline */
   section.theme-light .btn:not(.primary) {
     color: #0B0B0D;
     border-color: #D1D5DB;
@@ -1038,10 +1038,10 @@
 
   /* Hide tweaks default appearance issues */
   body[data-tweaks-open="1"] nav.top { z-index: 50; }
-  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-     COMPREHENSIVE MOBILE RESPONSIVE â€” all sections
+  /* ═══════════════════════════════════════════════════════════
+     COMPREHENSIVE MOBILE RESPONSIVE — all sections
      Desktop layout completely untouched above 769px
-     â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+     ═══════════════════════════════════════════════════════════ */
   @media (max-width: 768px) {
     /* Vision/Mission responsive variables */
     :root {
