@@ -1919,7 +1919,7 @@ function Suppliers() {
               return [...featured, ...rest];
             })().map((s, i) =>
             <article key={s.name}
-            onClick={() => s.url && window.open(s.url, "_blank", "noopener,noreferrer")}
+            onClick={(e) => { if (!s.url) return; if (s.url.startsWith("#")) { window.location.hash = s.url; } else { window.open(s.url, "_blank", "noopener,noreferrer"); } }}
             style={{
               position: "relative",
               padding: "26px 26px 22px",
@@ -2004,7 +2004,7 @@ function Suppliers() {
                     <span className="dot"></span>{s.cat}
                   </span>
                   {s.url ?
-                <a href={s.url} target="_blank" rel="noopener noreferrer" style={{
+                <a href={s.url} target={s.url.startsWith("#") ? "_self" : "_blank"} rel="noopener noreferrer" style={{
                   fontFamily: "JetBrains Mono, monospace",
                   fontSize: 11, color: "var(--accent)",
                   letterSpacing: "0.22em", textDecoration: "none"
