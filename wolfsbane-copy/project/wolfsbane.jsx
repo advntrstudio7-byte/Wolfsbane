@@ -763,7 +763,7 @@ function VisionMission() {
       style={{ position: "relative", overflow: "hidden", background: "var(--bg-2)", padding: "0", minHeight: 560 }}>
 
       {/* Video — loops full bleed */}
-      <video ref={vid2Ref} src="assets/video2-loop.mp4" muted loop playsInline preload="auto"
+      <video ref={vid2Ref} src="assets/Loop2.mp4" muted loop playsInline preload="auto"
         style={{
           position: "absolute", inset: 0,
           width: "100%", height: "125%",
