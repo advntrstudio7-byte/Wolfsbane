@@ -2,27 +2,126 @@
 const { useEffect, useState, useRef } = React;
 
 const FAST_ACT_PRODUCTS = [
-  { id: 'Ambulance Kit', name: 'Ambulance Kit', image: 'assets/suppliers/fastact/Ambulance Kit.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
-  { id: 'Bulk Pail', name: 'Bulk Pail', image: 'assets/suppliers/fastact/Bulk Pail.jpeg', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
-  { id: 'Civilian Humanitarian Kit (CHK)', name: 'Civilian Humanitarian Kit (CHK)', image: 'assets/suppliers/fastact/Civilian Humanitarian Kit (CHK).png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
-  { id: 'Decon Mitt', name: 'Decon Mitt', image: 'assets/suppliers/fastact/Decon Mitt.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
-  { id: 'Decon Powder', name: 'Decon Powder', image: 'assets/suppliers/fastact/Decon Powder.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
-  { id: 'Decon Wipes', name: 'Decon Wipes', image: 'assets/suppliers/fastact/Decon Wipes.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
-  { id: 'Defend Kit', name: 'Defend Kit', image: 'assets/suppliers/fastact/Defend Kit.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
-  { id: 'FAST-ACT RDK', name: 'FAST-ACT RDK', image: 'assets/suppliers/fastact/FAST-ACT RDK.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
-  { id: 'General - photoshop', name: 'General - photoshop', image: 'assets/suppliers/fastact/General - photoshop.jpg', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
-  { id: 'Individual Decontamination Kit', name: 'Individual Decontamination Kit', image: 'assets/suppliers/fastact/Individual Decontamination Kit.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
-  { id: 'Lithium hazard response station', name: 'Lithium hazard response station', image: 'assets/suppliers/fastact/Lithium hazard response station.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
-  { id: 'Microfiber Towel Pack', name: 'Microfiber Towel Pack', image: 'assets/suppliers/fastact/Microfiber Towel Pack.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
-  { id: 'ODK', name: 'ODK', image: 'assets/suppliers/fastact/ODK.JPG', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
-  { id: 'Police Responder Kit', name: 'Police Responder Kit', image: 'assets/suppliers/fastact/Police Responder Kit.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
-  { id: 'Powder Bottle Pack', name: 'Powder Bottle Pack', image: 'assets/suppliers/fastact/Powder Bottle Pack.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
-  { id: 'Pressurized Cylinders (1kg, 2kg, 4kg, 400G)', name: 'Pressurized Cylinders (1kg, 2kg, 4kg, 400G)', image: 'assets/suppliers/fastact/Pressurized Cylinders (1kg, 2kg, 4kg, 400G).png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
-  { id: 'Scots Bag II', name: 'Scots Bag II', image: 'assets/suppliers/fastact/Scots Bag II.jpeg', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
-  { id: 'SCOTS Kit', name: 'SCOTS Kit', image: 'assets/suppliers/fastact/SCOTS Kit.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
-  { id: 'Shaker Bottle', name: 'Shaker Bottle', image: 'assets/suppliers/fastact/Shaker Bottle.jpg', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
-  { id: 'Speeds Kit', name: 'Speeds Kit', image: 'assets/suppliers/fastact/Speeds Kit.jpeg', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' },
-  { id: 'Wipe Bucket', name: 'Wipe Bucket', image: 'assets/suppliers/fastact/Wipe Bucket.png', description: 'Advanced protection and decontamination solution designed to neutralize chemical hazards efficiently. Provides rapid response capabilities for critical environments.' }
+  { 
+    id: 'Ambulance Kit', 
+    name: 'Ambulance Kit', 
+    images: ['assets/suppliers/fastact_gallery/Ambulance Kit/Ambulance kit.png', 'assets/suppliers/fastact_gallery/Ambulance Kit/Screen Shot 2022-10-05 at 11.32.30 AM.png', 'assets/suppliers/fastact_gallery/Ambulance Kit/Screen Shot 2022-10-05 at 11.36.50 AM.png'], 
+    description: 'Comprehensive FAST-ACT ambulance kit designed for first responders. Quickly neutralizes toxic spills and airborne hazards in emergency vehicles.' 
+  },
+  { 
+    id: 'Bulk Pail', 
+    name: 'Bulk Pail', 
+    images: ['assets/suppliers/fastact_gallery/Bulk Pail/Bringing out Fast-Act.jpeg', 'assets/suppliers/fastact_gallery/Bulk Pail/Bulk Pail.png', 'assets/suppliers/fastact_gallery/Bulk Pail/FD8.JPG', 'assets/suppliers/fastact_gallery/Bulk Pail/HM12.JPG'], 
+    description: 'High-capacity FAST-ACT decontamination powder in a durable bulk pail. Ideal for large-scale hazard neutralization and industrial spills.' 
+  },
+  { 
+    id: 'Civilian Humanitarian Kit (CHK)', 
+    name: 'Civilian Humanitarian Kit (CHK)', 
+    images: ['assets/suppliers/fastact_gallery/Civilian Humanitarian Kit (CHK)/CHK.png'], 
+    description: 'A rapid deployment safety kit for civilian and humanitarian missions. Provides immediate protection against chemical threats.' 
+  },
+  { 
+    id: 'Decon Mitt', 
+    name: 'Decon Mitt', 
+    images: ['assets/suppliers/fastact_gallery/Decon Mitt/Decon Mitt.png', 'assets/suppliers/fastact_gallery/Decon Mitt/Dieter - Decon Mitts.mp4', 'assets/suppliers/fastact_gallery/Decon Mitt/HM9.JPG', 'assets/suppliers/fastact_gallery/Decon Mitt/IMG_6670.HEIC', 'assets/suppliers/fastact_gallery/Decon Mitt/MicrosoftTeams-image (11).png', 'assets/suppliers/fastact_gallery/Decon Mitt/PD15.JPG', 'assets/suppliers/fastact_gallery/Decon Mitt/PD18.JPG', 'assets/suppliers/fastact_gallery/Decon Mitt/PD19.JPG', 'assets/suppliers/fastact_gallery/Decon Mitt/Product+page+layout+FA.1700062313322 (1).docx'], 
+    description: 'A specialized, easy-to-use mitt pre-loaded with FAST-ACT powder. Safely wipe away and neutralize liquid and vapor hazards from surfaces.' 
+  },
+  { 
+    id: 'Decon Powder', 
+    name: 'Decon Powder', 
+    images: ['assets/suppliers/fastact_gallery/Decon Powder/Decon Powder.png'], 
+    description: 'Advanced chemical neutralization powder. Fast-acting formula designed for immediate deployment against unknown toxic spills.' 
+  },
+  { 
+    id: 'Decon Wipes', 
+    name: 'Decon Wipes', 
+    images: ['assets/suppliers/fastact_gallery/Decon Wipes/Decon Wipes 1.png', 'assets/suppliers/fastact_gallery/Decon Wipes/Decon Wipes 2.png', 'assets/suppliers/fastact_gallery/Decon Wipes/Dieter - All Hazard Wipes.mp4', 'assets/suppliers/fastact_gallery/Decon Wipes/FAST-ACT 3-Packet Wipes.png', 'assets/suppliers/fastact_gallery/Decon Wipes/Image-7-1.jpeg', 'assets/suppliers/fastact_gallery/Decon Wipes/MicrosoftTeams-image (39).png', 'assets/suppliers/fastact_gallery/Decon Wipes/MicrosoftTeams-image-32-scaled.jpg', 'assets/suppliers/fastact_gallery/Decon Wipes/MicrosoftTeams-image-45-scaled.jpg'], 
+    description: 'Convenient, individually packaged wipes treated with FAST-ACT. Perfect for rapid spot-decontamination of gear and skin-adjacent equipment.' 
+  },
+  { 
+    id: 'Defend Kit', 
+    name: 'Defend Kit', 
+    images: ['assets/suppliers/fastact_gallery/Defend Kit/defend-kit-Product-Image-2.png'], 
+    description: 'An all-in-one personal defense kit. Combines critical FAST-ACT components to ensure safety in hazardous environments.' 
+  },
+  { 
+    id: 'FAST-ACT RDK', 
+    name: 'FAST-ACT RDK', 
+    images: ['assets/suppliers/fastact_gallery/FAST-ACT RDK/FA RDK .png'], 
+    description: 'The ultimate Rapid Deployment Kit. Contains everything needed for immediate, on-the-go hazard containment and neutralization.' 
+  },
+  { 
+    id: 'Individual Decontamination Kit', 
+    name: 'Individual Decontamination Kit', 
+    images: ['assets/suppliers/fastact_gallery/Individual Decontamination Kit/Individual Decontamination Kit.png', 'assets/suppliers/fastact_gallery/Individual Decontamination Kit/PD17.JPG'], 
+    description: 'Compact, personal decontamination kit designed to be carried easily by operators for immediate self-decontamination.' 
+  },
+  { 
+    id: 'Lithium hazard response station', 
+    name: 'Lithium hazard response station', 
+    images: ['assets/suppliers/fastact_gallery/Lithium hazard response station/EV kit.png', 'assets/suppliers/fastact_gallery/Lithium hazard response station/EV-kit-image-1_Page_1-scaled.jpg', 'assets/suppliers/fastact_gallery/Lithium hazard response station/EV-kit-image-1_Page_2-scaled.jpg', 'assets/suppliers/fastact_gallery/Lithium hazard response station/EV-Kit-images-part-2_Page_2-scaled.jpg', 'assets/suppliers/fastact_gallery/Lithium hazard response station/EV-Kit-images-part-2_Page_3-scaled.jpg'], 
+    description: 'A specialized response station tailored for lithium battery fires and hazards, leveraging FAST-ACT technology.' 
+  },
+  { 
+    id: 'Microfiber Towel Pack', 
+    name: 'Microfiber Towel Pack', 
+    images: ['assets/suppliers/fastact_gallery/Microfiber Towel Pack/Microfiber Towel Pack.png', 'assets/suppliers/fastact_gallery/Microfiber Towel Pack/toweluse.png'], 
+    description: 'Highly absorbent microfiber towels designed for efficient hazard cleanup when used alongside FAST-ACT powder.' 
+  },
+  { 
+    id: 'ODK', 
+    name: 'ODK', 
+    images: ['assets/suppliers/fastact_gallery/ODK/FD14.JPG', 'assets/suppliers/fastact_gallery/ODK/FD32.JPG', 'assets/suppliers/fastact_gallery/ODK/FD33.JPG', 'assets/suppliers/fastact_gallery/ODK/PD11.JPG', 'assets/suppliers/fastact_gallery/ODK/PD3.JPG', 'assets/suppliers/fastact_gallery/ODK/PD5.JPG', 'assets/suppliers/fastact_gallery/ODK/PD9.JPG'], 
+    description: 'Operational Decontamination Kit. A versatile, mission-ready solution for neutralizing a wide array of chemical agents.' 
+  },
+  { 
+    id: 'Police Responder Kit', 
+    name: 'Police Responder Kit', 
+    images: ['assets/suppliers/fastact_gallery/Police Responder Kit/Police Responder Kit.png'], 
+    description: 'Tailored specifically for law enforcement. Compact and powerful decontamination tools for first-on-scene officers.' 
+  },
+  { 
+    id: 'Powder Bottle Pack', 
+    name: 'Powder Bottle Pack', 
+    images: ['assets/suppliers/fastact_gallery/Powder Bottle Pack/Dieter - Powder Bottle Pack.mp4', 'assets/suppliers/fastact_gallery/Powder Bottle Pack/Powder Bottle Pack 1.png', 'assets/suppliers/fastact_gallery/Powder Bottle Pack/Powder Bottle Pack 2.png', 'assets/suppliers/fastact_gallery/Powder Bottle Pack/Powder Bottle.png'], 
+    description: 'Portable bottles filled with FAST-ACT powder. Allows for precise application over liquid spills and contaminated surfaces.' 
+  },
+  { 
+    id: 'Pressurized Cylinders (1kg, 2kg, 4kg, 400G)', 
+    name: 'Pressurized Cylinders (1kg, 2kg, 4kg, 400G)', 
+    images: ['assets/suppliers/fastact_gallery/Pressurized Cylinders (1kg, 2kg, 4kg, 400G)/1KG 2KG 4KG Cylinders.png', 'assets/suppliers/fastact_gallery/Pressurized Cylinders (1kg, 2kg, 4kg, 400G)/1KG Cylinder.png', 'assets/suppliers/fastact_gallery/Pressurized Cylinders (1kg, 2kg, 4kg, 400G)/2KG Cylinder.png', 'assets/suppliers/fastact_gallery/Pressurized Cylinders (1kg, 2kg, 4kg, 400G)/400G Pressurised Cylinder.png', 'assets/suppliers/fastact_gallery/Pressurized Cylinders (1kg, 2kg, 4kg, 400G)/4KG Cylinder.png', 'assets/suppliers/fastact_gallery/Pressurized Cylinders (1kg, 2kg, 4kg, 400G)/Car Decontamination - FA.MOV', 'assets/suppliers/fastact_gallery/Pressurized Cylinders (1kg, 2kg, 4kg, 400G)/Dieter - Pressurized Cylinder.mp4', 'assets/suppliers/fastact_gallery/Pressurized Cylinders (1kg, 2kg, 4kg, 400G)/FD20.JPG', 'assets/suppliers/fastact_gallery/Pressurized Cylinders (1kg, 2kg, 4kg, 400G)/HM2.JPG', 'assets/suppliers/fastact_gallery/Pressurized Cylinders (1kg, 2kg, 4kg, 400G)/IMG_2303.jpg', 'assets/suppliers/fastact_gallery/Pressurized Cylinders (1kg, 2kg, 4kg, 400G)/IMG_6596.HEIC', 'assets/suppliers/fastact_gallery/Pressurized Cylinders (1kg, 2kg, 4kg, 400G)/IMG_6659.HEIC', 'assets/suppliers/fastact_gallery/Pressurized Cylinders (1kg, 2kg, 4kg, 400G)/MicrosoftTeams-image (48).png', 'assets/suppliers/fastact_gallery/Pressurized Cylinders (1kg, 2kg, 4kg, 400G)/Tent Decon - FA- Pressurized Cylinder'], 
+    description: 'Pressurized delivery systems for FAST-ACT. Instantly knocks down vapor clouds and neutralizes chemical threats at a distance.' 
+  },
+  { 
+    id: 'Scots Bag II', 
+    name: 'Scots Bag II', 
+    images: ['assets/suppliers/fastact_gallery/Scots Bag II/Image.jpeg', 'assets/suppliers/fastact_gallery/Scots Bag II/Image[16].jpeg', 'assets/suppliers/fastact_gallery/Scots Bag II/Image[29].jpeg', 'assets/suppliers/fastact_gallery/Scots Bag II/Image[41].jpeg', 'assets/suppliers/fastact_gallery/Scots Bag II/Image[53].jpeg', 'assets/suppliers/fastact_gallery/Scots Bag II/Image[5].jpeg', 'assets/suppliers/fastact_gallery/Scots Bag II/Image[71].jpeg', 'assets/suppliers/fastact_gallery/Scots Bag II/Image[73].jpeg', 'assets/suppliers/fastact_gallery/Scots Bag II/Image[97].jpeg', 'assets/suppliers/fastact_gallery/Scots Bag II/IMG_2060.HEIC', 'assets/suppliers/fastact_gallery/Scots Bag II/Scots Bag II.png'], 
+    description: 'A ruggedized deployment bag carrying essential FAST-ACT gear. Designed for durability and quick access during emergencies.' 
+  },
+  { 
+    id: 'SCOTS Kit', 
+    name: 'SCOTS Kit', 
+    images: ['assets/suppliers/fastact_gallery/SCOTS Kit/MicrosoftTeams-image (13).png', 'assets/suppliers/fastact_gallery/SCOTS Kit/SCOTS Kit.png'], 
+    description: 'Standardized Chemical Operational Tactical Solution. A specialized kit for high-risk tactical deployments.' 
+  },
+  { 
+    id: 'Shaker Bottle', 
+    name: 'Shaker Bottle', 
+    images: ['assets/suppliers/fastact_gallery/Shaker Bottle/FA_FNA_1.jpg', 'assets/suppliers/fastact_gallery/Shaker Bottle/FA_FNA_2.jpg', 'assets/suppliers/fastact_gallery/Shaker Bottle/FD4.JPG', 'assets/suppliers/fastact_gallery/Shaker Bottle/HM12.JPG', 'assets/suppliers/fastact_gallery/Shaker Bottle/HM7.JPG', 'assets/suppliers/fastact_gallery/Shaker Bottle/MicrosoftTeams-image (22).png', 'assets/suppliers/fastact_gallery/Shaker Bottle/Shaker Bottle.png', 'assets/suppliers/fastact_gallery/Shaker Bottle/wall station 1.jpg', 'assets/suppliers/fastact_gallery/Shaker Bottle/wall station 2.jpg', 'assets/suppliers/fastact_gallery/Shaker Bottle/wall station 3.jpg'], 
+    description: 'Ergonomic shaker bottle for even distribution of FAST-ACT powder over contaminated areas.' 
+  },
+  { 
+    id: 'Speeds Kit', 
+    name: 'Speeds Kit', 
+    images: ['assets/suppliers/fastact_gallery/Speeds Kit/1702384391638.jpeg', 'assets/suppliers/fastact_gallery/Speeds Kit/MicrosoftTeams-image (10).png', 'assets/suppliers/fastact_gallery/Speeds Kit/MicrosoftTeams-image (15).png', 'assets/suppliers/fastact_gallery/Speeds Kit/MicrosoftTeams-image (18).png', 'assets/suppliers/fastact_gallery/Speeds Kit/MicrosoftTeams-image (20).png', 'assets/suppliers/fastact_gallery/Speeds Kit/Speeds Kit bags.png', 'assets/suppliers/fastact_gallery/Speeds Kit/Speeds Kit Case.png'], 
+    description: 'A lightweight, high-speed response kit. Provides critical decontamination capabilities without weighing down operators.' 
+  },
+  { 
+    id: 'Wipe Bucket', 
+    name: 'Wipe Bucket', 
+    images: ['assets/suppliers/fastact_gallery/Wipe Bucket/FAST-ACT-Wipe-Bucket-Dispenser.png', 'assets/suppliers/fastact_gallery/Wipe Bucket/FAST-ACT-Wipes-Liquid-Decon.png', 'assets/suppliers/fastact_gallery/Wipe Bucket/oie_jS9XBnMM7ATu.png', 'assets/suppliers/fastact_gallery/Wipe Bucket/Wipe Bucket.png'], 
+    description: 'A high-capacity bucket of FAST-ACT wipes. Ensures a steady supply of decontamination wipes for large teams or facilities.' 
+  }
 ];
 
 /* ============================================================ */
@@ -253,7 +352,7 @@ function Hero({ heroVariant }) {
           autoPlay muted loop playsInline
           style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 15%", zIndex: 0, margin: "0px 0px -10px" }}>
           
-            <source src="assets/hero-video.mp4" type="video/mp4" />
+            <source src="assets/OUt_1.mp4" type="video/mp4" />
           </video>
         }
         <div className="hero-bg-overlay"></div>
@@ -409,10 +508,10 @@ function Counters() {
 
 function Capabilities() {
   const caps = [
-  { tag: "C-01", Icon: IconCBRN, title: "Field Engineering Corps", desc: "Engineering services for defense and federal agencies supporting military and disaster relief operations." },
-  { tag: "C-02", Icon: IconTactical, title: "Intelligence Technologies", desc: "Collection and analysis of foreign science, technology, and advanced weapon systems." },
-  { tag: "C-03", Icon: IconComms, title: "Defense and Security", desc: "Advanced strategic expertise and technology masterfully designed from the ocean depths to outer space." },
-  { tag: "C-04", Icon: IconSecurity, title: "Chemical Defense", desc: "Protective measures and specialized equipment against chemical, biological, radiological, and nuclear hazards." }];
+  { tag: "C-01", imgSrc: "assets/abstract_engineering_1783432063195.png", title: "Field Engineering Corps", desc: "Engineering services for defense and federal agencies supporting military and disaster relief operations." },
+  { tag: "C-02", imgSrc: "assets/abstract_intel_1783432072400.png", title: "Intelligence Technologies", desc: "Collection and analysis of foreign science, technology, and advanced weapon systems." },
+  { tag: "C-03", imgSrc: "assets/abstract_defense_1783432084081.png", title: "Defense and Security", desc: "Advanced strategic expertise and technology masterfully designed from the ocean depths to outer space." },
+  { tag: "C-04", imgSrc: "assets/abstract_chemical_1783432094419.png", title: "Chemical Defense", desc: "Protective measures and specialized equipment against chemical, biological, radiological, and nuclear hazards." }];
 
   return (
     <section id="capabilities" className="theme-light" data-screen-label="03 Capabilities">
@@ -427,10 +526,11 @@ function Capabilities() {
         <div className="caps">
           {caps.map((c, i) => <div className="cap" key={i}>
               <div className="cap-num">{c.tag}</div>
-              <div className="cap-icon"><c.Icon size={48} stroke={1.2} /></div>
+              <div className="cap-icon" style={{ height: "auto", minHeight: 110, margin: "12px 0 16px -8px" }}>
+                <img src={c.imgSrc} alt={c.title} style={{ width: 110, height: 110, objectFit: "contain", mixBlendMode: "multiply", filter: "brightness(1.06) contrast(1.1)", display: "block" }} />
+              </div>
               <div className="cap-title">{c.title}</div>
               <div className="cap-desc">{c.desc}</div>
-              <div className="cap-arrow">View Vertical <span>→</span></div>
             </div>
           )}
         </div>
@@ -640,7 +740,7 @@ function About() {
       width: "100%",
       pointerEvents: lang === (isAr ? "ar" : "en") ? "auto" : "none",
     }}>
-      <h2 style={{ fontFamily: isAr ? "'Cairo','Noto Sans Arabic',sans-serif" : "Bebas Neue, sans-serif", fontSize: "clamp(36px, 4vw, 56px)", margin: "0 0 16px", color: "white", letterSpacing: isAr ? "0" : "0.03em", lineHeight: 1.1, textAlign: isAr ? "right" : "left", direction: isAr ? "rtl" : "ltr" }}>
+      <h2 style={{ fontFamily: isAr ? "'Cairo','Noto Sans Arabic',sans-serif" : "Bebas Neue, sans-serif", fontSize: "clamp(36px, 4vw, 56px)", margin: "0 0 16px", color: "white", letterSpacing: isAr ? "0" : "0.03em", lineHeight: 1.1, textAlign: "center", direction: isAr ? "rtl" : "ltr" }}>
         {isAr ? "من نحن" : "ABOUT US"}
       </h2>
       <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--fg-mute)", margin: 0, textAlign: "justify", direction: isAr ? "rtl" : "ltr", fontFamily: isAr ? "'Cairo', 'Noto Sans Arabic', sans-serif" : "inherit" }}>
@@ -653,11 +753,8 @@ function About() {
     <section id="about" data-screen-label="06 About" style={{ background: "#0f1014" }}>
       <div className="wrap">
         <div className="about-grid">
-          <div className="about-img">
-            <img src="assets/about-us.jpg" alt="About WolfSbane" style={{ objectFit: "cover", display: "block", width: "100%", height: "100%" }} />
-          </div>
           {/* Fixed-height text container — both versions live here always */}
-          <div style={{ display: "flex", flexDirection: "column", flex: "1 1 400px", minWidth: 0, gap: "21px", padding: "0px 5px 0px 0px", justifyContent: "flex-start" }}>
+          <div style={{ display: "flex", flexDirection: "column", flex: "1 1 100%", maxWidth: "860px", margin: "0 auto", minWidth: 0, gap: "21px", padding: "0", justifyContent: "flex-start" }}>
             {/* Both language versions share the same CSS grid cell.
                  The grid sizes to the tallest child — no height shift ever. */}
             <div style={{ display: "grid" }}>
@@ -674,7 +771,7 @@ function About() {
 
 
 function VisionMission() {
-  const [showAr, setShowAr] = useState(true);
+  const [showAr, setShowAr] = useState(false);
   const vid2Ref = useRef(null);
   const sectionRef = useRef(null);
   const startedRef = useRef(false);
@@ -703,17 +800,9 @@ function VisionMission() {
 
   const content = {
     en: {
-      visionLabel: "Vision", visionTitle: "Our Vision",
-      visionText: "To be the UAE's premier defense and security solutions partner, recognized for connecting global innovation with national capability and for building lasting partnerships that enhance the readiness, resilience, and effectiveness of the country's military, law enforcement, public safety, and critical response organizations. We aspire to contribute to a safer and more secure future by delivering trusted technologies and uncompromising service excellence.",
-      missionLabel: "Mission", missionTitle: "Our Mission",
-      missionText: "To provide government and defense organizations in the United Arab Emirates with innovative, reliable, and mission-critical technologies by representing leading international manufacturers and delivering exceptional products, services, and technical expertise. We are committed to supporting the operational readiness and safety of the UAE's military, security, law enforcement, and emergency response sectors while upholding the highest standards of professionalism, compliance, and integrity.",
       dir: "ltr", align: "left"
     },
     ar: {
-      visionLabel: "رؤيتنا", visionTitle: "رؤيتنا",
-      visionText: "أن نكون الشريك الرائد لدولة الإمارات العربية المتحدة في مجال حلول الدفاع والأمن، وأن نُعرف بقدرتنا المتميزة على ربط الابتكار العالمي بالقدرات الوطنية وبناء شراكات راسخة تُعزز جاهزية ومرونة وفعالية القوات المسلحة وأجهزة إنفاذ القانون والأمن العام وفِرق الاستجابة للطوارئ. نطمح للمساهمة في بناء مستقبل أكثر أماناً واستقراراً عبر تقديم تقنيات موثوقة وخدمات متميزة لا تقبل المساومة.",
-      missionLabel: "غايتنا", missionTitle: "غايتنا",
-      missionText: "نهدف إلى تزويد المؤسسات الحكومية والدفاعية في دولة الإمارات العربية المتحدة بتقنيات مبتكرة وموثوقة وحيوية، وذلك من خلال تمثيل كبرى شركات التصنيع العالمية وتقديم منتجات وخدمات وخبرات فنية استثنائية. نلتزم بدعم الجاهزية العملياتية والسلامة لقطاعات الجيش والأمن وإنفاذ القانون والاستجابة للطوارئ في دولة الإمارات، مع الحفاظ على أعلى معايير المهنية والامتثال والنزاهة.",
       dir: "rtl", align: "right"
     }
   };
@@ -776,98 +865,61 @@ function VisionMission() {
       {/* Content wrap — text sits above videos */}
       <div className="wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", height: 560 }}>
 
-        {/* Text columns */}
+        {/* Language Toggle */}
+        <div style={{ position: "absolute", top: 32, left: "50%", transform: "translateX(-50%)", zIndex: 10, display: "flex", gap: "12px", alignItems: "center" }}>
+          <button onClick={() => setShowAr(false)} style={{ background: !showAr ? "var(--accent)" : "transparent", color: !showAr ? "#000" : "#fff", border: "1px solid var(--accent)", padding: "6px 22px", cursor: "pointer", fontFamily: "inherit", fontSize: 13, fontWeight: 600, borderRadius: "24px", transition: "all 0.3s", outline: "none" }}>EN</button>
+          <div style={{ width: 1, height: 16, background: "rgba(255,255,255,0.3)" }} />
+          <button onClick={() => setShowAr(true)} style={{ background: showAr ? "var(--accent)" : "transparent", color: showAr ? "#000" : "#fff", border: "1px solid var(--accent)", padding: "6px 22px", cursor: "pointer", fontFamily: "inherit", fontSize: 13, fontWeight: 600, borderRadius: "24px", transition: "all 0.3s", outline: "none" }}>AR</button>
+        </div>
 
-            {/* Text columns — vertically centered inside remaining card space */}
-            <div style={{ position: "relative", flex: 1, overflow: "hidden", minHeight: 460 }}>
+        {/* Text columns — vertically centered inside remaining card space */}
+        <div style={{ position: "relative", flex: 1, overflow: "hidden", minHeight: 460 }}>
 
-              {/* AR layer */}
-              <div className={`vm-layer ${showAr ? "active" : ""}`} style={{
-                ...layerBase,
-                transform: showAr ? "translateX(0)" : "translateX(-100%)",
-                pointerEvents: showAr ? "auto" : "none",
-                fontFamily: "'Cairo','Noto Sans Arabic',sans-serif",
-                direction: "rtl"
-              }}>
-                <div style={{ display: "flex", width: "100%", alignItems: "center", height: "100%", position: "relative" }}>
-                  <div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: 1, background: "rgba(255,255,255,0.12)", transform: "translateX(-50%)" }} />
-                  <div style={{ display: "flex", width: "100%", alignItems: "flex-start", position: "relative" }}>
-                    
-                    <div style={{ ...colStyle, alignItems: "flex-end" }}>
-                      <div style={{ width: "100%", maxWidth: 520, display: "flex", flexDirection: "column", alignItems: "flex-end", textAlign: "right" }}>
-                        <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{arC.missionLabel}</div>
-                        <h3 style={{ color: "#fff", margin: "0", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{arC.missionTitle}</h3>
-                      </div>
-                    </div>
-
-                    <div style={{ ...colStyle, alignItems: "flex-end" }}>
-                      <div style={{ width: "100%", maxWidth: 520, display: "flex", flexDirection: "column", alignItems: "flex-end", textAlign: "right" }}>
-                        <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{arC.visionLabel}</div>
-                        <h3 style={{ color: "#fff", margin: "0", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{arC.visionTitle}</h3>
-                      </div>
-                    </div>
-
-                  </div>
-                </div>
-              </div>
-
-              {/* EN layer */}
-              <div className={`vm-layer ${!showAr ? "active" : ""}`} style={{
-                ...layerBase,
-                transform: showAr ? "translateX(100%)" : "translateX(0)",
-                pointerEvents: showAr ? "none" : "auto",
-                direction: "ltr"
-              }}>
-                <div style={{ display: "flex", width: "100%", alignItems: "center", height: "100%", position: "relative" }}>
-                  <div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: 1, background: "rgba(255,255,255,0.12)", transform: "translateX(-50%)" }} />
-                  <div style={{ display: "flex", width: "100%", alignItems: "flex-start", position: "relative" }}>
-                    
-                    <div style={{ ...colStyle, alignItems: "flex-start" }}>
-                      <div style={{ width: "100%", maxWidth: 520, display: "flex", flexDirection: "column", alignItems: "flex-start", textAlign: "left" }}>
-                        <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{enC.visionLabel}</div>
-                        <h3 style={{ color: "#fff", margin: "0", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{enC.visionTitle}</h3>
-                      </div>
-                    </div>
-
-                    <div style={{ ...colStyle, alignItems: "flex-start" }}>
-                      <div style={{ width: "100%", maxWidth: 520, display: "flex", flexDirection: "column", alignItems: "flex-start", textAlign: "left" }}>
-                        <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{enC.missionLabel}</div>
-                        <h3 style={{ color: "#fff", margin: "0", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{enC.missionTitle}</h3>
-                      </div>
-                    </div>
-
-                  </div>
-                </div>
-              </div>
-
-            </div>{/* end text columns */}
-            
-            {/* Footer row: nav controls */}
-            <div style={{ position: "absolute", top: "50%", transform: "translateY(-50%)", left: 0, right: 0, display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 32px", zIndex: 10, pointerEvents: "none" }}>
-              {/* Left arrow */}
-              <button onClick={() => navigate(-1)} style={{
-                background: "none", border: "1px solid rgba(255,255,255,0.25)", borderRadius: "50%",
-                width: 34, height: 34, cursor: "pointer", color: "#fff", fontSize: 14,
-                display: "flex", alignItems: "center", justifyContent: "center",
-                transition: "border-color 0.3s, background 0.3s", flexShrink: 0,
-                pointerEvents: "auto"
-              }}
-              onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.1)"; e.currentTarget.style.borderColor = "var(--accent)"; }}
-              onMouseLeave={e => { e.currentTarget.style.background = "none"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.25)"; }}
-              aria-label="Previous">&#8592;</button>
-
-              {/* Right arrow */}
-              <button onClick={() => navigate(1)} style={{
-                background: "none", border: "1px solid rgba(255,255,255,0.25)", borderRadius: "50%",
-                width: 34, height: 34, cursor: "pointer", color: "#fff", fontSize: 14,
-                display: "flex", alignItems: "center", justifyContent: "center",
-                transition: "border-color 0.3s, background 0.3s", flexShrink: 0,
-                pointerEvents: "auto"
-              }}
-              onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.1)"; e.currentTarget.style.borderColor = "var(--accent)"; }}
-              onMouseLeave={e => { e.currentTarget.style.background = "none"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.25)"; }}
-              aria-label="Next">&#8594;</button>
+          {/* ENGLISH LAYER */}
+          <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "var(--vm-direction)", alignItems: "center", justifyContent: "center", padding: "0 160px", height: "var(--vm-layer-height)", opacity: showAr ? 0 : 1, visibility: showAr ? "hidden" : "visible", transition: "opacity 0.6s ease" }}>
+            {/* Left Column (Vision) */}
+            <div style={{ flex: 1, width: "var(--vm-cell-width)", height: "var(--vm-cell-height)", padding: "0 50px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+              <h2 style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 48, margin: "0 0 10px 0", letterSpacing: "2px", color: "var(--accent)", textAlign: "left" }}>OUR VISION</h2>
+              <p style={{ fontSize: "15px", lineHeight: 1.5, color: "var(--fg-mute)", margin: 0, textAlign: "justify" }}>
+                To be the leading partner for the United Arab Emirates in the field of defense and security solutions, and to be recognized for our outstanding ability to connect global innovation with national capabilities and build solid partnerships that enhance the readiness, resilience, and effectiveness of the armed forces, law enforcement agencies, public security, and emergency response teams. We aspire to contribute to building a safer and more stable future by providing reliable technologies and uncompromising exceptional services.
+              </p>
             </div>
+
+            {/* Divider */}
+            <div style={{ width: "var(--vm-divider-width)", height: "var(--vm-divider-height)", background: "rgba(255,255,255,0.2)", margin: "var(--vm-divider-margin)", display: "var(--vm-divider-display)", alignSelf: "stretch" }}></div>
+
+            {/* Right Column (Mission) */}
+            <div style={{ flex: 1, width: "var(--vm-cell-width)", height: "var(--vm-cell-height)", padding: "0 50px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+              <h2 style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 48, margin: "0 0 10px 0", letterSpacing: "2px", color: "var(--accent)", textAlign: "left" }}>OUR MISSION</h2>
+              <p style={{ fontSize: "15px", lineHeight: 1.5, color: "var(--fg-mute)", margin: 0, textAlign: "justify" }}>
+                To provide government and defense organizations in the United Arab Emirates with innovative, reliable, and mission-critical technologies by representing leading international manufacturers and delivering exceptional products, services, and technical expertise. We are committed to supporting the operational readiness and safety of the UAE's military, security, law enforcement, and emergency response sectors while upholding the highest standards of professionalism, compliance, and integrity.
+              </p>
+            </div>
+          </div>
+
+          {/* ARABIC LAYER */}
+          <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "var(--vm-direction)", alignItems: "center", justifyContent: "center", padding: "0 160px", height: "var(--vm-layer-height)", opacity: showAr ? 1 : 0, visibility: showAr ? "visible" : "hidden", transition: "opacity 0.6s ease", direction: "rtl" }}>
+            {/* Right Column (Vision) - RTL means first flex item is on the right */}
+            <div style={{ flex: 1, width: "var(--vm-cell-width)", height: "var(--vm-cell-height)", padding: "0 50px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+              <h2 style={{ fontFamily: "'Cairo', sans-serif", fontSize: 42, margin: "0 0 10px 0", color: "var(--accent)", textAlign: "right", fontWeight: 700 }}>رؤيتنا</h2>
+              <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--fg-mute)", margin: 0, textAlign: "justify", fontFamily: "'Cairo', sans-serif" }}>
+                أن نكون الشريك الرائد لدولة الإمارات العربية المتحدة في مجال حلول الدفاع والأمن، وأن نُعرف بقدرتنا المتميزة على ربط الابتكار العالمي بالقدرات الوطنية وبناء شراكات راسخة تُعزز جاهزية ومرونة وفعالية القوات المسلحة وأجهزة إنفاذ القانون والأمن العام وفِرق الاستجابة للطوارئ. نطمح للمساهمة في بناء مستقبل أكثر أماناً واستقراراً عبر تقديم تقنيات موثوقة وخدمات متميزة لا تقبل المساومة.
+              </p>
+            </div>
+
+            {/* Divider */}
+            <div style={{ width: "var(--vm-divider-width)", height: "var(--vm-divider-height)", background: "rgba(255,255,255,0.2)", margin: "var(--vm-divider-margin)", display: "var(--vm-divider-display)", alignSelf: "stretch" }}></div>
+
+            {/* Left Column (Mission) */}
+            <div style={{ flex: 1, width: "var(--vm-cell-width)", height: "var(--vm-cell-height)", padding: "0 50px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+              <h2 style={{ fontFamily: "'Cairo', sans-serif", fontSize: 42, margin: "0 0 10px 0", color: "var(--accent)", textAlign: "right", fontWeight: 700 }}>غايتنا</h2>
+              <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--fg-mute)", margin: 0, textAlign: "justify", fontFamily: "'Cairo', sans-serif" }}>
+                نهدف إلى تزويد المؤسسات الحكومية والدفاعية في دولة الإمارات العربية المتحدة بتقنيات مبتكرة وموثوقة وحيوية، وذلك من خلال تمثيل كبرى شركات التصنيع العالمية وتقديم منتجات وخدمات وخبرات فنية استثنائية. نلتزم بدعم الجاهزية العملياتية والسلامة لقطاعات الجيش والأمن وإنفاذ القانون والاستجابة للطوارئ في دولة الإمارات، مع الحفاظ على أعلى معايير المهنية والامتثال والنزاهة.
+              </p>
+            </div>
+          </div>
+
+        </div>{/* end text columns */}
 
       </div>{/* end wrap */}
     </section>);
@@ -921,6 +973,9 @@ function Contact() {
       gridArea: "1 / 1",
       width: "100%",
       pointerEvents: isActive ? "auto" : "none",
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "center"
     }} dir={c.dir}>
       <h2 style={{
         fontSize: "clamp(26px, 3vw, 38px)",
@@ -1283,77 +1338,130 @@ function SVGMap() {
 
 }
 
-function Footer() {
-  return (
-    <footer className="foot" id="footer">
-      <div className="foot-grid">
-        <div style={{ display: "inline-block", verticalAlign: "top", maxWidth: 265 }}>
-          <div className="brand" style={{ marginBottom: 18 }}>
-            <img src="assets/wolfsbane-logo-new.png" alt="WolfSbane"
-            style={{ width: "100%", height: "auto", display: "block", objectFit: "contain", mixBlendMode: "screen", marginLeft: -7 }} />
-          </div>
-          <p style={{ color: "var(--fg-mute)", fontSize: 13, lineHeight: 1.6, width: "100%", margin: 0, textAlign: "left", wordBreak: "break-word" }}>
-            UAE-based defense equipment supplier. Tactical, CBRN, communication,
-            and military support equipment for those who operate at the edge.
-          </p>
+const capabilitiesData = {
+  "Chemical Defense": {
+    title: "Chemical Defense",
+    text: "We provide advanced Chemical, Biological, Radiological, and Nuclear (CBRN) defense solutions designed to enhance detection, protection, decontamination, and operational readiness. Our products and services support military, security, and emergency response organizations in safeguarding personnel and critical assets against CBRN threats."
+  },
+  "Tactical Equipment": {
+    title: "Tactical Equipment",
+    text: "We supply high-performance tactical equipment that enhances mission effectiveness, operational safety, and mobility. Our portfolio includes mission-ready solutions designed to meet the demanding requirements of defense, law enforcement, and specialized security forces."
+  },
+  "Communication Systems": {
+    title: "Communication Systems",
+    text: "Reliable communication is essential to mission success. We provide advanced communication systems that enable secure, efficient, and uninterrupted connectivity for military and security operations, ensuring effective coordination in all operational environments."
+  },
+  "Field Engineering": {
+    title: "Field Engineering",
+    text: "Our field engineering solutions support military operations with equipment and systems designed for mobility, infrastructure development, force protection, and operational sustainment. We work with leading manufacturers to deliver reliable engineering capabilities for diverse mission requirements."
+  },
+  "Tents & Shelters": {
+    title: "Tents and Shelters",
+    text: "We offer durable and rapidly deployable tents and shelter systems designed for military, emergency response, and field operations. Our solutions provide safe, reliable, and adaptable accommodation, command, medical, and storage facilities in challenging environments."
+  }
+};
 
-        </div>
-        <div>
-          <h4>Capabilities</h4>
-          <ul>
-            <li><a href="#capabilities">Chemical Defense</a></li>
-            <li><a href="#capabilities">Tactical Equipment</a></li>
-            <li><a href="#capabilities">Communication Systems</a></li>
-            <li><a href="#capabilities">Field Engineering</a></li>
-            <li><a href="#capabilities">Tents &amp; Shelters</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Quick Links</h4>
-          <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="why-choose-us.html">Why WolfSbane</a></li>
-            <li><a href="#footer">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Contact</h4>
-          <ul>
-            <li>9th Floor, Office No. 902, Bldg. No. 6<br />Al Nahyan-E25, Abu Dhabi, UAE</li>
-            <li><a href="mailto:info@wolfsbane.ae">info@wolfsbane.ae</a></li>
-            <li>+971 2 677 9991</li>
-          </ul>
-          <a href="https://maps.app.goo.gl/2Ug5XCJnb61bKFUJA" target="_blank" rel="noopener noreferrer"
-            style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 14,
-              fontSize: 11, fontFamily: "JetBrains Mono, monospace", letterSpacing: "0.1em",
-              color: "var(--accent)", textDecoration: "none", opacity: 0.85,
-              transition: "opacity 0.2s" }}
-            onMouseEnter={e => e.currentTarget.style.opacity = 1}
-            onMouseLeave={e => e.currentTarget.style.opacity = 0.85}>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
-              <circle cx="12" cy="9" r="2.5"/>
-            </svg>
-            VIEW ON MAP
-          </a>
-        </div>
-        <div>
-          <div className="foot-map" style={{ marginTop: 0, width: "100%", height: 120 }}>
-            <iframe
-              src="https://maps.google.com/maps?q=24.46349,54.38602&z=15&output=embed"
-              allowFullScreen={false}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Wolfsbane HQ Location"
-            />
+function Footer() {
+  const [activeCap, setActiveCap] = React.useState(null);
+
+  return (
+    <>
+      <footer className="foot" id="footer">
+        <div className="foot-grid">
+          <div style={{ display: "inline-block", verticalAlign: "top", maxWidth: 265 }}>
+            <div className="brand" style={{ marginBottom: 18 }}>
+              <img src="assets/wolfsbane-logo-new.png" alt="WolfSbane"
+              style={{ width: "100%", height: "auto", display: "block", objectFit: "contain", mixBlendMode: "screen", marginLeft: -7 }} />
+            </div>
+            <p style={{ color: "var(--fg-mute)", fontSize: 13, lineHeight: 1.6, width: "100%", margin: 0, textAlign: "left", wordBreak: "break-word" }}>
+              UAE-based defense equipment supplier. Tactical, CBRN, communication,
+              and military support equipment for those who operate at the edge.
+            </p>
+          </div>
+          <div>
+            <h4>Capabilities</h4>
+            <ul>
+              <li><a href="#footer" onClick={(e) => { e.preventDefault(); setActiveCap("Chemical Defense"); }}>Chemical Defense</a></li>
+              <li><a href="#footer" onClick={(e) => { e.preventDefault(); setActiveCap("Tactical Equipment"); }}>Tactical Equipment</a></li>
+              <li><a href="#footer" onClick={(e) => { e.preventDefault(); setActiveCap("Communication Systems"); }}>Communication Systems</a></li>
+              <li><a href="#footer" onClick={(e) => { e.preventDefault(); setActiveCap("Field Engineering"); }}>Field Engineering</a></li>
+              <li><a href="#footer" onClick={(e) => { e.preventDefault(); setActiveCap("Tents & Shelters"); }}>Tents &amp; Shelters</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#about">About</a></li>
+              <li><a href="why-choose-us.html">Why WolfSbane</a></li>
+              <li><a href="#footer">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <ul>
+              <li>9th Floor, Office No. 902, Bldg. No. 6<br />Al Nahyan-E25, Abu Dhabi, UAE</li>
+              <li><a href="mailto:info@wolfsbane.ae">info@wolfsbane.ae</a></li>
+              <li>+971 2 677 9991</li>
+            </ul>
+            <a href="https://maps.app.goo.gl/2Ug5XCJnb61bKFUJA" target="_blank" rel="noopener noreferrer"
+              style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 14,
+                fontSize: 11, fontFamily: "JetBrains Mono, monospace", letterSpacing: "0.1em",
+                color: "var(--accent)", textDecoration: "none", opacity: 0.85,
+                transition: "opacity 0.2s" }}
+              onMouseEnter={e => e.currentTarget.style.opacity = 1}
+              onMouseLeave={e => e.currentTarget.style.opacity = 0.85}>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                <circle cx="12" cy="9" r="2.5"/>
+              </svg>
+              VIEW ON MAP
+            </a>
+          </div>
+          <div>
+            <div className="foot-map" style={{ marginTop: 0, width: "100%", height: 120 }}>
+              <iframe
+                src="https://maps.google.com/maps?q=24.46349,54.38602&z=15&output=embed"
+                allowFullScreen={false}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Wolfsbane HQ Location"
+              />
+            </div>
           </div>
         </div>
-      </div>
-      <div className="copy">
-        <span>© 2026 WOLFSBANE DEF–SUP · ALL RIGHTS RESERVED</span>
-        <span>BUILD 24.05 · UAE</span>
-      </div>
-    </footer>);
+        <div className="copy">
+          <span>© 2026 WOLFSBANE DEF–SUP · ALL RIGHTS RESERVED</span>
+          <span>BUILD 24.05 · UAE</span>
+        </div>
+      </footer>
+
+      {activeCap && capabilitiesData[activeCap] && (
+        <div style={{
+          position: "fixed", inset: 0, zIndex: 9999, display: "flex", alignItems: "center", justifyContent: "center",
+          background: "rgba(0,0,0,0.85)", backdropFilter: "blur(6px)"
+        }} onClick={() => setActiveCap(null)}>
+          <div style={{
+            background: "var(--panel)", border: "1px solid rgba(255,255,255,0.1)", padding: "40px", maxWidth: "600px", width: "90%",
+            position: "relative", borderRadius: "8px", boxShadow: "0 20px 40px rgba(0,0,0,0.5)"
+          }} onClick={e => e.stopPropagation()}>
+            <button onClick={() => setActiveCap(null)} style={{
+              position: "absolute", top: "20px", right: "20px", background: "none", border: "none", color: "var(--fg-mute)",
+              cursor: "pointer", fontSize: "28px", lineHeight: 1
+            }}>&times;</button>
+            <div style={{ fontFamily: "JetBrains Mono, monospace", fontSize: "11px", color: "var(--accent)", letterSpacing: "0.22em", textTransform: "uppercase", marginBottom: "16px" }}>
+              Capability Detail
+            </div>
+            <h3 style={{ fontFamily: "Bebas Neue, sans-serif", fontSize: "42px", color: "white", margin: "0 0 16px", letterSpacing: "0.03em" }}>
+              {capabilitiesData[activeCap].title}
+            </h3>
+            <p style={{ color: "var(--fg-mute)", fontSize: "15px", lineHeight: 1.7, margin: 0, textAlign: "justify" }}>
+              {capabilitiesData[activeCap].text}
+            </p>
+          </div>
+        </div>
+      )}
+    </>
+  );
 }
 
 /* ============================================================ */
@@ -1848,7 +1956,7 @@ function Suppliers() {
             backdropFilter: "blur(8px)"
           }} className="supplier-stats">
             {[
-            ["17+", "Global Suppliers"],
+            ["8", "Global Suppliers"],
             ["12", "Countries Represented"],
             ["6", "Equipment Categories"],
             ["ISO", "9001:2015 Compliant"]].
@@ -1890,7 +1998,7 @@ function Suppliers() {
               const all = SUPPLIER_DIRECTORY.flatMap((r) => r.items);
               const featured = all.filter((s) => s.logo);
               const rest = all.filter((s) => !s.logo);
-              return [...featured, ...rest];
+              return [...featured, ...rest].slice(0, 8);
             })().map((s, i) =>
             <article key={s.name}
             onClick={(e) => { if (!s.url) return; if (s.url.startsWith("#")) { window.location.hash = s.url; } else { window.open(s.url, "_blank", "noopener,noreferrer"); } }}
@@ -1899,6 +2007,7 @@ function Suppliers() {
               padding: "26px 26px 22px",
               background: "#FFFFFF",
               border: "1px solid #D8DADD",
+              borderRadius: 8,
               minHeight: 220,
               display: "flex", flexDirection: "column",
               cursor: s.url ? "pointer" : "default",
@@ -1932,8 +2041,9 @@ function Suppliers() {
                 {/* logo placeholder */}
                 <div style={{
                 width: "100%", height: 88,
-                background: "#F4F5F6",
+                background: "#6B7280",
                 border: s.logo ? "none" : "1px dashed #D8DADD",
+                borderRadius: 4,
                 display: "flex", alignItems: "center", justifyContent: "center",
                 marginBottom: 18,
                 overflow: "hidden"
@@ -2048,31 +2158,102 @@ function Suppliers() {
 /* ============================================================ */
 
 function ProductDetailsModal({ product, onClose }) {
+  const [currentIdx, setCurrentIdx] = useState(0);
+
+  // Reset index when product changes
+  useEffect(() => {
+    setCurrentIdx(0);
+  }, [product]);
+
+  const [touchStart, setTouchStart] = useState(null);
+
   if (!product) return null;
+
+  const validImages = (product.images || [product.image]).filter(img => /\.(png|jpe?g|gif|webp)$/i.test(img));
+  const images = validImages.length > 0 ? validImages : [product.image];
+  const hasMultiple = images.length > 1;
+
+  const nextImg = (e) => {
+    if (e) e.stopPropagation();
+    setCurrentIdx(i => (i + 1) % images.length);
+  };
+  const prevImg = (e) => {
+    if (e) e.stopPropagation();
+    setCurrentIdx(i => (i - 1 + images.length) % images.length);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === "ArrowRight") nextImg();
+    if (e.key === "ArrowLeft") prevImg();
+    if (e.key === "Escape") onClose();
+  };
+
+  const handleTouchStart = (e) => setTouchStart(e.touches[0].clientX);
+  const handleTouchEnd = (e) => {
+    if (!touchStart) return;
+    const touchEnd = e.changedTouches[0].clientX;
+    if (touchStart - touchEnd > 50) nextImg();
+    if (touchStart - touchEnd < -50) prevImg();
+    setTouchStart(null);
+  };
+
   return (
     <div style={{
       position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
       backgroundColor: "rgba(0,0,0,0.8)", zIndex: 9999,
       display: "flex", justifyContent: "center", alignItems: "center",
       padding: 24, backdropFilter: "blur(4px)"
-    }} onClick={onClose}>
+    }} onClick={onClose} onKeyDown={handleKeyDown} tabIndex={0} ref={el => el && el.focus()}>
       <div style={{
         backgroundColor: "#111214", border: "1px solid #30343D",
         borderRadius: 8, maxWidth: 600, width: "100%", padding: 24,
         position: "relative"
-      }} onClick={e => e.stopPropagation()}>
+      }} onClick={e => e.stopPropagation()}
+      onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
         <button onClick={onClose} style={{
           position: "absolute", top: 12, right: 12,
           background: "none", border: "none", color: "#9097A0",
-          fontSize: 24, cursor: "pointer"
+          fontSize: 24, cursor: "pointer", zIndex: 10
         }}>×</button>
-        <div style={{ textAlign: "center", marginBottom: 20 }}>
-          <img src={product.image} alt={product.name} style={{
-            maxWidth: "100%", maxHeight: 300, objectFit: "contain", borderRadius: 4
-          }} />
+
+        <div style={{ textAlign: "center", marginBottom: 20, position: "relative", height: 300, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          {images.map((img, i) => (
+            <img key={i} src={img} alt={product.name} style={{
+              maxWidth: "100%", maxHeight: "100%", objectFit: "contain", borderRadius: 4,
+              position: "absolute", transition: "opacity 0.3s ease",
+              opacity: currentIdx === i ? 1 : 0, pointerEvents: currentIdx === i ? "auto" : "none"
+            }} />
+          ))}
+
+          {hasMultiple && (
+            <>
+              <button onClick={prevImg} style={{
+                position: "absolute", left: -10, top: "50%", transform: "translateY(-50%)",
+                background: "rgba(0,0,0,0.5)", border: "1px solid rgba(255,255,255,0.1)", color: "white", padding: "12px",
+                cursor: "pointer", borderRadius: "50%", fontSize: 18, zIndex: 2, display: "flex", alignItems: "center", justifyContent: "center"
+              }}>‹</button>
+              <button onClick={nextImg} style={{
+                position: "absolute", right: -10, top: "50%", transform: "translateY(-50%)",
+                background: "rgba(0,0,0,0.5)", border: "1px solid rgba(255,255,255,0.1)", color: "white", padding: "12px",
+                cursor: "pointer", borderRadius: "50%", fontSize: 18, zIndex: 2, display: "flex", alignItems: "center", justifyContent: "center"
+              }}>›</button>
+              <div style={{
+                position: "absolute", bottom: -10, left: "50%", transform: "translateX(-50%)",
+                display: "flex", gap: 6, zIndex: 2
+              }}>
+                {images.map((_, i) => (
+                  <div key={i} style={{
+                    width: 6, height: 6, borderRadius: "50%",
+                    background: currentIdx === i ? "var(--accent)" : "#40444D",
+                    transition: "background 0.3s ease"
+                  }} />
+                ))}
+              </div>
+            </>
+          )}
         </div>
         <h3 style={{
-          fontFamily: "Bebas Neue, sans-serif", fontSize: 28, color: "white", margin: "0 0 12px 0", letterSpacing: "0.02em"
+          fontFamily: "Bebas Neue, sans-serif", fontSize: 28, color: "white", margin: "24px 0 12px 0", letterSpacing: "0.02em"
         }}>{product.name}</h3>
         <p style={{
           color: "#A0A7B0", fontSize: 14, lineHeight: 1.6, margin: 0
@@ -2102,7 +2283,6 @@ function SupplierCatalog({ name }) {
               {name} Catalog
             </h1>
           </div>
-          {logo && <img src={logo} alt={name} style={{ height: 60, objectFit: "contain", backgroundColor: "black", padding: 8, borderRadius: 8 }} />}
         </div>
         
         {products.length === 0 ? (
@@ -2111,23 +2291,72 @@ function SupplierCatalog({ name }) {
           <div style={{
             display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 24
           }}>
-            {products.map(p => (
-              <div key={p.id} onClick={() => setSelectedProduct(p)} style={{
-                backgroundColor: "#16181A", border: "1px solid #30343D", borderRadius: 8,
-                overflow: "hidden", cursor: "pointer", transition: "transform 0.2s, borderColor 0.2s"
-              }}
-              onMouseEnter={e => e.currentTarget.style.borderColor = "var(--accent)"}
-              onMouseLeave={e => e.currentTarget.style.borderColor = "#30343D"}>
-                <div style={{ height: 200, backgroundColor: "#111214", padding: 16, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <img src={p.image} alt={p.name} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }} />
+            <style>{`
+              .catalog-card:hover .catalog-hover-overlay { opacity: 1 !important; }
+              .catalog-card:hover .catalog-img { transform: scale(1.05) !important; }
+            `}</style>
+            {products.map(p => {
+              const validImages = (p.images || [p.image]).filter(img => /\.(png|jpe?g|gif|webp)$/i.test(img));
+              const images = validImages.length > 0 ? validImages : [p.image];
+              const imgCount = images.length;
+              return (
+                <div key={p.id} onClick={() => setSelectedProduct(p)} style={{
+                  backgroundColor: "#16181A", border: "1px solid #30343D", borderRadius: 8,
+                  overflow: "hidden", cursor: "pointer", transition: "all 0.3s ease",
+                  position: "relative"
+                }}
+                className="catalog-card"
+                onMouseEnter={e => {
+                  e.currentTarget.style.borderColor = "var(--accent)";
+                  e.currentTarget.style.transform = "translateY(-4px)";
+                  e.currentTarget.style.boxShadow = "0 8px 24px rgba(0,0,0,0.4)";
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.borderColor = "#30343D";
+                  e.currentTarget.style.transform = "none";
+                  e.currentTarget.style.boxShadow = "none";
+                }}>
+                  <div style={{ height: 200, backgroundColor: "#111214", padding: 16, display: "flex", alignItems: "center", justifyContent: "center", position: "relative" }}>
+                    <img src={images[0]} alt={p.name} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", transition: "transform 0.3s ease" }} className="catalog-img" />
+                    
+                    {/* Hover overlay */}
+                    <div className="catalog-hover-overlay" style={{
+                      position: "absolute", inset: 0, backgroundColor: "rgba(0,0,0,0.6)",
+                      display: "flex", alignItems: "center", justifyContent: "center",
+                      opacity: 0, transition: "opacity 0.2s ease"
+                    }}>
+                      <span style={{
+                        color: "white", fontFamily: "Inter, sans-serif", fontSize: 13,
+                        fontWeight: 500, letterSpacing: "0.05em", display: "flex", alignItems: "center", gap: 6,
+                        border: "1px solid rgba(255,255,255,0.2)", padding: "8px 16px", borderRadius: 20,
+                        backgroundColor: "rgba(255,255,255,0.05)", backdropFilter: "blur(2px)"
+                      }}>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                        View Details
+                      </span>
+                    </div>
+
+                    {/* Image count badge */}
+                    {imgCount > 1 && (
+                      <div style={{
+                        position: "absolute", top: 12, right: 12, backgroundColor: "rgba(0,0,0,0.7)",
+                        padding: "4px 8px", borderRadius: 4, color: "white", fontSize: 11,
+                        fontFamily: "Inter, sans-serif", fontWeight: 600, border: "1px solid #30343D",
+                        display: "flex", alignItems: "center", gap: 4
+                      }}>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        {imgCount}
+                      </div>
+                    )}
+                  </div>
+                  <div style={{ padding: 16 }}>
+                    <h4 style={{
+                      fontFamily: "Bebas Neue, sans-serif", fontSize: 20, color: "white", margin: 0, letterSpacing: "0.02em"
+                    }}>{p.name}</h4>
+                  </div>
                 </div>
-                <div style={{ padding: 16 }}>
-                  <h4 style={{
-                    fontFamily: "Bebas Neue, sans-serif", fontSize: 20, color: "white", margin: 0, letterSpacing: "0.02em"
-                  }}>{p.name}</h4>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
@@ -2161,8 +2390,10 @@ function App() {
   }, [route.kind]);
 
   const goHome = () => {
-    history.pushState("", document.title, window.location.pathname + window.location.search);
-    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    window.location.hash = "";
+    setTimeout(() => {
+      history.replaceState("", document.title, window.location.pathname + window.location.search);
+    }, 10);
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
