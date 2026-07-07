@@ -675,7 +675,6 @@ function About() {
 
 function VisionMission() {
   const [showAr, setShowAr] = useState(true);
-  const vid1Ref = useRef(null);
   const vid2Ref = useRef(null);
   const sectionRef = useRef(null);
   const startedRef = useRef(false);
@@ -685,8 +684,6 @@ function VisionMission() {
     setShowAr(v => !v);
   }
 
-  // Both videos pre-roll together — crossfade opacity only, zero gap
-  // vid1 = reveal shot (plays once then fades to vid2)
   // vid2 = loop (runs continuously underneath)
   useEffect(() => {
     const section = sectionRef.current;
@@ -694,26 +691,16 @@ function VisionMission() {
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !startedRef.current) {
         startedRef.current = true;
-        // Start vid2 (loop) immediately at opacity 0 — no gap when vid1 ends
+        // Start vid2 (loop) immediately
         if (vid2Ref.current) { vid2Ref.current.currentTime = 0; vid2Ref.current.play().catch(() => {}); }
-        // Start vid1 (reveal) at opacity 1
-        if (vid1Ref.current) { vid1Ref.current.currentTime = 0; vid1Ref.current.play().catch(() => {}); }
       }
     }, { threshold: 0.15 });
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
 
-  // vid1 ends → crossfade to vid2 (already playing, no reset needed)
-  function onVid1Ended() {
-    if (vid1Ref.current) vid1Ref.current.pause();
   }
 
-  // activeVid state replaced by vid1 ended flag — track via ref
-  const [vid1Done, setVid1Done] = useState(false);
-  function handleVid1End() {
-    setVid1Done(true);
-    if (vid1Ref.current) vid1Ref.current.pause();
   }
 
   // end of useEffect
@@ -779,29 +766,14 @@ function VisionMission() {
     <section ref={sectionRef} id="vision" data-screen-label="08 Vision & Mission"
       style={{ position: "relative", overflow: "hidden", background: "var(--bg-2)", padding: "0", minHeight: 560 }}>
 
-      {/* Video 1 — full bleed across entire section */}
-      <video ref={vid1Ref} src="assets/video1.mp4" muted playsInline preload="auto"
-        onEnded={handleVid1End}
-        style={{
-          position: "absolute", inset: 0,
-          width: "100%", height: "125%",
-          objectFit: "cover", objectPosition: "50% 30%",
-          zIndex: 0,
-          transform: "translateY(calc(-18% - 10px))",
-          opacity: vid1Done ? 0 : 1,
-          transition: "opacity 1.4s ease"
-        }} />
-
-      {/* Video 2 — loops full bleed */}
+      {/* Video — loops full bleed */}
       <video ref={vid2Ref} src="assets/video2-loop.mp4" muted loop playsInline preload="auto"
         style={{
           position: "absolute", inset: 0,
           width: "100%", height: "125%",
           objectFit: "cover", objectPosition: "50% 30%",
           zIndex: 0,
-          transform: "translateY(calc(-18% - 10px))",
-          opacity: vid1Done ? 1 : 0,
-          transition: "opacity 1.4s ease"
+          transform: "translateY(calc(-18% - 10px))"
         }} />
 
       {/* Dim overlay — darkens video slightly, keeps text readable */}
