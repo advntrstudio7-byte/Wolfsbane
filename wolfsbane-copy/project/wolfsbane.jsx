@@ -730,10 +730,12 @@ function VisionMission() {
   const layerBase = {
     position: "absolute",
     top: 0, left: 0,
-    width: "100%", height: "var(--vm-layer-height, 100%)",
-    display: "flex",
-    flexDirection: "var(--vm-direction, row)",
+    width: "100%", height: "100%",
     boxSizing: "border-box",
+    padding: "60px 70px",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
     overflow: "hidden",
     transform: "translateZ(0)",
     backfaceVisibility: "hidden",
@@ -741,17 +743,11 @@ function VisionMission() {
     transition: "transform 1.2s cubic-bezier(0.4,0,0.2,1)"
   };
 
-  // Cell — exactly half width, full height, content centered both axes
-  const cellBase = {
-    width: "var(--vm-cell-width, 50%)",
-    height: "var(--vm-cell-height, 100%)",
-    flexShrink: 0,
+  const colStyle = {
+    flex: 1,
     display: "flex",
     flexDirection: "column",
-    justifyContent: "center",
-    alignItems: "center",
-    textAlign: "center",
-    padding: "var(--vm-cell-padding, 48px 48px)",
+    padding: "0 20px",
     boxSizing: "border-box"
   };
 
@@ -766,10 +762,9 @@ function VisionMission() {
       <video ref={vid2Ref} src="assets/Loop2.mp4" muted loop playsInline preload="auto"
         style={{
           position: "absolute", inset: 0,
-          width: "100%", height: "125%",
-          objectFit: "cover", objectPosition: "50% 30%",
-          zIndex: 0,
-          transform: "translateY(calc(-18% - 10px))"
+          width: "100%", height: "100%",
+          objectFit: "cover", objectPosition: "center",
+          zIndex: 0
         }} />
 
       {/* Dim overlay — darkens video slightly, keeps text readable */}
@@ -792,18 +787,29 @@ function VisionMission() {
                 transform: showAr ? "translateX(0)" : "translateX(-100%)",
                 pointerEvents: showAr ? "auto" : "none",
                 fontFamily: "'Cairo','Noto Sans Arabic',sans-serif",
-                alignItems: "center"
-              }} dir="rtl">
-                <div style={cellBase}>
-                  <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{arC.visionLabel}</div>
-                  <h3 style={{ color: "#fff", margin: "0 0 16px", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{arC.visionTitle}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.75, maxWidth: 420, textAlign: "justify", textAlignLast: "right", textJustify: "inter-word" }}>{arC.visionText}</p>
-                </div>
-                <div style={{ display: "var(--vm-divider-display, block)", width: "var(--vm-divider-width, 1px)", height: "var(--vm-divider-height, auto)", background: "rgba(255,255,255,0.12)", alignSelf: "stretch", flexShrink: 0, margin: "var(--vm-divider-margin, 40px 0)" }} />
-                <div style={cellBase}>
-                  <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{arC.missionLabel}</div>
-                  <h3 style={{ color: "#fff", margin: "0 0 16px", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{arC.missionTitle}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.75, maxWidth: 420, textAlign: "justify", textAlignLast: "right", textJustify: "inter-word" }}>{arC.missionText}</p>
+                direction: "rtl"
+              }}>
+                <div style={{ display: "flex", width: "100%", alignItems: "center", height: "100%", position: "relative" }}>
+                  <div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: 1, background: "rgba(255,255,255,0.12)", transform: "translateX(-50%)" }} />
+                  <div style={{ display: "flex", width: "100%", alignItems: "flex-start", position: "relative" }}>
+                    
+                    <div style={{ ...colStyle, alignItems: "flex-end" }}>
+                      <div style={{ width: "100%", maxWidth: 520, display: "flex", flexDirection: "column", alignItems: "flex-end", textAlign: "right" }}>
+                        <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{arC.missionLabel}</div>
+                        <h3 style={{ color: "#fff", margin: "0 0 28px 0", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{arC.missionTitle}</h3>
+                        <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.9, textAlign: "right", textJustify: "inter-word" }}>{arC.missionText}</p>
+                      </div>
+                    </div>
+
+                    <div style={{ ...colStyle, alignItems: "flex-end" }}>
+                      <div style={{ width: "100%", maxWidth: 520, display: "flex", flexDirection: "column", alignItems: "flex-end", textAlign: "right" }}>
+                        <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{arC.visionLabel}</div>
+                        <h3 style={{ color: "#fff", margin: "0 0 28px 0", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{arC.visionTitle}</h3>
+                        <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.9, textAlign: "right", textJustify: "inter-word" }}>{arC.visionText}</p>
+                      </div>
+                    </div>
+
+                  </div>
                 </div>
               </div>
 
@@ -812,18 +818,29 @@ function VisionMission() {
                 ...layerBase,
                 transform: showAr ? "translateX(100%)" : "translateX(0)",
                 pointerEvents: showAr ? "none" : "auto",
-                alignItems: "center"
-              }} dir="ltr">
-                <div style={cellBase}>
-                  <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{enC.visionLabel}</div>
-                  <h3 style={{ color: "#fff", margin: "0 0 16px", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{enC.visionTitle}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.75, maxWidth: 420, textAlign: "justify", textAlignLast: "left", textJustify: "inter-word" }}>{enC.visionText}</p>
-                </div>
-                <div style={{ display: "var(--vm-divider-display, block)", width: "var(--vm-divider-width, 1px)", height: "var(--vm-divider-height, auto)", background: "rgba(255,255,255,0.12)", alignSelf: "stretch", flexShrink: 0, margin: "var(--vm-divider-margin, 40px 0)" }} />
-                <div style={cellBase}>
-                  <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{enC.missionLabel}</div>
-                  <h3 style={{ color: "#fff", margin: "0 0 16px", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{enC.missionTitle}</h3>
-                  <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.75, maxWidth: 420, textAlign: "justify", textAlignLast: "left", textJustify: "inter-word" }}>{enC.missionText}</p>
+                direction: "rtl"
+              }}>
+                <div style={{ display: "flex", width: "100%", alignItems: "center", height: "100%", position: "relative" }}>
+                  <div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: 1, background: "rgba(255,255,255,0.12)", transform: "translateX(-50%)" }} />
+                  <div style={{ display: "flex", width: "100%", alignItems: "flex-start", position: "relative" }}>
+                    
+                    <div style={{ ...colStyle, alignItems: "flex-end" }}>
+                      <div style={{ width: "100%", maxWidth: 520, display: "flex", flexDirection: "column", alignItems: "flex-end", textAlign: "right" }}>
+                        <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{enC.missionLabel}</div>
+                        <h3 style={{ color: "#fff", margin: "0 0 28px 0", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{enC.missionTitle}</h3>
+                        <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.9, textAlign: "right", textJustify: "inter-word" }}>{enC.missionText}</p>
+                      </div>
+                    </div>
+
+                    <div style={{ ...colStyle, alignItems: "flex-end" }}>
+                      <div style={{ width: "100%", maxWidth: 520, display: "flex", flexDirection: "column", alignItems: "flex-end", textAlign: "right" }}>
+                        <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{enC.visionLabel}</div>
+                        <h3 style={{ color: "#fff", margin: "0 0 28px 0", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{enC.visionTitle}</h3>
+                        <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.9, textAlign: "right", textJustify: "inter-word" }}>{enC.visionText}</p>
+                      </div>
+                    </div>
+
+                  </div>
                 </div>
               </div>
 
