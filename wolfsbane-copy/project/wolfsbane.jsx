@@ -849,6 +849,7 @@ function VisionMission() {
 
       {/* Video — loops full bleed */}
       <video ref={vid2Ref} src="assets/Loop2.mp4" muted loop playsInline preload="auto"
+        className="vision-video"
         style={{
           position: "absolute", inset: 0,
           width: "100%", height: "100%",
@@ -857,7 +858,7 @@ function VisionMission() {
         }} />
 
       {/* Dim overlay — darkens video slightly, keeps text readable */}
-      <div style={{
+      <div className="vision-overlay" style={{
         position: "absolute", inset: 0, zIndex: 1,
         background: "rgba(0,0,0,0.35)"
       }} />
@@ -866,7 +867,7 @@ function VisionMission() {
       <div className="wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", height: 560 }}>
 
         {/* Language Toggle */}
-        <div style={{ position: "absolute", top: 32, left: "50%", transform: "translateX(-50%)", zIndex: 10, display: "flex", gap: "12px", alignItems: "center" }}>
+        <div className="vm-lang-toggle" style={{ position: "absolute", top: 32, left: "50%", transform: "translateX(-50%)", zIndex: 10, display: "flex", gap: "12px", alignItems: "center" }}>
           <button onClick={() => setShowAr(false)} style={{ background: !showAr ? "var(--accent)" : "transparent", color: !showAr ? "#000" : "#fff", border: "1px solid var(--accent)", padding: "6px 22px", cursor: "pointer", fontFamily: "inherit", fontSize: 13, fontWeight: 600, borderRadius: "24px", transition: "all 0.3s", outline: "none" }}>EN</button>
           <div style={{ width: 1, height: 16, background: "rgba(255,255,255,0.3)" }} />
           <button onClick={() => setShowAr(true)} style={{ background: showAr ? "var(--accent)" : "transparent", color: showAr ? "#000" : "#fff", border: "1px solid var(--accent)", padding: "6px 22px", cursor: "pointer", fontFamily: "inherit", fontSize: 13, fontWeight: 600, borderRadius: "24px", transition: "all 0.3s", outline: "none" }}>AR</button>
@@ -876,9 +877,9 @@ function VisionMission() {
         <div style={{ position: "relative", flex: 1, overflow: "hidden", minHeight: 460 }}>
 
           {/* ENGLISH LAYER */}
-          <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "var(--vm-direction)", alignItems: "center", justifyContent: "center", padding: "0 160px", height: "var(--vm-layer-height)", opacity: showAr ? 0 : 1, visibility: showAr ? "hidden" : "visible", transition: "opacity 0.6s ease" }}>
+          <div className={`vm-layer ${!showAr ? "active" : ""}`} style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "var(--vm-direction)", alignItems: "center", justifyContent: "center", padding: "var(--vm-layer-padding, 0 160px)", height: "var(--vm-layer-height)", opacity: showAr ? 0 : 1, visibility: showAr ? "hidden" : "visible", transition: "opacity 0.6s ease" }}>
             {/* Left Column (Vision) */}
-            <div style={{ flex: 1, width: "var(--vm-cell-width)", height: "var(--vm-cell-height)", padding: "0 50px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+            <div style={{ flex: 1, width: "var(--vm-cell-width)", height: "var(--vm-cell-height)", padding: "var(--vm-cell-padding, 0 50px)", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
               <h2 style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 48, margin: "0 0 10px 0", letterSpacing: "2px", color: "var(--accent)", textAlign: "left" }}>OUR VISION</h2>
               <p style={{ fontSize: "15px", lineHeight: 1.5, color: "var(--fg-mute)", margin: 0, textAlign: "justify" }}>
                 To be the leading partner for the United Arab Emirates in the field of defense and security solutions, and to be recognized for our outstanding ability to connect global innovation with national capabilities and build solid partnerships that enhance the readiness, resilience, and effectiveness of the armed forces, law enforcement agencies, public security, and emergency response teams. We aspire to contribute to building a safer and more stable future by providing reliable technologies and uncompromising exceptional services.
@@ -889,7 +890,7 @@ function VisionMission() {
             <div style={{ width: "var(--vm-divider-width)", height: "var(--vm-divider-height)", background: "rgba(255,255,255,0.2)", margin: "var(--vm-divider-margin)", display: "var(--vm-divider-display)", alignSelf: "stretch" }}></div>
 
             {/* Right Column (Mission) */}
-            <div style={{ flex: 1, width: "var(--vm-cell-width)", height: "var(--vm-cell-height)", padding: "0 50px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+            <div style={{ flex: 1, width: "var(--vm-cell-width)", height: "var(--vm-cell-height)", padding: "var(--vm-cell-padding, 0 50px)", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
               <h2 style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", fontSize: 48, margin: "0 0 10px 0", letterSpacing: "2px", color: "var(--accent)", textAlign: "left" }}>OUR MISSION</h2>
               <p style={{ fontSize: "15px", lineHeight: 1.5, color: "var(--fg-mute)", margin: 0, textAlign: "justify" }}>
                 To provide government and defense organizations in the United Arab Emirates with innovative, reliable, and mission-critical technologies by representing leading international manufacturers and delivering exceptional products, services, and technical expertise. We are committed to supporting the operational readiness and safety of the UAE's military, security, law enforcement, and emergency response sectors while upholding the highest standards of professionalism, compliance, and integrity.
@@ -898,9 +899,9 @@ function VisionMission() {
           </div>
 
           {/* ARABIC LAYER */}
-          <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "var(--vm-direction)", alignItems: "center", justifyContent: "center", padding: "0 160px", height: "var(--vm-layer-height)", opacity: showAr ? 1 : 0, visibility: showAr ? "visible" : "hidden", transition: "opacity 0.6s ease", direction: "rtl" }}>
+          <div className={`vm-layer ${showAr ? "active" : ""}`} style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "var(--vm-direction)", alignItems: "center", justifyContent: "center", padding: "var(--vm-layer-padding, 0 160px)", height: "var(--vm-layer-height)", opacity: showAr ? 1 : 0, visibility: showAr ? "visible" : "hidden", transition: "opacity 0.6s ease", direction: "rtl" }}>
             {/* Right Column (Vision) - RTL means first flex item is on the right */}
-            <div style={{ flex: 1, width: "var(--vm-cell-width)", height: "var(--vm-cell-height)", padding: "0 50px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+            <div style={{ flex: 1, width: "var(--vm-cell-width)", height: "var(--vm-cell-height)", padding: "var(--vm-cell-padding, 0 50px)", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
               <h2 style={{ fontFamily: "'Cairo', sans-serif", fontSize: 42, margin: "0 0 10px 0", color: "var(--accent)", textAlign: "right", fontWeight: 700 }}>رؤيتنا</h2>
               <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--fg-mute)", margin: 0, textAlign: "justify", fontFamily: "'Cairo', sans-serif" }}>
                 أن نكون الشريك الرائد لدولة الإمارات العربية المتحدة في مجال حلول الدفاع والأمن، وأن نُعرف بقدرتنا المتميزة على ربط الابتكار العالمي بالقدرات الوطنية وبناء شراكات راسخة تُعزز جاهزية ومرونة وفعالية القوات المسلحة وأجهزة إنفاذ القانون والأمن العام وفِرق الاستجابة للطوارئ. نطمح للمساهمة في بناء مستقبل أكثر أماناً واستقراراً عبر تقديم تقنيات موثوقة وخدمات متميزة لا تقبل المساومة.
@@ -911,7 +912,7 @@ function VisionMission() {
             <div style={{ width: "var(--vm-divider-width)", height: "var(--vm-divider-height)", background: "rgba(255,255,255,0.2)", margin: "var(--vm-divider-margin)", display: "var(--vm-divider-display)", alignSelf: "stretch" }}></div>
 
             {/* Left Column (Mission) */}
-            <div style={{ flex: 1, width: "var(--vm-cell-width)", height: "var(--vm-cell-height)", padding: "0 50px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+            <div style={{ flex: 1, width: "var(--vm-cell-width)", height: "var(--vm-cell-height)", padding: "var(--vm-cell-padding, 0 50px)", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
               <h2 style={{ fontFamily: "'Cairo', sans-serif", fontSize: 42, margin: "0 0 10px 0", color: "var(--accent)", textAlign: "right", fontWeight: 700 }}>غايتنا</h2>
               <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--fg-mute)", margin: 0, textAlign: "justify", fontFamily: "'Cairo', sans-serif" }}>
                 نهدف إلى تزويد المؤسسات الحكومية والدفاعية في دولة الإمارات العربية المتحدة بتقنيات مبتكرة وموثوقة وحيوية، وذلك من خلال تمثيل كبرى شركات التصنيع العالمية وتقديم منتجات وخدمات وخبرات فنية استثنائية. نلتزم بدعم الجاهزية العملياتية والسلامة لقطاعات الجيش والأمن وإنفاذ القانون والاستجابة للطوارئ في دولة الإمارات، مع الحفاظ على أعلى معايير المهنية والامتثال والنزاهة.
