@@ -796,16 +796,14 @@ function VisionMission() {
                     <div style={{ ...colStyle, alignItems: "flex-end" }}>
                       <div style={{ width: "100%", maxWidth: 520, display: "flex", flexDirection: "column", alignItems: "flex-end", textAlign: "right" }}>
                         <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{arC.missionLabel}</div>
-                        <h3 style={{ color: "#fff", margin: "0 0 28px 0", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{arC.missionTitle}</h3>
-                        <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.9, textAlign: "right", textJustify: "inter-word" }}>{arC.missionText}</p>
+                        <h3 style={{ color: "#fff", margin: "0", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{arC.missionTitle}</h3>
                       </div>
                     </div>
 
                     <div style={{ ...colStyle, alignItems: "flex-end" }}>
                       <div style={{ width: "100%", maxWidth: 520, display: "flex", flexDirection: "column", alignItems: "flex-end", textAlign: "right" }}>
                         <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{arC.visionLabel}</div>
-                        <h3 style={{ color: "#fff", margin: "0 0 28px 0", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{arC.visionTitle}</h3>
-                        <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.9, textAlign: "right", textJustify: "inter-word" }}>{arC.visionText}</p>
+                        <h3 style={{ color: "#fff", margin: "0", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{arC.visionTitle}</h3>
                       </div>
                     </div>
 
@@ -818,25 +816,23 @@ function VisionMission() {
                 ...layerBase,
                 transform: showAr ? "translateX(100%)" : "translateX(0)",
                 pointerEvents: showAr ? "none" : "auto",
-                direction: "rtl"
+                direction: "ltr"
               }}>
                 <div style={{ display: "flex", width: "100%", alignItems: "center", height: "100%", position: "relative" }}>
                   <div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: 1, background: "rgba(255,255,255,0.12)", transform: "translateX(-50%)" }} />
                   <div style={{ display: "flex", width: "100%", alignItems: "flex-start", position: "relative" }}>
                     
-                    <div style={{ ...colStyle, alignItems: "flex-end" }}>
-                      <div style={{ width: "100%", maxWidth: 520, display: "flex", flexDirection: "column", alignItems: "flex-end", textAlign: "right" }}>
-                        <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{enC.missionLabel}</div>
-                        <h3 style={{ color: "#fff", margin: "0 0 28px 0", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{enC.missionTitle}</h3>
-                        <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.9, textAlign: "right", textJustify: "inter-word" }}>{enC.missionText}</p>
+                    <div style={{ ...colStyle, alignItems: "flex-start" }}>
+                      <div style={{ width: "100%", maxWidth: 520, display: "flex", flexDirection: "column", alignItems: "flex-start", textAlign: "left" }}>
+                        <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{enC.visionLabel}</div>
+                        <h3 style={{ color: "#fff", margin: "0", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{enC.visionTitle}</h3>
                       </div>
                     </div>
 
-                    <div style={{ ...colStyle, alignItems: "flex-end" }}>
-                      <div style={{ width: "100%", maxWidth: 520, display: "flex", flexDirection: "column", alignItems: "flex-end", textAlign: "right" }}>
-                        <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{enC.visionLabel}</div>
-                        <h3 style={{ color: "#fff", margin: "0 0 28px 0", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{enC.visionTitle}</h3>
-                        <p style={{ color: "rgba(255,255,255,0.75)", margin: 0, fontSize: "15px", lineHeight: 1.9, textAlign: "right", textJustify: "inter-word" }}>{enC.visionText}</p>
+                    <div style={{ ...colStyle, alignItems: "flex-start" }}>
+                      <div style={{ width: "100%", maxWidth: 520, display: "flex", flexDirection: "column", alignItems: "flex-start", textAlign: "left" }}>
+                        <div className="vm-label" style={{ color: "var(--accent)", marginBottom: 12, fontSize: "11px", letterSpacing: "0.2em" }}>{enC.missionLabel}</div>
+                        <h3 style={{ color: "#fff", margin: "0", fontSize: "30px", fontWeight: 700, lineHeight: 1.2 }}>{enC.missionTitle}</h3>
                       </div>
                     </div>
 
