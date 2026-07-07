@@ -699,10 +699,6 @@ function VisionMission() {
     return () => observer.disconnect();
   }, []);
 
-  }
-
-  }
-
   // end of useEffect
 
   const content = {
