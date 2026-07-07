@@ -830,37 +830,35 @@ function VisionMission() {
             </div>{/* end text columns */}
             
             {/* Footer row: nav controls */}
-            <div style={{ position: "absolute", bottom: 20, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "center", padding: "0 32px", zIndex: 10 }}>
-              <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
-                {/* Left arrow */}
-                <button onClick={() => navigate(-1)} style={{
-                  background: "none", border: "1px solid rgba(255,255,255,0.25)", borderRadius: "50%",
-                  width: 34, height: 34, cursor: "pointer", color: "#fff", fontSize: 14,
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                  transition: "border-color 0.3s, background 0.3s", flexShrink: 0
-                }}
-                onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.1)"; e.currentTarget.style.borderColor = "var(--accent)"; }}
-                onMouseLeave={e => { e.currentTarget.style.background = "none"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.25)"; }}
-                aria-label="Previous">&#8592;</button>
+            <div style={{ position: "absolute", bottom: 20, left: 0, right: 0, display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 32px", zIndex: 10 }}>
+              {/* Left arrow */}
+              <button onClick={() => navigate(-1)} style={{
+                background: "none", border: "1px solid rgba(255,255,255,0.25)", borderRadius: "50%",
+                width: 34, height: 34, cursor: "pointer", color: "#fff", fontSize: 14,
+                display: "flex", alignItems: "center", justifyContent: "center",
+                transition: "border-color 0.3s, background 0.3s", flexShrink: 0
+              }}
+              onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.1)"; e.currentTarget.style.borderColor = "var(--accent)"; }}
+              onMouseLeave={e => { e.currentTarget.style.background = "none"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.25)"; }}
+              aria-label="Previous">&#8592;</button>
 
-                {/* Lang dots */}
-                <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
-                  <span style={{ width: 6, height: 6, borderRadius: "50%", background: showAr ? "var(--accent)" : "rgba(255,255,255,0.25)", transition: "background 0.8s" }}></span>
-                  <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 9, color: "rgba(255,255,255,0.45)", letterSpacing: "0.2em", display: "inline-block", width: 20, textAlign: "center" }}>{showAr ? "AR" : "EN"}</span>
-                  <span style={{ width: 6, height: 6, borderRadius: "50%", background: !showAr ? "var(--accent)" : "rgba(255,255,255,0.25)", transition: "background 0.8s" }}></span>
-                </div>
-
-                {/* Right arrow */}
-                <button onClick={() => navigate(1)} style={{
-                  background: "none", border: "1px solid rgba(255,255,255,0.25)", borderRadius: "50%",
-                  width: 34, height: 34, cursor: "pointer", color: "#fff", fontSize: 14,
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                  transition: "border-color 0.3s, background 0.3s", flexShrink: 0
-                }}
-                onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.1)"; e.currentTarget.style.borderColor = "var(--accent)"; }}
-                onMouseLeave={e => { e.currentTarget.style.background = "none"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.25)"; }}
-                aria-label="Next">&#8594;</button>
+              {/* Lang dots */}
+              <div style={{ display: "flex", gap: 6, alignItems: "center", position: "absolute", left: "50%", transform: "translateX(-50%)" }}>
+                <span style={{ width: 6, height: 6, borderRadius: "50%", background: showAr ? "var(--accent)" : "rgba(255,255,255,0.25)", transition: "background 0.8s" }}></span>
+                <span style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 9, color: "rgba(255,255,255,0.45)", letterSpacing: "0.2em", display: "inline-block", width: 20, textAlign: "center" }}>{showAr ? "AR" : "EN"}</span>
+                <span style={{ width: 6, height: 6, borderRadius: "50%", background: !showAr ? "var(--accent)" : "rgba(255,255,255,0.25)", transition: "background 0.8s" }}></span>
               </div>
+
+              {/* Right arrow */}
+              <button onClick={() => navigate(1)} style={{
+                background: "none", border: "1px solid rgba(255,255,255,0.25)", borderRadius: "50%",
+                width: 34, height: 34, cursor: "pointer", color: "#fff", fontSize: 14,
+                display: "flex", alignItems: "center", justifyContent: "center",
+                transition: "border-color 0.3s, background 0.3s", flexShrink: 0
+              }}
+              onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.1)"; e.currentTarget.style.borderColor = "var(--accent)"; }}
+              onMouseLeave={e => { e.currentTarget.style.background = "none"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.25)"; }}
+              aria-label="Next">&#8594;</button>
             </div>
 
       </div>{/* end wrap */}
