@@ -830,7 +830,7 @@ function VisionMission() {
             </div>{/* end text columns */}
             
             {/* Footer row: nav controls */}
-            <div style={{ display: "flex", justifyContent: "center", alignItems: "center", padding: "0 32px 20px", flexShrink: 0 }}>
+            <div style={{ position: "absolute", bottom: 20, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "center", padding: "0 32px", zIndex: 10 }}>
               <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
                 {/* Left arrow */}
                 <button onClick={() => navigate(-1)} style={{
