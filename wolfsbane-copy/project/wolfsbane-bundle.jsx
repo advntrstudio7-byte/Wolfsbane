@@ -1,4 +1,4 @@
-﻿/* global React, ReactDOM */
+/* global React, ReactDOM */
 const { useEffect, useState, useRef } = React;
 
 const FAST_ACT_PRODUCTS = [
@@ -2219,6 +2219,7 @@ function App() {
   if (route.kind === "catalog") {
     return (
       <>
+        <Nav active={"suppliers"} onJump={onJump} />
         <SupplierCatalog name={route.name} />
         <WBTweaks onHeroVariantChange={setHeroVariant} />
       </>);
