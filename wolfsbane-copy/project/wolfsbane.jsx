@@ -125,7 +125,7 @@ const FAST_ACT_PRODUCTS = [
 ];
 
 /* ============================================================ */
-/* Icons — minimal geometric line icons (24x24 viewbox)         */
+/* Icons â€” minimal geometric line icons (24x24 viewbox)         */
 /* ============================================================ */
 
 const Icon = ({ children, size = 24, stroke = 1.4, color = "currentColor", style }) =>
@@ -244,7 +244,7 @@ const IconAlert = (p) =>
   </Icon>;
 
 
-/* Wolfsbane wordmark/mark — abstract geometric */
+/* Wolfsbane wordmark/mark â€” abstract geometric */
 const WBMark = ({ size = 28, color = "var(--accent)" }) =>
 <svg viewBox="0 0 32 32" width={size} height={size} fill="none">
     {/* angular W inside hex frame */}
@@ -273,7 +273,7 @@ function Nav({ active, onJump }) {
   const links = [
   ["hero", "HOME"],
   ["suppliers", "Suppliers"],
-  ["capabilities", "Our Trading"],
+  ["capabilities", "Capabilities"],
   ["why-choose", "Why Choose Us"],
   ["footer", "Contact"]];
 
@@ -281,7 +281,7 @@ function Nav({ active, onJump }) {
     <nav className={`top ${scrolled ? "scrolled" : ""}`}>
       <a href="#hero" onClick={(e) => {e.preventDefault();onJump("hero");}}
       className="brand" style={{ display: "flex", alignItems: "center", textDecoration: "none" }}>
-        <img src="assets/wolfsbane-logo-new.png" alt="WolfSbane — Military Equipment"
+        <img src="assets/wolfsbane-logo-new.png" alt="WolfSbane â€” Military Equipment"
         style={{ height: 52, width: "auto", display: "block", objectFit: "contain", mixBlendMode: "screen" }} />
       </a>
       <div className="links">
@@ -293,6 +293,10 @@ function Nav({ active, onJump }) {
           e.stopPropagation();
           if (id === "why-choose") {
             window.location.href = "why-choose-us.html";
+            return;
+          }
+          if (id === "capabilities") {
+            window.location.href = "capabilities.html";
             return;
           }
           if (id === "footer") {
@@ -323,6 +327,10 @@ function Nav({ active, onJump }) {
             setMenuOpen(false);
             if (id === "why-choose") {
               window.location.href = "why-choose-us.html";
+              return;
+            }
+            if (id === "capabilities") {
+              window.location.href = "capabilities.html";
               return;
             }
             if (id === "footer") {
@@ -361,7 +369,7 @@ function Hero({ heroVariant }) {
 
       <div className="hero-content" style={{ minHeight: "auto", padding: "100px 0px 100px", margin: "0 76px" }}>
         <div className="hero-tag">
-          <span className="pill"><span className="dot"></span>OPERATIONAL · UAE 24°N 54°E</span>
+          <span className="pill"><span className="dot"></span>OPERATIONAL Â· UAE 24Â°N 54Â°E</span>
           <span style={{ marginLeft: 12 }}>SECURE PROCUREMENT</span>
         </div>
 
@@ -380,7 +388,7 @@ function Hero({ heroVariant }) {
           <div className="hero-actions" style={{ marginTop: 0 }}>
             <button className="btn primary" onClick={() => {const el = document.getElementById("capabilities");if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 8, behavior: "smooth" });
             }}>
-              Explore Capabilities <span className="arrow">→</span>
+              Explore Capabilities <span className="arrow">â†’</span>
             </button>
           </div>
 
@@ -411,9 +419,9 @@ function Hero({ heroVariant }) {
       </div>
 
       <div className="hero-meta">
-        <span className="seg first">WB · DEF–SUP / 0024</span>
-        <span className="seg">CHAN 04 · SECURE</span>
-        <span className="seg">{`STATUS \u2022 LIVE`} <span className="blink" style={{ color: "var(--accent)" }}>●</span></span>
+        <span className="seg first">WB Â· DEFâ€“SUP / 0024</span>
+        <span className="seg">CHAN 04 Â· SECURE</span>
+        <span className="seg">{`STATUS \u2022 LIVE`} <span className="blink" style={{ color: "var(--accent)" }}>â—</span></span>
       </div>
       <span className="scroll-line"></span>
     </section>);
@@ -435,7 +443,7 @@ function Counters() {
   { n: "10", unit: "+", label: "Defense Categories Supplied" },
   { n: "UAE", label: "Based Operations & Logistics" },
   { n: "24/7", label: "Tactical & CBRN Specialist Support" },
-  { n: "G·STD", label: "Trusted Government Supply Network" }];
+  { n: "GÂ·STD", label: "Trusted Government Supply Network" }];
 
   // Initialize with final values so we always read correctly. Animate only the numeric ones.
   const [vals, setVals] = useState(items.map((it) => {
@@ -518,7 +526,7 @@ function Capabilities() {
       <div className="wrap">
         <div className="sec-header" style={{ marginBottom: 48 }}>
           <div>
-            <div className="sec-tag">03 · Capabilities</div>
+            <div className="sec-tag">03 Â· Capabilities</div>
             <h2 className="sec-h">Military Equipment Trading</h2>
           </div>
         </div>
@@ -551,29 +559,29 @@ const PRODUCT_CATEGORIES = [
   items: [
   { name: "Operator Polo Shirt", code: "WB-UN-411", img: "assets/products/uniforms-1.jpg", featured: true,
     desc: "Moisture-wicking operator polo built for sustained desert deployments. Reinforced shoulder seams and concealed mic-channel routing for use with shoulder-mounted comms.",
-    specs: [["Fabric", "65/35 Polyester-Cotton"], ["Weight", "180 g/m²"], ["Sizes", "S — 3XL"], ["Color", "Coyote / Black / Navy"], ["Origin", "EU-Manufactured"]] },
+    specs: [["Fabric", "65/35 Polyester-Cotton"], ["Weight", "180 g/mÂ²"], ["Sizes", "S â€” 3XL"], ["Color", "Coyote / Black / Navy"], ["Origin", "EU-Manufactured"]] },
   { name: "Field Sleeping System", code: "WB-UN-412", img: "assets/products/uniforms-2.jpg",
-    desc: "Multi-layer modular sleeping system rated for −20 °C to +15 °C. Includes outer bivy, mid-weight bag and inner liner — packable to 6L.",
-    specs: [["Rating", "−20 °C — +15 °C"], ["Pack Vol.", "6 L"], ["Weight", "2.4 kg"], ["Sizes", "Regular / Long"], ["Color", "MultiCam / Coyote"]] },
+    desc: "Multi-layer modular sleeping system rated for âˆ’20 Â°C to +15 Â°C. Includes outer bivy, mid-weight bag and inner liner â€” packable to 6L.",
+    specs: [["Rating", "âˆ’20 Â°C â€” +15 Â°C"], ["Pack Vol.", "6 L"], ["Weight", "2.4 kg"], ["Sizes", "Regular / Long"], ["Color", "MultiCam / Coyote"]] },
   { name: "Tactical Fleece Jacket", code: "WB-UN-413", img: "assets/products/uniforms-3.jpg",
     desc: "Mid-layer tactical fleece with bonded windproof panel and pile-loop placement for unit/rank insignia.",
-    specs: [["Fabric", "300 g/m² Polartec"], ["Weight", "640 g"], ["Sizes", "S — 3XL"], ["Color", "Black / Coyote / Olive"]] },
+    specs: [["Fabric", "300 g/mÂ² Polartec"], ["Weight", "640 g"], ["Sizes", "S â€” 3XL"], ["Color", "Black / Coyote / Olive"]] },
   { name: "Duty Belt Accessory Kit", code: "WB-UN-414", img: "assets/products/uniforms-4.jpg",
     desc: "Complete duty-belt kit including utility pouches, baton holder, radio carrier, glove pouch and double-magazine pouch.",
     specs: [["Material", "Cordura 1000D"], ["Belt Width", "50 mm"], ["Items", "9 components"], ["Color", "Black / Coyote"]] },
   { name: "Two-Point Sling System", code: "WB-UN-415", img: "assets/products/uniforms-5.jpg",
     desc: "Quick-adjust two-point weapon sling with cam-buckle for one-handed length adjustment.",
-    specs: [["Webbing", "25 mm milspec"], ["Hardware", "ITW Nexus"], ["Length", "Adj. 90—140 cm"], ["Color", "Black / Coyote"]] }]
+    specs: [["Webbing", "25 mm milspec"], ["Hardware", "ITW Nexus"], ["Length", "Adj. 90â€”140 cm"], ["Color", "Black / Coyote"]] }]
 
 },
 {
   name: "Tacticals",
   short: "Tacticals",
-  blurb: "Mission-ready combat gear — plate carriers, holsters, packs, magazine systems and operator-grade kit.",
+  blurb: "Mission-ready combat gear â€” plate carriers, holsters, packs, magazine systems and operator-grade kit.",
   items: [
   { name: "Plate Carrier / Mk-IV", code: "WB-TC-201", img: "assets/products/tactical-1.jpg", featured: true,
     desc: "Low-profile plate carrier accepting NIJ Level IV plates. Quick-release cummerbund, drag handle, and modular MOLLE field across the front and back panels.",
-    specs: [["Plate Type", "10×12 SAPI / Shooters"], ["Carrier Weight", "1.2 kg"], ["Sizes", "M / L / XL"], ["MOLLE", "PALS Front + Back"], ["Color", "MultiCam / Black"]] },
+    specs: [["Plate Type", "10Ã—12 SAPI / Shooters"], ["Carrier Weight", "1.2 kg"], ["Sizes", "M / L / XL"], ["MOLLE", "PALS Front + Back"], ["Color", "MultiCam / Black"]] },
   { name: "Modular Assault Pack", code: "WB-TC-202", img: "assets/products/tactical-2.jpg",
     desc: "35L three-day assault pack with hydration compatibility and removable hip belt.",
     specs: [["Capacity", "35 L"], ["Hydration", "3 L compatible"], ["Frame", "Internal stay"], ["Color", "MultiCam / Coyote"]] },
@@ -582,10 +590,10 @@ const PRODUCT_CATEGORIES = [
     specs: [["Retention", "Adjustable Level II"], ["Material", "Kydex 0.080\""], ["Fit", "Glock / SIG / CZ"], ["Color", "Black"]] },
   { name: "Double Magazine Pouch", code: "WB-TC-204", img: "assets/products/tactical-4.jpg",
     desc: "Open-top double magazine pouch with adjustable bungee retention for fast reloads.",
-    specs: [["Capacity", "2 × M4/M16 mags"], ["Retention", "Bungee / Hook"], ["MOLLE", "Yes"], ["Color", "MultiCam / Black"]] },
+    specs: [["Capacity", "2 Ã— M4/M16 mags"], ["Retention", "Bungee / Hook"], ["MOLLE", "Yes"], ["Color", "MultiCam / Black"]] },
   { name: "Tactical Web Belt", code: "WB-TC-205", img: "assets/products/tactical-7.jpg",
     desc: "Rigid two-piece web belt with quick-release Cobra-style buckle.",
-    specs: [["Buckle", "Cobra-Type Quick-Release"], ["Width", "50 mm"], ["Sizes", "S — 3XL"], ["Color", "Black / Coyote"]] }]
+    specs: [["Buckle", "Cobra-Type Quick-Release"], ["Width", "50 mm"], ["Sizes", "S â€” 3XL"], ["Color", "Black / Coyote"]] }]
 
 },
 {
@@ -598,7 +606,7 @@ const PRODUCT_CATEGORIES = [
     specs: [["Band", "VHF/UHF Dual"], ["Encryption", "AES-256"], ["Range", "8 km LOS"], ["Battery", "12 h continuous"], ["Items", "5 components"]] },
   { name: "Headset & Boom Mic", code: "WB-CM-302", img: "assets/products/comms-2.jpg",
     desc: "Single-ear tactical headset with boom microphone and inline push-to-talk.",
-    specs: [["Mic", "Noise-cancelling boom"], ["Imp.", "32 Ω"], ["Connector", "U-174 / U-329"], ["Color", "Black"]] },
+    specs: [["Mic", "Noise-cancelling boom"], ["Imp.", "32 Î©"], ["Connector", "U-174 / U-329"], ["Color", "Black"]] },
   { name: "Radio Adapter Module", code: "WB-CM-303", img: "assets/products/comms-3.jpg",
     desc: "Inline adapter for connecting tactical headsets to civilian and military radios.",
     specs: [["Compat.", "Motorola / Kenwood / Hytera"], ["Conn.", "U-174 input"], ["Color", "Black"]] },
@@ -614,22 +622,22 @@ const PRODUCT_CATEGORIES = [
   items: [
   { name: "ISO-Frame Command Container", code: "WB-SH-401", img: "assets/products/shelters-1.jpg", featured: true,
     desc: "ISO-standard 20-foot command container, climate-controlled, with integrated power distribution, lighting and communications fit-out.",
-    specs: [["Size", "20' ISO"], ["Setup", "Forklift / Crane"], ["Power", "Integrated 3 kW"], ["Climate", "−10 °C — +50 °C"], ["Lead Time", "8 — 12 wks"]] },
+    specs: [["Size", "20' ISO"], ["Setup", "Forklift / Crane"], ["Power", "Integrated 3 kW"], ["Climate", "âˆ’10 Â°C â€” +50 Â°C"], ["Lead Time", "8 â€” 12 wks"]] },
   { name: "Squad Deployment Tent", code: "WB-SH-402", img: "assets/products/shelters-2.jpg",
     desc: "12-person squad tent with integrated stove-jack and zipped vestibule.",
-    specs: [["Capacity", "12 personnel"], ["Setup", "4 personnel · 15 min"], ["Pack Wt.", "38 kg"], ["Color", "Tan / Olive"]] },
+    specs: [["Capacity", "12 personnel"], ["Setup", "4 personnel Â· 15 min"], ["Pack Wt.", "38 kg"], ["Color", "Tan / Olive"]] },
   { name: "Modular Field Hospital", code: "WB-SH-403", img: "assets/products/shelters-3.jpg",
     desc: "Modular field hospital shelter system with surgical, triage and ward modules linked by inflatable corridors.",
-    specs: [["Beds", "8 — 32 (modular)"], ["Setup", "60 — 120 min"], ["Modules", "Surgical / Triage / Ward"], ["Lead Time", "6 — 8 wks"]] },
+    specs: [["Beds", "8 â€” 32 (modular)"], ["Setup", "60 â€” 120 min"], ["Modules", "Surgical / Triage / Ward"], ["Lead Time", "6 â€” 8 wks"]] },
   { name: "Operating Base Camp Kit", code: "WB-SH-404", img: "assets/products/shelters-4.jpg",
     desc: "Complete forward-operating base camp kit including squad tents, water purification, generators and field kitchen.",
-    specs: [["Personnel", "30 — 50"], ["Setup", "4 — 6 hours"], ["Includes", "Tents · Power · Water · Kitchen"], ["Lead Time", "4 — 6 wks"]] }]
+    specs: [["Personnel", "30 â€” 50"], ["Setup", "4 â€” 6 hours"], ["Includes", "Tents Â· Power Â· Water Â· Kitchen"], ["Lead Time", "4 â€” 6 wks"]] }]
 
 },
 {
   name: "CBRN Equipment",
   short: "CBRN",
-  blurb: "Chemical, biological, radiological and nuclear protective systems — respirators, gloves, detection and decon.",
+  blurb: "Chemical, biological, radiological and nuclear protective systems â€” respirators, gloves, detection and decon.",
   items: [
   { name: "Full-Face Respirator Series", code: "WB-CB-501", img: "assets/products/cbrn-7.jpg", featured: true,
     desc: "NATO STANAG 4631 full-face respirator with 40mm threaded filter port. Compatible with helmets, optics and binocular sights.",
@@ -638,14 +646,14 @@ const PRODUCT_CATEGORIES = [
     desc: "Pressure-demand respirator for use with breathing apparatus or external air supply.",
     specs: [["Mode", "Pressure-Demand"], ["Connection", "EN 148-3 / DIN 477"], ["Sizes", "S / M / L"]] },
   { name: "CBRN Glove System", code: "WB-CB-503", img: "assets/products/cbrn-1.jpg",
-    desc: "Three-layer CBRN glove system — butyl outer, cotton liner, and inner moisture-management.",
-    specs: [["Material", "Butyl + Cotton"], ["Std", "EN 14605"], ["Sizes", "S — XL"]] },
+    desc: "Three-layer CBRN glove system â€” butyl outer, cotton liner, and inner moisture-management.",
+    specs: [["Material", "Butyl + Cotton"], ["Std", "EN 14605"], ["Sizes", "S â€” XL"]] },
   { name: "Mobile Decon Shelter", code: "WB-CB-504", img: "assets/products/cbrn-5.jpg",
     desc: "Mobile decontamination shelter with multi-stage shower, contaminated runoff collection and warm-air drying.",
     specs: [["Capacity", "60 personnel/hr"], ["Setup", "20 min"], ["Stages", "4 (Pre/Wash/Rinse/Dry)"], ["Lead Time", "6 wks"]] },
   { name: "Chemical Detection Unit", code: "WB-CB-506", img: "assets/products/cbrn-2.jpg",
     desc: "Handheld chemical detection unit covering G/V-series nerve agents, blister agents and toxic industrial chemicals.",
-    specs: [["Agents", "G/V/H/L · TICs"], ["Sample Time", "< 60 s"], ["Battery", "8 hrs continuous"]] }]
+    specs: [["Agents", "G/V/H/L Â· TICs"], ["Sample Time", "< 60 s"], ["Battery", "8 hrs continuous"]] }]
 
 },
 {
@@ -655,13 +663,13 @@ const PRODUCT_CATEGORIES = [
   items: [
   { name: "Full Anti-Riot Suit", code: "WB-AR-601", img: "assets/products/riot-3.jpg", featured: true,
     desc: "Complete head-to-toe anti-riot suit with helmet, neck guard, chest and back protection, arm and leg armor.",
-    specs: [["Std", "EN 1621 Level 2"], ["Sizes", "S — XL"], ["Weight", "8.4 kg complete"], ["Items", "9 components"]] },
+    specs: [["Std", "EN 1621 Level 2"], ["Sizes", "S â€” XL"], ["Weight", "8.4 kg complete"], ["Items", "9 components"]] },
   { name: "Riot Helmet & Baton Set", code: "WB-AR-602", img: "assets/products/riot-2.jpg",
     desc: "Riot helmet with anti-fog visor, neck guard and expandable baton.",
     specs: [["Helmet", "EN 397 + neck guard"], ["Visor", "Polycarbonate anti-fog"], ["Baton", "Expandable, 21\""]] },
   { name: "Ballistic Shield & Baton", code: "WB-AR-603", img: "assets/products/riot-1.jpg",
     desc: "Ballistic riot shield (NIJ IIIA) with viewport and integrated handle/forearm strap.",
-    specs: [["Std", "NIJ IIIA"], ["Size", "60 × 100 cm"], ["Weight", "5.8 kg"], ["Viewport", "Yes"]] },
+    specs: [["Std", "NIJ IIIA"], ["Size", "60 Ã— 100 cm"], ["Weight", "5.8 kg"], ["Viewport", "Yes"]] },
   { name: "Body Armor Kit", code: "WB-AR-604", img: "assets/products/riot-4.jpg",
     desc: "Soft body armor with chest, back, neck and groin protection plates.",
     specs: [["Std", "NIJ IIIA"], ["Sizes", "M / L / XL"], ["Color", "Black"]] }]
@@ -693,7 +701,7 @@ function Industries() {
       <div className="wrap">
         <div className="sec-header">
           <div>
-            <div className="sec-tag">05 · Who We Serve</div>
+            <div className="sec-tag">05 Â· Who We Serve</div>
             <h2 className="sec-h">Who We Serve</h2>
           </div>
         </div>
@@ -703,7 +711,7 @@ function Industries() {
           <div className="industry" key={s.id}>
               <div className="ind-icon"><s.Icon size={32} stroke={1.3} /></div>
               <div className="ind-name">{s.name}</div>
-              <div className="ind-id">{s.id} · Active Account</div>
+              <div className="ind-id">{s.id} Â· Active Account</div>
             </div>
           )}
         </div>
@@ -718,7 +726,7 @@ function About() {
 
   const enText = "We are a United Arab Emirates-based trading company specializing in the supply of advanced defense, security, and CBRN solutions. Through strategic partnerships with leading international manufacturers and technology providers, we serve as their trusted representative in the UAE, delivering world-class products and services to government and defense organizations. Our expertise extends across a wide range of sectors, supporting the operational requirements of the UAE Armed Forces, Navy, specialized CBRN and chemical defense units, Presidential Guard, Police, National Guard, Civil Defense, and other government entities responsible for national security, public safety, emergency response, and critical infrastructure protection. As the local bridge between global innovation and regional requirements, we provide comprehensive support throughout the procurement process from product representation and technical consultation to coordination, implementation, and after-sales assistance. Our commitment to excellence, integrity, and long-term partnerships enables us to deliver reliable solutions that strengthen preparedness, resilience, and mission success.";
 
-  const arText = "نحن شركة تجارية مقرها في الإمارات العربية المتحدة متخصصة في توفير حلول الدفاع والأمن والأسلحة الكيماوية والبيولوجية والإشعاعية والنووية المتقدمة. من خلال الشراكات الاستراتيجية مع الشركات المصنعة والمزودين الرائدين عالمياً، نخدم كممثلهم الموثوق به في الإمارات، ونقدم منتجات وخدمات عالمية الجودة للمنظمات الحكومية والدفاعية. تمتد خبرتنا عبر مجموعة واسعة من القطاعات، وتدعم المتطلبات التشغيلية للقوات المسلحة الإماراتية والبحرية والوحدات المتخصصة في الأسلحة الكيماوية والبيولوجية والإشعاعية والنووية والحرس الرئاسي والشرطة والحرس الوطني والحماية المدنية والهيئات الحكومية الأخرى المسؤولة عن الأمن الوطني والسلامة العامة والاستجابة للطوارئ وحماية البنية التحتية الحرجة. كجسر محلي يربط بين الابتكار العالمي والمتطلبات الإقليمية، نوفر الدعم الشامل طوال عملية الشراء من تمثيل المنتج والاستشارات الفنية إلى التنسيق والتنفيذ والخدمة بعد البيع. يمكننا من خلال التزامنا بالتميز والنزاهة والشراكات طويلة الأجل تقديم حلول موثوقة تعزز الاستعداد والمرونة ونجاح المهمة.";
+  const arText = "Ù†Ø­Ù† Ø´Ø±ÙƒØ© ØªØ¬Ø§Ø±ÙŠØ© Ù…Ù‚Ø±Ù‡Ø§ ÙÙŠ Ø§Ù„Ø¥Ù…Ø§Ø±Ø§Øª Ø§Ù„Ø¹Ø±Ø¨ÙŠØ© Ø§Ù„Ù…ØªØ­Ø¯Ø© Ù…ØªØ®ØµØµØ© ÙÙŠ ØªÙˆÙÙŠØ± Ø­Ù„ÙˆÙ„ Ø§Ù„Ø¯ÙØ§Ø¹ ÙˆØ§Ù„Ø£Ù…Ù† ÙˆØ§Ù„Ø£Ø³Ù„Ø­Ø© Ø§Ù„ÙƒÙŠÙ…Ø§ÙˆÙŠØ© ÙˆØ§Ù„Ø¨ÙŠÙˆÙ„ÙˆØ¬ÙŠØ© ÙˆØ§Ù„Ø¥Ø´Ø¹Ø§Ø¹ÙŠØ© ÙˆØ§Ù„Ù†ÙˆÙˆÙŠØ© Ø§Ù„Ù…ØªÙ‚Ø¯Ù…Ø©. Ù…Ù† Ø®Ù„Ø§Ù„ Ø§Ù„Ø´Ø±Ø§ÙƒØ§Øª Ø§Ù„Ø§Ø³ØªØ±Ø§ØªÙŠØ¬ÙŠØ© Ù…Ø¹ Ø§Ù„Ø´Ø±ÙƒØ§Øª Ø§Ù„Ù…ØµÙ†Ø¹Ø© ÙˆØ§Ù„Ù…Ø²ÙˆØ¯ÙŠÙ† Ø§Ù„Ø±Ø§Ø¦Ø¯ÙŠÙ† Ø¹Ø§Ù„Ù…ÙŠØ§Ù‹ØŒ Ù†Ø®Ø¯Ù… ÙƒÙ…Ù…Ø«Ù„Ù‡Ù… Ø§Ù„Ù…ÙˆØ«ÙˆÙ‚ Ø¨Ù‡ ÙÙŠ Ø§Ù„Ø¥Ù…Ø§Ø±Ø§ØªØŒ ÙˆÙ†Ù‚Ø¯Ù… Ù…Ù†ØªØ¬Ø§Øª ÙˆØ®Ø¯Ù…Ø§Øª Ø¹Ø§Ù„Ù…ÙŠØ© Ø§Ù„Ø¬ÙˆØ¯Ø© Ù„Ù„Ù…Ù†Ø¸Ù…Ø§Øª Ø§Ù„Ø­ÙƒÙˆÙ…ÙŠØ© ÙˆØ§Ù„Ø¯ÙØ§Ø¹ÙŠØ©. ØªÙ…ØªØ¯ Ø®Ø¨Ø±ØªÙ†Ø§ Ø¹Ø¨Ø± Ù…Ø¬Ù…ÙˆØ¹Ø© ÙˆØ§Ø³Ø¹Ø© Ù…Ù† Ø§Ù„Ù‚Ø·Ø§Ø¹Ø§ØªØŒ ÙˆØªØ¯Ø¹Ù… Ø§Ù„Ù…ØªØ·Ù„Ø¨Ø§Øª Ø§Ù„ØªØ´ØºÙŠÙ„ÙŠØ© Ù„Ù„Ù‚ÙˆØ§Øª Ø§Ù„Ù…Ø³Ù„Ø­Ø© Ø§Ù„Ø¥Ù…Ø§Ø±Ø§ØªÙŠØ© ÙˆØ§Ù„Ø¨Ø­Ø±ÙŠØ© ÙˆØ§Ù„ÙˆØ­Ø¯Ø§Øª Ø§Ù„Ù…ØªØ®ØµØµØ© ÙÙŠ Ø§Ù„Ø£Ø³Ù„Ø­Ø© Ø§Ù„ÙƒÙŠÙ…Ø§ÙˆÙŠØ© ÙˆØ§Ù„Ø¨ÙŠÙˆÙ„ÙˆØ¬ÙŠØ© ÙˆØ§Ù„Ø¥Ø´Ø¹Ø§Ø¹ÙŠØ© ÙˆØ§Ù„Ù†ÙˆÙˆÙŠØ© ÙˆØ§Ù„Ø­Ø±Ø³ Ø§Ù„Ø±Ø¦Ø§Ø³ÙŠ ÙˆØ§Ù„Ø´Ø±Ø·Ø© ÙˆØ§Ù„Ø­Ø±Ø³ Ø§Ù„ÙˆØ·Ù†ÙŠ ÙˆØ§Ù„Ø­Ù…Ø§ÙŠØ© Ø§Ù„Ù…Ø¯Ù†ÙŠØ© ÙˆØ§Ù„Ù‡ÙŠØ¦Ø§Øª Ø§Ù„Ø­ÙƒÙˆÙ…ÙŠØ© Ø§Ù„Ø£Ø®Ø±Ù‰ Ø§Ù„Ù…Ø³Ø¤ÙˆÙ„Ø© Ø¹Ù† Ø§Ù„Ø£Ù…Ù† Ø§Ù„ÙˆØ·Ù†ÙŠ ÙˆØ§Ù„Ø³Ù„Ø§Ù…Ø© Ø§Ù„Ø¹Ø§Ù…Ø© ÙˆØ§Ù„Ø§Ø³ØªØ¬Ø§Ø¨Ø© Ù„Ù„Ø·ÙˆØ§Ø±Ø¦ ÙˆØ­Ù…Ø§ÙŠØ© Ø§Ù„Ø¨Ù†ÙŠØ© Ø§Ù„ØªØ­ØªÙŠØ© Ø§Ù„Ø­Ø±Ø¬Ø©. ÙƒØ¬Ø³Ø± Ù…Ø­Ù„ÙŠ ÙŠØ±Ø¨Ø· Ø¨ÙŠÙ† Ø§Ù„Ø§Ø¨ØªÙƒØ§Ø± Ø§Ù„Ø¹Ø§Ù„Ù…ÙŠ ÙˆØ§Ù„Ù…ØªØ·Ù„Ø¨Ø§Øª Ø§Ù„Ø¥Ù‚Ù„ÙŠÙ…ÙŠØ©ØŒ Ù†ÙˆÙØ± Ø§Ù„Ø¯Ø¹Ù… Ø§Ù„Ø´Ø§Ù…Ù„ Ø·ÙˆØ§Ù„ Ø¹Ù…Ù„ÙŠØ© Ø§Ù„Ø´Ø±Ø§Ø¡ Ù…Ù† ØªÙ…Ø«ÙŠÙ„ Ø§Ù„Ù…Ù†ØªØ¬ ÙˆØ§Ù„Ø§Ø³ØªØ´Ø§Ø±Ø§Øª Ø§Ù„ÙÙ†ÙŠØ© Ø¥Ù„Ù‰ Ø§Ù„ØªÙ†Ø³ÙŠÙ‚ ÙˆØ§Ù„ØªÙ†ÙÙŠØ° ÙˆØ§Ù„Ø®Ø¯Ù…Ø© Ø¨Ø¹Ø¯ Ø§Ù„Ø¨ÙŠØ¹. ÙŠÙ…ÙƒÙ†Ù†Ø§ Ù…Ù† Ø®Ù„Ø§Ù„ Ø§Ù„ØªØ²Ø§Ù…Ù†Ø§ Ø¨Ø§Ù„ØªÙ…ÙŠØ² ÙˆØ§Ù„Ù†Ø²Ø§Ù‡Ø© ÙˆØ§Ù„Ø´Ø±Ø§ÙƒØ§Øª Ø·ÙˆÙŠÙ„Ø© Ø§Ù„Ø£Ø¬Ù„ ØªÙ‚Ø¯ÙŠÙ… Ø­Ù„ÙˆÙ„ Ù…ÙˆØ«ÙˆÙ‚Ø© ØªØ¹Ø²Ø² Ø§Ù„Ø§Ø³ØªØ¹Ø¯Ø§Ø¯ ÙˆØ§Ù„Ù…Ø±ÙˆÙ†Ø© ÙˆÙ†Ø¬Ø§Ø­ Ø§Ù„Ù…Ù‡Ù…Ø©.";
 
   useEffect(() => {
     const cycle = setInterval(() => {
@@ -741,7 +749,7 @@ function About() {
       pointerEvents: lang === (isAr ? "ar" : "en") ? "auto" : "none",
     }}>
       <h2 style={{ fontFamily: isAr ? "'Cairo','Noto Sans Arabic',sans-serif" : "Bebas Neue, sans-serif", fontSize: "clamp(36px, 4vw, 56px)", margin: "0 0 16px", color: "white", letterSpacing: isAr ? "0" : "0.03em", lineHeight: 1.1, textAlign: "center", direction: isAr ? "rtl" : "ltr" }}>
-        {isAr ? "من نحن" : "ABOUT US"}
+        {isAr ? "Ù…Ù† Ù†Ø­Ù†" : "ABOUT US"}
       </h2>
       <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--fg-mute)", margin: 0, textAlign: "justify", direction: isAr ? "rtl" : "ltr", fontFamily: isAr ? "'Cairo', 'Noto Sans Arabic', sans-serif" : "inherit" }}>
         {isAr ? arText : enText}
@@ -753,10 +761,10 @@ function About() {
     <section id="about" data-screen-label="06 About" style={{ background: "#0f1014" }}>
       <div className="wrap">
         <div className="about-grid">
-          {/* Fixed-height text container — both versions live here always */}
+          {/* Fixed-height text container â€” both versions live here always */}
           <div style={{ display: "flex", flexDirection: "column", flex: "1 1 100%", maxWidth: "860px", margin: "0 auto", minWidth: 0, gap: "21px", padding: "0", justifyContent: "flex-start" }}>
             {/* Both language versions share the same CSS grid cell.
-                 The grid sizes to the tallest child — no height shift ever. */}
+                 The grid sizes to the tallest child â€” no height shift ever. */}
             <div style={{ display: "grid" }}>
               {renderContent(true)}
               {renderContent(false)}
@@ -776,7 +784,7 @@ function VisionMission() {
   const sectionRef = useRef(null);
   const startedRef = useRef(false);
 
-  // Manual nav only — no auto-advance
+  // Manual nav only â€” no auto-advance
   function navigate() {
     setShowAr(v => !v);
   }
@@ -807,7 +815,7 @@ function VisionMission() {
     }
   };
 
-  // Shared constants — identical for both layers so geometry never changes
+  // Shared constants â€” identical for both layers so geometry never changes
   const vidBase = {
     position: "absolute", inset: 0,
     width: "100%", height: "100%",
@@ -815,7 +823,7 @@ function VisionMission() {
     transition: "opacity 1.2s ease"
   };
 
-  // Layer base — carousel slide, covers card exactly
+  // Layer base â€” carousel slide, covers card exactly
   const layerBase = {
     position: "absolute",
     top: 0, left: 0,
@@ -847,7 +855,7 @@ function VisionMission() {
     <section ref={sectionRef} id="vision" data-screen-label="08 Vision & Mission"
       style={{ position: "relative", overflow: "hidden", background: "var(--bg-2)", padding: "0", minHeight: 560 }}>
 
-      {/* Video — loops full bleed */}
+      {/* Video â€” loops full bleed */}
       <video ref={vid2Ref} src="assets/Loop2.mp4" muted loop playsInline preload="auto"
         className="vision-video"
         style={{
@@ -857,13 +865,13 @@ function VisionMission() {
           zIndex: 0
         }} />
 
-      {/* Dim overlay — darkens video slightly, keeps text readable */}
+      {/* Dim overlay â€” darkens video slightly, keeps text readable */}
       <div className="vision-overlay" style={{
         position: "absolute", inset: 0, zIndex: 1,
         background: "rgba(0,0,0,0.35)"
       }} />
 
-      {/* Content wrap — text sits above videos */}
+      {/* Content wrap â€” text sits above videos */}
       <div className="wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", height: 560 }}>
 
         {/* Language Toggle */}
@@ -873,7 +881,7 @@ function VisionMission() {
           <button onClick={() => setShowAr(true)} style={{ background: showAr ? "var(--accent)" : "transparent", color: showAr ? "#000" : "#fff", border: "1px solid var(--accent)", padding: "6px 22px", cursor: "pointer", fontFamily: "inherit", fontSize: 13, fontWeight: 600, borderRadius: "24px", transition: "all 0.3s", outline: "none" }}>AR</button>
         </div>
 
-        {/* Text columns — vertically centered inside remaining card space */}
+        {/* Text columns â€” vertically centered inside remaining card space */}
         <div style={{ position: "relative", flex: 1, overflow: "hidden", minHeight: 460 }}>
 
           {/* ENGLISH LAYER */}
@@ -902,9 +910,9 @@ function VisionMission() {
           <div className={`vm-layer ${showAr ? "active" : ""}`} style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "var(--vm-direction)", alignItems: "center", justifyContent: "center", padding: "var(--vm-layer-padding, 0 160px)", height: "var(--vm-layer-height)", opacity: showAr ? 1 : 0, visibility: showAr ? "visible" : "hidden", transition: "opacity 0.6s ease", direction: "rtl" }}>
             {/* Right Column (Vision) - RTL means first flex item is on the right */}
             <div style={{ flex: 1, width: "var(--vm-cell-width)", height: "var(--vm-cell-height)", padding: "var(--vm-cell-padding, 0 50px)", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-              <h2 style={{ fontFamily: "'Cairo', sans-serif", fontSize: 42, margin: "0 0 10px 0", color: "var(--accent)", textAlign: "right", fontWeight: 700 }}>رؤيتنا</h2>
+              <h2 style={{ fontFamily: "'Cairo', sans-serif", fontSize: 42, margin: "0 0 10px 0", color: "var(--accent)", textAlign: "right", fontWeight: 700 }}>Ø±Ø¤ÙŠØªÙ†Ø§</h2>
               <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--fg-mute)", margin: 0, textAlign: "justify", fontFamily: "'Cairo', sans-serif" }}>
-                أن نكون الشريك الرائد لدولة الإمارات العربية المتحدة في مجال حلول الدفاع والأمن، وأن نُعرف بقدرتنا المتميزة على ربط الابتكار العالمي بالقدرات الوطنية وبناء شراكات راسخة تُعزز جاهزية ومرونة وفعالية القوات المسلحة وأجهزة إنفاذ القانون والأمن العام وفِرق الاستجابة للطوارئ. نطمح للمساهمة في بناء مستقبل أكثر أماناً واستقراراً عبر تقديم تقنيات موثوقة وخدمات متميزة لا تقبل المساومة.
+                Ø£Ù† Ù†ÙƒÙˆÙ† Ø§Ù„Ø´Ø±ÙŠÙƒ Ø§Ù„Ø±Ø§Ø¦Ø¯ Ù„Ø¯ÙˆÙ„Ø© Ø§Ù„Ø¥Ù…Ø§Ø±Ø§Øª Ø§Ù„Ø¹Ø±Ø¨ÙŠØ© Ø§Ù„Ù…ØªØ­Ø¯Ø© ÙÙŠ Ù…Ø¬Ø§Ù„ Ø­Ù„ÙˆÙ„ Ø§Ù„Ø¯ÙØ§Ø¹ ÙˆØ§Ù„Ø£Ù…Ù†ØŒ ÙˆØ£Ù† Ù†ÙØ¹Ø±Ù Ø¨Ù‚Ø¯Ø±ØªÙ†Ø§ Ø§Ù„Ù…ØªÙ…ÙŠØ²Ø© Ø¹Ù„Ù‰ Ø±Ø¨Ø· Ø§Ù„Ø§Ø¨ØªÙƒØ§Ø± Ø§Ù„Ø¹Ø§Ù„Ù…ÙŠ Ø¨Ø§Ù„Ù‚Ø¯Ø±Ø§Øª Ø§Ù„ÙˆØ·Ù†ÙŠØ© ÙˆØ¨Ù†Ø§Ø¡ Ø´Ø±Ø§ÙƒØ§Øª Ø±Ø§Ø³Ø®Ø© ØªÙØ¹Ø²Ø² Ø¬Ø§Ù‡Ø²ÙŠØ© ÙˆÙ…Ø±ÙˆÙ†Ø© ÙˆÙØ¹Ø§Ù„ÙŠØ© Ø§Ù„Ù‚ÙˆØ§Øª Ø§Ù„Ù…Ø³Ù„Ø­Ø© ÙˆØ£Ø¬Ù‡Ø²Ø© Ø¥Ù†ÙØ§Ø° Ø§Ù„Ù‚Ø§Ù†ÙˆÙ† ÙˆØ§Ù„Ø£Ù…Ù† Ø§Ù„Ø¹Ø§Ù… ÙˆÙÙØ±Ù‚ Ø§Ù„Ø§Ø³ØªØ¬Ø§Ø¨Ø© Ù„Ù„Ø·ÙˆØ§Ø±Ø¦. Ù†Ø·Ù…Ø­ Ù„Ù„Ù…Ø³Ø§Ù‡Ù…Ø© ÙÙŠ Ø¨Ù†Ø§Ø¡ Ù…Ø³ØªÙ‚Ø¨Ù„ Ø£ÙƒØ«Ø± Ø£Ù…Ø§Ù†Ø§Ù‹ ÙˆØ§Ø³ØªÙ‚Ø±Ø§Ø±Ø§Ù‹ Ø¹Ø¨Ø± ØªÙ‚Ø¯ÙŠÙ… ØªÙ‚Ù†ÙŠØ§Øª Ù…ÙˆØ«ÙˆÙ‚Ø© ÙˆØ®Ø¯Ù…Ø§Øª Ù…ØªÙ…ÙŠØ²Ø© Ù„Ø§ ØªÙ‚Ø¨Ù„ Ø§Ù„Ù…Ø³Ø§ÙˆÙ…Ø©.
               </p>
             </div>
 
@@ -913,9 +921,9 @@ function VisionMission() {
 
             {/* Left Column (Mission) */}
             <div style={{ flex: 1, width: "var(--vm-cell-width)", height: "var(--vm-cell-height)", padding: "var(--vm-cell-padding, 0 50px)", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-              <h2 style={{ fontFamily: "'Cairo', sans-serif", fontSize: 42, margin: "0 0 10px 0", color: "var(--accent)", textAlign: "right", fontWeight: 700 }}>غايتنا</h2>
+              <h2 style={{ fontFamily: "'Cairo', sans-serif", fontSize: 42, margin: "0 0 10px 0", color: "var(--accent)", textAlign: "right", fontWeight: 700 }}>ØºØ§ÙŠØªÙ†Ø§</h2>
               <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--fg-mute)", margin: 0, textAlign: "justify", fontFamily: "'Cairo', sans-serif" }}>
-                نهدف إلى تزويد المؤسسات الحكومية والدفاعية في دولة الإمارات العربية المتحدة بتقنيات مبتكرة وموثوقة وحيوية، وذلك من خلال تمثيل كبرى شركات التصنيع العالمية وتقديم منتجات وخدمات وخبرات فنية استثنائية. نلتزم بدعم الجاهزية العملياتية والسلامة لقطاعات الجيش والأمن وإنفاذ القانون والاستجابة للطوارئ في دولة الإمارات، مع الحفاظ على أعلى معايير المهنية والامتثال والنزاهة.
+                Ù†Ù‡Ø¯Ù Ø¥Ù„Ù‰ ØªØ²ÙˆÙŠØ¯ Ø§Ù„Ù…Ø¤Ø³Ø³Ø§Øª Ø§Ù„Ø­ÙƒÙˆÙ…ÙŠØ© ÙˆØ§Ù„Ø¯ÙØ§Ø¹ÙŠØ© ÙÙŠ Ø¯ÙˆÙ„Ø© Ø§Ù„Ø¥Ù…Ø§Ø±Ø§Øª Ø§Ù„Ø¹Ø±Ø¨ÙŠØ© Ø§Ù„Ù…ØªØ­Ø¯Ø© Ø¨ØªÙ‚Ù†ÙŠØ§Øª Ù…Ø¨ØªÙƒØ±Ø© ÙˆÙ…ÙˆØ«ÙˆÙ‚Ø© ÙˆØ­ÙŠÙˆÙŠØ©ØŒ ÙˆØ°Ù„Ùƒ Ù…Ù† Ø®Ù„Ø§Ù„ ØªÙ…Ø«ÙŠÙ„ ÙƒØ¨Ø±Ù‰ Ø´Ø±ÙƒØ§Øª Ø§Ù„ØªØµÙ†ÙŠØ¹ Ø§Ù„Ø¹Ø§Ù„Ù…ÙŠØ© ÙˆØªÙ‚Ø¯ÙŠÙ… Ù…Ù†ØªØ¬Ø§Øª ÙˆØ®Ø¯Ù…Ø§Øª ÙˆØ®Ø¨Ø±Ø§Øª ÙÙ†ÙŠØ© Ø§Ø³ØªØ«Ù†Ø§Ø¦ÙŠØ©. Ù†Ù„ØªØ²Ù… Ø¨Ø¯Ø¹Ù… Ø§Ù„Ø¬Ø§Ù‡Ø²ÙŠØ© Ø§Ù„Ø¹Ù…Ù„ÙŠØ§ØªÙŠØ© ÙˆØ§Ù„Ø³Ù„Ø§Ù…Ø© Ù„Ù‚Ø·Ø§Ø¹Ø§Øª Ø§Ù„Ø¬ÙŠØ´ ÙˆØ§Ù„Ø£Ù…Ù† ÙˆØ¥Ù†ÙØ§Ø° Ø§Ù„Ù‚Ø§Ù†ÙˆÙ† ÙˆØ§Ù„Ø§Ø³ØªØ¬Ø§Ø¨Ø© Ù„Ù„Ø·ÙˆØ§Ø±Ø¦ ÙÙŠ Ø¯ÙˆÙ„Ø© Ø§Ù„Ø¥Ù…Ø§Ø±Ø§ØªØŒ Ù…Ø¹ Ø§Ù„Ø­ÙØ§Ø¸ Ø¹Ù„Ù‰ Ø£Ø¹Ù„Ù‰ Ù…Ø¹Ø§ÙŠÙŠØ± Ø§Ù„Ù…Ù‡Ù†ÙŠØ© ÙˆØ§Ù„Ø§Ù…ØªØ«Ø§Ù„ ÙˆØ§Ù„Ù†Ø²Ø§Ù‡Ø©.
               </p>
             </div>
           </div>
@@ -942,13 +950,13 @@ function Contact() {
   }, []);
 
   const arContent = {
-    heading: "كلمة رئيس مجلس الإدارة",
+    heading: "ÙƒÙ„Ù…Ø© Ø±Ø¦ÙŠØ³ Ù…Ø¬Ù„Ø³ Ø§Ù„Ø¥Ø¯Ø§Ø±Ø©",
     paras: [
-    "نعيش في عالم متسارع ذي آفاق ممتدة، ومستقبلنا بات يعتمد على التكنولوجيا المتقدمة أكثر من أي وقت مضى، وهذا الأمر يحفز نشوء فكر جديدٍ في الأعمال والشراكات، لذلك في شركة وولف سبان نلتزم بدعم قطاع الدفاع والأمن في دولة الإمارات العربية المتحدة عبر توفير منتجات معتمدة وخدمات جديرة بالثقة وشراكات قوية. هدفنا هو ربط كبرى شركات التصنيع العالمية بالجهات الحكومية والعسكرية لضمان حصولها على حلول عالية الجودة تلبي احتياجاتها التشغيلية.",
-    "نؤمن بأن النجاح يُبنى على الثقة والنزاهة والعلاقات طويلة الأمد. ولذلك، نعمل عن كثب مع شركائنا وعملائنا لتقديم أفضل التقنيات والخدمات، لا سيما في مجال الدفاع ضد الأسلحة الكيميائية والبيولوجية والإشعاعية والنووية، وغيرها من حلول الأمن المتخصصة.",
-    "مع استمرار نمو شركتنا، نبقى ملتزمين بالتميز والاحترافية وإرضاء العملاء. ونفخر بمساهمتنا في تعزيز أمن وسلامة دولة الإمارات العربية المتحدة عبر دعم قطاعات الدفاع وإنفاذ القانون والاستجابة للطوارئ.",
-    "أود أن أتقدم بالشكر لعملائنا وشركائنا وفريقنا المتفاني على ثقتهم ودعمهم المستمر. معًا، سنواصل بناء شراكات قوية وخلق مستقبل أكثر أمانًا\u00A0واستقرارًا.",
-    "نشكركم على زيارة موقعنا الإلكتروني، ونتطلع إلى العمل معكم."],
+    "Ù†Ø¹ÙŠØ´ ÙÙŠ Ø¹Ø§Ù„Ù… Ù…ØªØ³Ø§Ø±Ø¹ Ø°ÙŠ Ø¢ÙØ§Ù‚ Ù…Ù…ØªØ¯Ø©ØŒ ÙˆÙ…Ø³ØªÙ‚Ø¨Ù„Ù†Ø§ Ø¨Ø§Øª ÙŠØ¹ØªÙ…Ø¯ Ø¹Ù„Ù‰ Ø§Ù„ØªÙƒÙ†ÙˆÙ„ÙˆØ¬ÙŠØ§ Ø§Ù„Ù…ØªÙ‚Ø¯Ù…Ø© Ø£ÙƒØ«Ø± Ù…Ù† Ø£ÙŠ ÙˆÙ‚Øª Ù…Ø¶Ù‰ØŒ ÙˆÙ‡Ø°Ø§ Ø§Ù„Ø£Ù…Ø± ÙŠØ­ÙØ² Ù†Ø´ÙˆØ¡ ÙÙƒØ± Ø¬Ø¯ÙŠØ¯Ù ÙÙŠ Ø§Ù„Ø£Ø¹Ù…Ø§Ù„ ÙˆØ§Ù„Ø´Ø±Ø§ÙƒØ§ØªØŒ Ù„Ø°Ù„Ùƒ ÙÙŠ Ø´Ø±ÙƒØ© ÙˆÙˆÙ„Ù Ø³Ø¨Ø§Ù† Ù†Ù„ØªØ²Ù… Ø¨Ø¯Ø¹Ù… Ù‚Ø·Ø§Ø¹ Ø§Ù„Ø¯ÙØ§Ø¹ ÙˆØ§Ù„Ø£Ù…Ù† ÙÙŠ Ø¯ÙˆÙ„Ø© Ø§Ù„Ø¥Ù…Ø§Ø±Ø§Øª Ø§Ù„Ø¹Ø±Ø¨ÙŠØ© Ø§Ù„Ù…ØªØ­Ø¯Ø© Ø¹Ø¨Ø± ØªÙˆÙÙŠØ± Ù…Ù†ØªØ¬Ø§Øª Ù…Ø¹ØªÙ…Ø¯Ø© ÙˆØ®Ø¯Ù…Ø§Øª Ø¬Ø¯ÙŠØ±Ø© Ø¨Ø§Ù„Ø«Ù‚Ø© ÙˆØ´Ø±Ø§ÙƒØ§Øª Ù‚ÙˆÙŠØ©. Ù‡Ø¯ÙÙ†Ø§ Ù‡Ùˆ Ø±Ø¨Ø· ÙƒØ¨Ø±Ù‰ Ø´Ø±ÙƒØ§Øª Ø§Ù„ØªØµÙ†ÙŠØ¹ Ø§Ù„Ø¹Ø§Ù„Ù…ÙŠØ© Ø¨Ø§Ù„Ø¬Ù‡Ø§Øª Ø§Ù„Ø­ÙƒÙˆÙ…ÙŠØ© ÙˆØ§Ù„Ø¹Ø³ÙƒØ±ÙŠØ© Ù„Ø¶Ù…Ø§Ù† Ø­ØµÙˆÙ„Ù‡Ø§ Ø¹Ù„Ù‰ Ø­Ù„ÙˆÙ„ Ø¹Ø§Ù„ÙŠØ© Ø§Ù„Ø¬ÙˆØ¯Ø© ØªÙ„Ø¨ÙŠ Ø§Ø­ØªÙŠØ§Ø¬Ø§ØªÙ‡Ø§ Ø§Ù„ØªØ´ØºÙŠÙ„ÙŠØ©.",
+    "Ù†Ø¤Ù…Ù† Ø¨Ø£Ù† Ø§Ù„Ù†Ø¬Ø§Ø­ ÙŠÙØ¨Ù†Ù‰ Ø¹Ù„Ù‰ Ø§Ù„Ø«Ù‚Ø© ÙˆØ§Ù„Ù†Ø²Ø§Ù‡Ø© ÙˆØ§Ù„Ø¹Ù„Ø§Ù‚Ø§Øª Ø·ÙˆÙŠÙ„Ø© Ø§Ù„Ø£Ù…Ø¯. ÙˆÙ„Ø°Ù„ÙƒØŒ Ù†Ø¹Ù…Ù„ Ø¹Ù† ÙƒØ«Ø¨ Ù…Ø¹ Ø´Ø±ÙƒØ§Ø¦Ù†Ø§ ÙˆØ¹Ù…Ù„Ø§Ø¦Ù†Ø§ Ù„ØªÙ‚Ø¯ÙŠÙ… Ø£ÙØ¶Ù„ Ø§Ù„ØªÙ‚Ù†ÙŠØ§Øª ÙˆØ§Ù„Ø®Ø¯Ù…Ø§ØªØŒ Ù„Ø§ Ø³ÙŠÙ…Ø§ ÙÙŠ Ù…Ø¬Ø§Ù„ Ø§Ù„Ø¯ÙØ§Ø¹ Ø¶Ø¯ Ø§Ù„Ø£Ø³Ù„Ø­Ø© Ø§Ù„ÙƒÙŠÙ…ÙŠØ§Ø¦ÙŠØ© ÙˆØ§Ù„Ø¨ÙŠÙˆÙ„ÙˆØ¬ÙŠØ© ÙˆØ§Ù„Ø¥Ø´Ø¹Ø§Ø¹ÙŠØ© ÙˆØ§Ù„Ù†ÙˆÙˆÙŠØ©ØŒ ÙˆØºÙŠØ±Ù‡Ø§ Ù…Ù† Ø­Ù„ÙˆÙ„ Ø§Ù„Ø£Ù…Ù† Ø§Ù„Ù…ØªØ®ØµØµØ©.",
+    "Ù…Ø¹ Ø§Ø³ØªÙ…Ø±Ø§Ø± Ù†Ù…Ùˆ Ø´Ø±ÙƒØªÙ†Ø§ØŒ Ù†Ø¨Ù‚Ù‰ Ù…Ù„ØªØ²Ù…ÙŠÙ† Ø¨Ø§Ù„ØªÙ…ÙŠØ² ÙˆØ§Ù„Ø§Ø­ØªØ±Ø§ÙÙŠØ© ÙˆØ¥Ø±Ø¶Ø§Ø¡ Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡. ÙˆÙ†ÙØ®Ø± Ø¨Ù…Ø³Ø§Ù‡Ù…ØªÙ†Ø§ ÙÙŠ ØªØ¹Ø²ÙŠØ² Ø£Ù…Ù† ÙˆØ³Ù„Ø§Ù…Ø© Ø¯ÙˆÙ„Ø© Ø§Ù„Ø¥Ù…Ø§Ø±Ø§Øª Ø§Ù„Ø¹Ø±Ø¨ÙŠØ© Ø§Ù„Ù…ØªØ­Ø¯Ø© Ø¹Ø¨Ø± Ø¯Ø¹Ù… Ù‚Ø·Ø§Ø¹Ø§Øª Ø§Ù„Ø¯ÙØ§Ø¹ ÙˆØ¥Ù†ÙØ§Ø° Ø§Ù„Ù‚Ø§Ù†ÙˆÙ† ÙˆØ§Ù„Ø§Ø³ØªØ¬Ø§Ø¨Ø© Ù„Ù„Ø·ÙˆØ§Ø±Ø¦.",
+    "Ø£ÙˆØ¯ Ø£Ù† Ø£ØªÙ‚Ø¯Ù… Ø¨Ø§Ù„Ø´ÙƒØ± Ù„Ø¹Ù…Ù„Ø§Ø¦Ù†Ø§ ÙˆØ´Ø±ÙƒØ§Ø¦Ù†Ø§ ÙˆÙØ±ÙŠÙ‚Ù†Ø§ Ø§Ù„Ù…ØªÙØ§Ù†ÙŠ Ø¹Ù„Ù‰ Ø«Ù‚ØªÙ‡Ù… ÙˆØ¯Ø¹Ù…Ù‡Ù… Ø§Ù„Ù…Ø³ØªÙ…Ø±. Ù…Ø¹Ù‹Ø§ØŒ Ø³Ù†ÙˆØ§ØµÙ„ Ø¨Ù†Ø§Ø¡ Ø´Ø±Ø§ÙƒØ§Øª Ù‚ÙˆÙŠØ© ÙˆØ®Ù„Ù‚ Ù…Ø³ØªÙ‚Ø¨Ù„ Ø£ÙƒØ«Ø± Ø£Ù…Ø§Ù†Ù‹Ø§\u00A0ÙˆØ§Ø³ØªÙ‚Ø±Ø§Ø±Ù‹Ø§.",
+    "Ù†Ø´ÙƒØ±ÙƒÙ… Ø¹Ù„Ù‰ Ø²ÙŠØ§Ø±Ø© Ù…ÙˆÙ‚Ø¹Ù†Ø§ Ø§Ù„Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠØŒ ÙˆÙ†ØªØ·Ù„Ø¹ Ø¥Ù„Ù‰ Ø§Ù„Ø¹Ù…Ù„ Ù…Ø¹ÙƒÙ…."],
     dir: "rtl",
     font: "'Cairo', 'Noto Sans Arabic', sans-serif"
   };
@@ -1036,7 +1044,7 @@ function Contact() {
 }
 
 /* simplified UAE-region map */
-/* ── EXHIBITIONS CAROUSEL ── */
+/* â”€â”€ EXHIBITIONS CAROUSEL â”€â”€ */
 function Exhibitions() {
   const trackRef   = useRef(null);
   const wrapperRef = useRef(null);   // native touch target
@@ -1058,7 +1066,7 @@ function Exhibitions() {
   const touchLastX    = useRef(0);
   const touchVel      = useRef(0);
   const lastTouchTime = useRef(0);
-  const lockAxis      = useRef(null); // "h" | "v" | null — locked after first 8px
+  const lockAxis      = useRef(null); // "h" | "v" | null â€” locked after first 8px
 
   const ITEMS = [
     { abbr: "IDEX",       name: "International Defence Exhibition and Conference",          date: "FEB 2025", location: "ABU DHABI, UAE", photo: "uploads/IDEX_exhibition_1.jpg",                      logo: "uploads/IDEX_logo.png" },
@@ -1075,12 +1083,12 @@ function Exhibitions() {
     { abbr: "ADIPEC",     name: "Abu Dhabi Intl. Petroleum Exhibition & Conference",        date: "OCT 2022", location: "ABU DHABI, UAE", photo: "uploads/ADIPEC_exhibition_2.jpg",                   logo: "uploads/ADIPEC_logo.jpg" },
     { abbr: "ARABLAB",    name: "ARABLAB LIVE",                                             date: "OCT 2022", location: "DUBAI, UAE",     photo: "uploads/ARABLAB_exhibition_1.jpg",                  logo: "uploads/ARABLAB_logo.png" },
     { abbr: "INTERSEC",   name: "INTERSEC",                                                date: "JAN 2023", location: "DUBAI, UAE",     photo: "uploads/Intersec_exhibition_1.jpg",                 logo: "uploads/INTERSEC.jpg" },
-    { abbr: "UMEX",       name: "Unmanned Systems Simulation Training (UMEX – SIMTEX)",    date: "FEB 2022", location: "ABU DHABI, UAE", photo: "uploads/TRAINING%20(UMEX%20-%20SIMTEX).png",        logo: "uploads/UMEX_logo.png" },
+    { abbr: "UMEX",       name: "Unmanned Systems Simulation Training (UMEX â€“ SIMTEX)",    date: "FEB 2022", location: "ABU DHABI, UAE", photo: "uploads/TRAINING%20(UMEX%20-%20SIMTEX).png",        logo: "uploads/UMEX_logo.png" },
   ];
 
   const allItems = [...ITEMS, ...ITEMS];
 
-  /* ── Auto-scroll animation loop ── */
+  /* â”€â”€ Auto-scroll animation loop â”€â”€ */
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -1097,7 +1105,7 @@ function Exhibitions() {
     return () => cancelAnimationFrame(animRef.current);
   }, []);
 
-  /* ── Native touch listeners — { passive: false } so we can call preventDefault ── */
+  /* â”€â”€ Native touch listeners â€” { passive: false } so we can call preventDefault â”€â”€ */
   useEffect(() => {
     const el = wrapperRef.current;
     if (!el) return;
@@ -1126,14 +1134,14 @@ function Exhibitions() {
         lockAxis.current = Math.abs(dx) >= Math.abs(dy) ? "h" : "v";
       }
 
-      // Vertical swipe → let page scroll normally
+      // Vertical swipe â†’ let page scroll normally
       if (lockAxis.current !== "h") return;
 
-      // Horizontal swipe → block page scroll, move carousel
+      // Horizontal swipe â†’ block page scroll, move carousel
       e.preventDefault();
 
       const half = trackRef.current.scrollWidth / 2;
-      let p = touchStartPos.current - dx; // finger right → p decreases → track moves right
+      let p = touchStartPos.current - dx; // finger right â†’ p decreases â†’ track moves right
       if (p < 0) p += half;
       if (p >= half) p -= half;
       posRef.current = p;
@@ -1180,7 +1188,7 @@ function Exhibitions() {
     };
   }, []);
 
-  /* ── Mouse drag (desktop) ── */
+  /* â”€â”€ Mouse drag (desktop) â”€â”€ */
   const onMouseDown = (e) => {
     cancelAnimationFrame(momentumRef.current);
     isDragging.current      = true;
@@ -1240,7 +1248,7 @@ function Exhibitions() {
                 transition: "box-shadow 300ms ease, transform 300ms ease",
                 cursor: "grab"
               }}>
-              {/* Photo — rounded top only */}
+              {/* Photo â€” rounded top only */}
               <div style={{ height: 190, overflow: "hidden", borderRadius: "18px 18px 0 0" }}>
                 <div style={{
                   height: "100%",
@@ -1319,11 +1327,11 @@ function SVGMap() {
 
       {/* labels */}
       <g fontFamily="JetBrains Mono, monospace" fontSize="9" fill="rgba(232,236,239,0.55)" letterSpacing="2">
-        <text x="350" y="210">ABU DHABI · HQ</text>
+        <text x="350" y="210">ABU DHABI Â· HQ</text>
         <text x="205" y="143">QATAR</text>
         <text x="295" y="305">EMPTY QUARTER</text>
         <text x="435" y="233">OMAN COAST</text>
-        <text x="40" y="430">LAT 24.4539° N  ·  LON 54.3773° E</text>
+        <text x="40" y="430">LAT 24.4539Â° N  Â·  LON 54.3773Â° E</text>
         <text x="460" y="430">SCALE 1 : 1,250,000</text>
       </g>
 
@@ -1379,16 +1387,7 @@ function Footer() {
               and military support equipment for those who operate at the edge.
             </p>
           </div>
-          <div>
-            <h4>Capabilities</h4>
-            <ul>
-              <li><a href="#footer" onClick={(e) => { e.preventDefault(); setActiveCap("Chemical Defense"); }}>Chemical Defense</a></li>
-              <li><a href="#footer" onClick={(e) => { e.preventDefault(); setActiveCap("Tactical Equipment"); }}>Tactical Equipment</a></li>
-              <li><a href="#footer" onClick={(e) => { e.preventDefault(); setActiveCap("Communication Systems"); }}>Communication Systems</a></li>
-              <li><a href="#footer" onClick={(e) => { e.preventDefault(); setActiveCap("Field Engineering"); }}>Field Engineering</a></li>
-              <li><a href="#footer" onClick={(e) => { e.preventDefault(); setActiveCap("Tents & Shelters"); }}>Tents &amp; Shelters</a></li>
-            </ul>
-          </div>
+
           <div>
             <h4>Quick Links</h4>
             <ul>
@@ -1431,8 +1430,8 @@ function Footer() {
           </div>
         </div>
         <div className="copy">
-          <span>© 2026 WOLFSBANE DEF–SUP · ALL RIGHTS RESERVED</span>
-          <span>BUILD 24.05 · UAE</span>
+          <span>Â© 2026 WOLFSBANE DEFâ€“SUP Â· ALL RIGHTS RESERVED</span>
+          <span>BUILD 24.05 Â· UAE</span>
         </div>
       </footer>
 
@@ -1574,7 +1573,7 @@ function ProductDetail({ code }) {
       <main style={{ minHeight: "100vh", paddingTop: 140, color: "white", textAlign: "center" }}>
         <h2 className="sec-h">Product not found.</h2>
         <button className="btn" onClick={closeProduct} style={{ marginTop: 24 }}>
-          ← Back to Catalogue
+          â† Back to Catalogue
         </button>
       </main>);
 
@@ -1612,7 +1611,7 @@ function ProductDetail({ code }) {
           <span style={{ color: "white" }}>{product.code}</span>
         </div>
         <button onClick={closeProduct} className="btn" style={{ padding: "10px 16px" }}>
-          ← Back
+          â† Back
         </button>
       </div>
 
@@ -1655,7 +1654,7 @@ function ProductDetail({ code }) {
             }}>{product.code}</div>
           </div>
 
-          {/* thumbnail strip (single image — placeholder for future gallery) */}
+          {/* thumbnail strip (single image â€” placeholder for future gallery) */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 10, marginTop: 14 }}>
             {[0, 1, 2, 3].map((i) =>
             <div key={i} style={{
@@ -1676,7 +1675,7 @@ function ProductDetail({ code }) {
         {/* Info column */}
         <div>
           <div className="sec-tag" style={{ marginBottom: 14 }}>
-            {product.category.short} · {product.code}
+            {product.category.short} Â· {product.code}
           </div>
           <h1 className="display" style={{
             fontSize: "clamp(40px, 5vw, 72px)", color: "white",
@@ -1736,13 +1735,13 @@ function ProductDetail({ code }) {
             letterSpacing: "0.22em", textTransform: "uppercase"
           }}>
             <span className="pill"><span className="dot"></span>In Stock</span>
-            <span className="pill"><span className="dot"></span>Lead 2–4 wks</span>
+            <span className="pill"><span className="dot"></span>Lead 2â€“4 wks</span>
             <span className="pill"><span className="dot"></span>UAE MOD Approved</span>
           </div>
         </div>
       </section>
 
-      {/* Related — same category, excluding current */}
+      {/* Related â€” same category, excluding current */}
       <section style={{
         maxWidth: 1400, margin: "0 auto",
         padding: "56px 56px 100px",
@@ -1753,7 +1752,7 @@ function ProductDetail({ code }) {
           marginBottom: 32, flexWrap: "wrap", gap: 16
         }}>
           <div>
-            <div className="sec-tag">More from · {product.category.short}</div>
+            <div className="sec-tag">More from Â· {product.category.short}</div>
             <h2 className="sec-h" style={{ marginTop: 12, marginBottom: 0, fontSize: "clamp(28px, 3.4vw, 44px)" }}>
               Related Equipment.
             </h2>
@@ -1808,7 +1807,7 @@ function ProductDetail({ code }) {
               display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8
             }}>
                 <span>{it.name}</span>
-                <span style={{ color: "var(--accent)" }}>→</span>
+                <span style={{ color: "var(--accent)" }}>â†’</span>
               </div>
             </article>
           )}
@@ -1824,7 +1823,7 @@ function ProductDetail({ code }) {
 
 const SUPPLIER_DIRECTORY = [
 {
-  region: "EU · UK",
+  region: "EU Â· UK",
   items: [
   { name: "Avon Protection", country: "United Kingdom", role: "CBRN respirators & filtration", cat: "CBRN", est: "1885", logo: "" },
   { name: "Survitec Group", country: "United Kingdom", role: "Survival & inflatable systems", cat: "Shelters", est: "1840", logo: "" },
@@ -1832,19 +1831,19 @@ const SUPPLIER_DIRECTORY = [
   { name: "MSA Safety", country: "Germany / USA", role: "Respiratory protection & detection", cat: "CBRN", est: "1914", logo: "" },
   { name: "Beretta Defense Tech.", country: "Italy", role: "Small arms & integrated systems", cat: "Tacticals", est: "1526", logo: "" },
   { name: "Aimpoint", country: "Sweden", role: "Optronics & red-dot sights", cat: "Tacticals", est: "1974", logo: "" },
-  { name: "ChemProtect CZ", country: "Czech Republic", role: "NATO-certified nerve agent antidotes — Melorix, DoublePen OA/PA and SinglePen autoinjectors for CBRN first response.", cat: "CBRN", est: "2010", logo: "assets/suppliers/chemprotect-logo.png", url: "https://www.chemprotect.cz" },
+  { name: "ChemProtect CZ", country: "Czech Republic", role: "NATO-certified nerve agent antidotes â€” Melorix, DoublePen OA/PA and SinglePen autoinjectors for CBRN first response.", cat: "CBRN", est: "2010", logo: "assets/suppliers/chemprotect-logo.png", url: "https://www.chemprotect.cz" },
   { name: "Oritest", country: "Czech Republic", role: "CWA & TIC detection tubes, papers, decontamination kits (PDK / OR-3 / ODS-5) and CR-agent riot-control sprays.", cat: "CBRN", est: "1993", logo: "assets/suppliers/oritest-logo.png", url: "https://www.oritest.cz/en/products/" }]
 
 },
 {
-  region: "USA · North America",
+  region: "USA Â· North America",
   items: [
   { name: "L3Harris Technologies", country: "United States", role: "Tactical radios & encryption", cat: "Comms", est: "1895", logo: "" },
   { name: "Motorola Solutions", country: "United States", role: "Mission-critical communications", cat: "Comms", est: "1928", logo: "" },
   { name: "Point Blank Enterprises", country: "United States", role: "Body armor & ballistic protection", cat: "Tacticals", est: "1973", logo: "" },
   { name: "FLIR Systems", country: "United States", role: "Thermal & detection systems", cat: "CBRN", est: "1978", logo: "" },
   { name: "5.11 Tactical", country: "United States", role: "Professional uniforms & duty gear", cat: "Uniforms", est: "2003", logo: "" },
-  { name: "FAST-ACT", country: "United States", role: "Dry decontamination systems — pressurized cylinders, decon mitts, wipes, bulk powder and operational kits for CBRN, HazMat and first-responder deployments.", cat: "CBRN", est: "2001", logo: "assets/suppliers/fastact-logo.png", url: "#catalog=FAST-ACT" }]
+  { name: "FAST-ACT", country: "United States", role: "Dry decontamination systems â€” pressurized cylinders, decon mitts, wipes, bulk powder and operational kits for CBRN, HazMat and first-responder deployments.", cat: "CBRN", est: "2001", logo: "assets/suppliers/fastact-logo.png", url: "#catalog=FAST-ACT" }]
 
 },
 {
@@ -1856,7 +1855,7 @@ const SUPPLIER_DIRECTORY = [
 
 },
 {
-  region: "UAE · Regional",
+  region: "UAE Â· Regional",
   items: [
   { name: "EDGE Group", country: "United Arab Emirates", role: "Integrated defense ecosystem", cat: "Defense", est: "2019", logo: "" },
   { name: "International Golden Group", country: "United Arab Emirates", role: "Defense logistics & equipment", cat: "Defense", est: "1995", logo: "" },
@@ -1865,10 +1864,10 @@ const SUPPLIER_DIRECTORY = [
 }];
 
 
-/* ── World Map Overlay Animations ── */
+/* â”€â”€ World Map Overlay Animations â”€â”€ */
 const WorldMapBg = () => {
   const toSVG = (lon, lat) => ({ x: (lon + 180) / 360 * 100, y: (90 - lat) / 180 * 50 });
-  // Only 3 hubs — smaller, subtler
+  // Only 3 hubs â€” smaller, subtler
   const hubs = [
   { lon: 54.4, lat: 24.5, delay: 0 },
   { lon: 14.4, lat: 50.1, delay: 1.4 },
@@ -1899,7 +1898,7 @@ const WorldMapBg = () => {
         return <line key={i} x1={uae.x} y1={uae.y} x2={p.x} y2={p.y}
         stroke="#D4A843" strokeWidth={0.1} strokeDasharray="0.4 0.7" opacity={0.3} />;
       })}
-      {/* hub pulses — small rings */}
+      {/* hub pulses â€” small rings */}
       {hubs.map((h, i) => {
         const p = toSVG(h.lon, h.lat);
         return <g key={i}>
@@ -1933,7 +1932,7 @@ function Suppliers() {
         <WorldMapBg />
 
         <div style={{ maxWidth: 1400, margin: "0 auto", position: "relative", zIndex: 2 }}>
-          <div className="sec-tag" style={{ color: "var(--accent)" }}>Global Network · Vetted Partners</div>
+          <div className="sec-tag" style={{ color: "var(--accent)" }}>Global Network Â· Vetted Partners</div>
           <h1 className="display" style={{
             fontSize: "clamp(48px, 7vw, 112px)",
             color: "#ffffff", margin: "16px 0 18px",
@@ -1943,7 +1942,7 @@ function Suppliers() {
           <p className="lede" style={{ maxWidth: "60ch", color: "rgba(255,255,255,0.65)" }}>
             WolfSbane maintains direct procurement relationships with internationally
             recognized defense manufacturers and technology providers across Europe,
-            North America, Asia-Pacific and the UAE — ensuring authenticated provenance,
+            North America, Asia-Pacific and the UAE â€” ensuring authenticated provenance,
             consistent quality and fast turnaround on operational orders.
           </p>
 
@@ -2031,7 +2030,7 @@ function Suppliers() {
                   fontFamily: "JetBrains Mono, monospace",
                   fontSize: 10, color: "var(--accent)",
                   letterSpacing: "0.24em"
-                }}>SUP · {String(i + 1).padStart(2, "0")}</span>
+                }}>SUP Â· {String(i + 1).padStart(2, "0")}</span>
                   <span style={{
                   fontFamily: "JetBrains Mono, monospace",
                   fontSize: 10, color: "var(--fg-dim)",
@@ -2093,13 +2092,13 @@ function Suppliers() {
                   fontFamily: "JetBrains Mono, monospace",
                   fontSize: 11, color: "var(--accent)",
                   letterSpacing: "0.22em", textDecoration: "none"
-                }}>VISIT →</a> :
+                }}>VISIT â†’</a> :
 
                 <span style={{
                   fontFamily: "JetBrains Mono, monospace",
                   fontSize: 11, color: "var(--accent)",
                   letterSpacing: "0.22em"
-                }}>VERIFIED →</span>
+                }}>VERIFIED â†’</span>
                 }
                 </div>
               </article>
@@ -2142,10 +2141,10 @@ function Suppliers() {
                 if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 8, behavior: "smooth" });
               }, 100);
             }} className="btn primary">
-              Open Procurement Channel <span className="arrow">→</span>
+              Open Procurement Channel <span className="arrow">â†’</span>
             </a>
             <a href="#" onClick={(e) => {e.preventDefault();window.location.hash = "";window.scrollTo({ top: 0, behavior: "instant" });}} className="btn">
-              ← Back to Home
+              â† Back to Home
             </a>
           </div>
         </div>
@@ -2215,7 +2214,7 @@ function ProductDetailsModal({ product, onClose }) {
           position: "absolute", top: 12, right: 12,
           background: "none", border: "none", color: "#9097A0",
           fontSize: 24, cursor: "pointer", zIndex: 10
-        }}>×</button>
+        }}>Ã—</button>
 
         <div style={{ textAlign: "center", marginBottom: 20, position: "relative", height: 300, display: "flex", alignItems: "center", justifyContent: "center" }}>
           {images.map((img, i) => (
@@ -2232,12 +2231,12 @@ function ProductDetailsModal({ product, onClose }) {
                 position: "absolute", left: -10, top: "50%", transform: "translateY(-50%)",
                 background: "rgba(0,0,0,0.5)", border: "1px solid rgba(255,255,255,0.1)", color: "white", padding: "12px",
                 cursor: "pointer", borderRadius: "50%", fontSize: 18, zIndex: 2, display: "flex", alignItems: "center", justifyContent: "center"
-              }}>‹</button>
+              }}>â€¹</button>
               <button onClick={nextImg} style={{
                 position: "absolute", right: -10, top: "50%", transform: "translateY(-50%)",
                 background: "rgba(0,0,0,0.5)", border: "1px solid rgba(255,255,255,0.1)", color: "white", padding: "12px",
                 cursor: "pointer", borderRadius: "50%", fontSize: 18, zIndex: 2, display: "flex", alignItems: "center", justifyContent: "center"
-              }}>›</button>
+              }}>â€º</button>
               <div style={{
                 position: "absolute", bottom: -10, left: "50%", transform: "translateX(-50%)",
                 display: "flex", gap: 6, zIndex: 2
@@ -2399,7 +2398,7 @@ function App() {
   };
 
   const onJump = (id) => {
-    // Suppliers page → its own route
+    // Suppliers page â†’ its own route
     if (id === "suppliers") {
       window.location.hash = "#suppliers";
       window.scrollTo({ top: 0, behavior: "instant" });

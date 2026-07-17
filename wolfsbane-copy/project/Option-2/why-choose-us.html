@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<title>Why Choose WolfSbane â€” UAE Defense Solutions</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=block" rel="stylesheet" />
+<style>
+  :root {
+    --bg:      #FAFAFA;
+    --bg2:     #F3F3F1;
+    --dark:    #0B0B0D;
+    --slate:   #2A2E34;
+    --line:    #E2E2DC;
+    --fg:      #111214;
+    --fg-mute: #6B7280;
+    --accent:  #B39255;
+    --accent2: #D4AF78;
+    --gold-grad: linear-gradient(135deg, #D4AF78 0%, #B39255 100%);
+  }
+
+  @font-face {
+    font-family: "MicrogrammaDBolExt";
+    src: url("../assets/Microgramma D Extended Bold.otf") format("opentype");
+    font-weight: bold; font-style: normal;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  html, body {
+    background: #0B0B0D;
+    color: var(--fg);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* â”€â”€ NAV â”€â”€ */
+  nav.top {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 60;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 32px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: background .3s ease, border-color .3s ease, padding .3s ease;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  nav.top.scrolled {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+  }
+  nav .brand {
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 0.16em;
+    color: white;
+  }
+  nav .links { display: flex; gap: 6px; }
+  nav .links a {
+    color: var(--fg-mute);
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    transition: color .2s ease;
+  }
+  nav .links a:hover, nav .links a.active { color: white; }
+  
+  /* Hamburger button */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    z-index: 70;
+  }
+  .ham-line {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: white;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    transform-origin: center;
+  }
+  .hamburger.open .ham-line:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .hamburger.open .ham-line:nth-child(2) { opacity: 0; }
+  .hamburger.open .ham-line:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+  
+  /* Mobile menu overlay */
+  .mobile-menu {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(8,8,10,0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 80px 28px 40px;
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 65;
+    border-bottom: 1px solid var(--line);
+  }
+  .mobile-menu a {
+    color: var(--fg-mute);
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: color .2s;
+  }
+  .mobile-menu a:hover, .mobile-menu a.active { color: white; }
+
+  /* â”€â”€ HERO â”€â”€ */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    display: flex; align-items: flex-end;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(179,146,85,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(179,146,85,0.06) 0%, transparent 50%),
+      linear-gradient(180deg, #0B0B0D 0%, #1a1c20 100%);
+  }
+  /* Tactical grid lines */
+  .hero-bg::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(179,146,85,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(179,146,85,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .hero-content {
+    position: relative; z-index: 5;
+    max-width: 1320px; margin: 0 auto; width: 100%;
+    padding: 140px 56px 80px;
+  }
+  /* â”€â”€ TYPOGRAPHY SYSTEM (matches index.html exactly) â”€â”€ */
+  .sec-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .sec-tag::before {
+    content: ""; display: block;
+    width: 24px; height: 1px; background: var(--accent);
+  }
+  /* H1 â€” hero only */
+  h1.page-hero-h {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 9vw, 132px);
+    line-height: 0.92; letter-spacing: 0.005em;
+    color: #fff; margin: 0 0 28px;
+  }
+  h1.page-hero-h em {
+    font-style: normal;
+    background: var(--gold-grad);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  /* H2 â€” section headings */
+  h2.sec-h {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6.2vw, 88px);
+    line-height: 0.96; letter-spacing: 0.02em;
+    color: var(--dark); margin: 0 0 16px;
+  }
+  h2.sec-h.on-dark { color: #fff; }
+  /* H3 â€” card titles */
+  h3.card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 0.03em; line-height: 1;
+    color: var(--dark); margin: 0;
+  }
+  /* Body text */
+  p.lede {
+    font-size: 17px; line-height: 1.55;
+    color: rgba(255,255,255,0.65);
+    max-width: 640px; margin: 0 0 48px;
+  }
+  p.body-text {
+    font-size: 15px; line-height: 1.8; color: var(--fg-mute);
+  }
+  p.card-body {
+    font-size: 13px; line-height: 1.7; color: var(--fg-mute);
+    flex: 1;
+  }
+  /* Stat numbers */
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px; letter-spacing: 0.04em; line-height: 1;
+    background: var(--gold-grad);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+  .hero-stat-row {
+    display: flex; gap: 48px; flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 32px;
+  }
+  .hero-stat { display: flex; flex-direction: column; gap: 4px; }
+
+  /* â”€â”€ INTRO STRIP â”€â”€ */
+  .intro-strip {
+    background: transparent;
+    padding: 140px 80px 0;
+  }
+  .intro-strip-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 0 48px;
+    align-items: start;
+  }
+  .intro-divider {
+    width: 1px;
+    align-self: stretch;
+    background: var(--line);
+    min-height: 100px;
+  }
+  /* Connector: vertical line + card number */
+  .connector {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 0;
+  }
+  #v-line {
+    width: 1px;
+    background: var(--ink);
+    animation: vLineGrow 1s cubic-bezier(0.22,1,0.36,1) forwards;
+  }
+  @keyframes vLineGrow {
+    from { height: 0; }
+    to   { height: 160px; }
+  }
+  #card-num-wrap {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 32px; font-weight: 700;
+    letter-spacing: 0.08em; color: var(--ink);
+    padding: 10px 0 0; line-height: 1;
+    opacity: 0;
+    animation: fadeInUp 0.4s 0.95s cubic-bezier(0.22,1,0.36,1) forwards;
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .intro-body { font-size: 15px; line-height: 1.8; color: var(--fg-mute); }
+
+  /* â”€â”€ CAROUSEL SECTION â”€â”€ */
+  .carousel-section {
+    background: url('../uploads/Asset%204bgcard-df29ad65.webp') center center / cover no-repeat;
+    background-color: #fff;
+    position: relative;
+    overflow: hidden;
+    padding: 20px 0 0;
+  }
+  .carousel-section-head,
+  #carousel-root,
+  .cs-hint {
+    position: relative;
+    z-index: 1;
+  }
+  .carousel-section-head {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 56px 56px;
+  }
+  .carousel-section .sec-tag { color: var(--accent); }
+  .carousel-section .sec-h   { color: var(--ink); }
+  #carousel-root {
+    position: relative;
+    width: 100%;
+    height: 560px;
+    overflow: hidden;
+  }
+  #cs-bg {
+    position: absolute; inset: 0;
+    background: transparent;
+  }
+  #cs-pillow { display: none; }
+  #cs-track {
+    position: absolute;
+    top: 50%; left: 0;
+    width: 100%; height: 460px;
+    transform: translateY(-50%);
+  }
+  .cs-card {
+    position: absolute; top: 0;
+    width: 300px; height: 460px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: transparent;
+    border: 1px solid rgba(0,0,0,0.07);
+    box-shadow: none;
+    will-change: transform, opacity;
+    transform-style: preserve-3d;
+  }
+  .cs-card::before { display: none; }
+  .cs-card::after  { display: none; }
+
+  /* Center card â€” clean black, soft floating shadow */
+  .cs-card.is-center {
+    background: #111111 !important;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  .cs-card.is-center::before { display: none; }
+  .cs-card.is-center::after  { display: none; }
+  .cs-card-inner {
+    width: 100%; height: 100%;
+    padding: 28px 26px 26px;
+    display: flex; flex-direction: column;
+    position: relative; z-index: 1;
+  }
+  .cs-num {
+    position: absolute; top: 20px; right: 24px;
+    font-size: 16px; font-weight: 600;
+    color: rgba(0,0,0,0.2);
+    letter-spacing: 0.12em;
+    font-family: 'JetBrains Mono', monospace;
+    transition: color 0.3s;
+  }
+  .cs-card.is-center .cs-num { color: rgba(255,255,255,0.25); }
+  .cs-icon {
+    width: 44px; height: 44px;
+    border: 1.5px solid rgba(179,146,85,0.35);
+    background: rgba(179,146,85,0.06);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px; flex-shrink: 0;
+    border-radius: 4px;
+  }
+  .cs-card.is-center .cs-icon {
+    border-color: rgba(179,146,85,0.5);
+    background: rgba(179,146,85,0.12);
+  }
+  .cs-icon svg {
+    width: 22px; height: 22px;
+    stroke: #B39255; fill: none;
+    stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .cs-title {
+    font-size: 20px; font-weight: 800;
+    line-height: 1.22; letter-spacing: 0.06em;
+    text-transform: uppercase; color: #111111;
+    margin-bottom: 12px; flex-shrink: 0;
+    transition: color 0.3s;
+  }
+  .cs-card.is-center .cs-title { color: #ffffff; }
+  .cs-divider {
+    width: 36px; height: 2px;
+    background: linear-gradient(90deg, rgba(179,146,85,0.7), rgba(179,146,85,0.15));
+    margin-bottom: 12px; flex-shrink: 0;
+  }
+  .cs-body {
+    font-size: 15px; font-weight: 400;
+    line-height: 1.72; color: rgba(0,0,0,0.5);
+    transition: color 0.3s;
+  }
+  .cs-card.is-center .cs-body { color: rgba(255,255,255,0.55); }
+  #cs-pillow { display: none; }
+  .cs-shadow-img {
+    position: absolute;
+    width: 260px;
+    height: 34px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transform-origin: center center;
+  }
+  .cs-hint {
+    text-align: center;
+    padding: 18px 0 32px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em;
+    color: rgba(184,142,42,0.35);
+    text-transform: uppercase;
+  }
+
+  /* â”€â”€ FOOTER (identical to main site) â”€â”€ */
+  footer.foot {
+    background: #07080a;
+    padding: 80px 56px 40px;
+    border-top: 1px solid #23262d;
+  }
+  footer.foot .foot-grid {
+    display: grid;
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+    align-items: start;
+    gap: 40px;
+  }
+  footer.foot .foot-grid > div { min-width: 0; box-sizing: border-box; }
+  footer.foot p { margin: 0; }
+  footer.foot .foot-grid img { max-width: 100%; }
+  footer.foot h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: #B39255;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    margin: 0 0 18px;
+  }
+  footer.foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  footer.foot li { font-family: 'Inter', system-ui, sans-serif; font-size: 13px; color: #9097a0; line-height: 1.5; }
+  footer.foot a { color: #9097a0; text-decoration: none; font-size: 13px; font-family: 'Inter', system-ui, sans-serif; }
+  footer.foot a:hover { color: white; }
+  .foot-map { width: 100%; height: 100px; border: 1px solid #23262d; border-radius: 4px; overflow: hidden; margin-top: 16px; }
+  .foot-map iframe { width: 100%; height: 100%; border: 0; display: block; filter: grayscale(1) invert(0.88) contrast(0.9); }
+  footer.foot .copy {
+    max-width: unset; margin: 48px 0 0; padding: 0;
+    border-top: 1px solid #23262d;
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #5a6068;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 10px;
+    border: 1px solid #23262d;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; color: #9097a0;
+    letter-spacing: 0.22em; text-transform: uppercase;
+  }
+  .pill .dot { width: 6px; height: 6px; background: #B39255; border-radius: 50%; box-shadow: 0 0 8px #B39255; }
+  @media (max-width: 900px) {
+    footer.foot { padding: 48px 24px 24px; }
+    footer.foot .foot-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    footer.foot .copy { flex-direction: column; gap: 12px; }
+  }
+  @media (max-width: 600px) {
+    footer.foot { padding: 40px 20px 20px; overflow-x: hidden; box-sizing: border-box; width: 100%; }
+    footer.foot .foot-grid { grid-template-columns: 1fr !important; gap: 28px; width: 100%; box-sizing: border-box; }
+    footer.foot .foot-grid > div { width: 100% !important; max-width: 100% !important; box-sizing: border-box; }
+    footer.foot p { max-width: 100% !important; width: 100%; }
+    footer.foot .pill { display: inline-flex; max-width: 100%; }
+    footer.foot .copy { flex-direction: column; gap: 8px; font-size: 10px; }
+    footer.foot * { word-break: break-word; overflow-wrap: break-word; max-width: 100%; box-sizing: border-box; }
+  }
+
+  /* â”€â”€ RESPONSIVE â”€â”€ */
+  @media (max-width: 1100px) {
+    .reasons-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  }
+  @media (max-width: 768px) {
+    nav.top .links { display: none; }
+    .hamburger { display: flex; }
+    .hamburger { display: flex; }
+    .intro-divider { display: none; }
+    .hero-content { padding: 120px 24px 60px; }
+    .hero-stat-row { gap: 28px; flex-wrap: wrap; }
+    .intro-strip { padding: 130px 24px 8px !important; }
+    .reasons-section { padding: 64px 24px; }
+    .intro-strip-inner { grid-template-columns: 1fr; gap: 16px !important; }
+    .reasons-grid { grid-template-columns: 1fr; }
+    .cta-inner { flex-direction: column; }
+    footer.foot { padding: 48px 20px 32px !important; }
+    .carousel-section-head { display: none !important; }
+    .carousel-section { padding: 0 !important; }
+    #carousel-root { height: 480px !important; }
+    #cs-track { height: 460px !important; }
+  }
+  @media (max-width: 480px) {
+    .reasons-grid { grid-template-columns: 1fr; gap: 10px; }
+
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top" id="main-nav">
+  <a href="index.html" class="brand" style="text-decoration: none;">
+    <img src="../assets/wolfsbane-logo-new.png" alt="WolfSbane" style="height: 52px; width: auto; display: block; object-fit: contain; mix-blend-mode: screen;" />
+  </a>
+  <div class="links">
+    <a href="index.html">HOME</a>
+    <a href="index.html#suppliers">SUPPLIERS</a>
+    <a href="why-choose-us.html" class="active">WHY CHOOSE US</a>
+    <a href="#footer">CONTACT US</a>
+  </div>
+  <button class="hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <span class="ham-line"></span>
+    <span class="ham-line"></span>
+    <span class="ham-line"></span>
+  </button>
+  <div class="mobile-menu" id="mobileMenu" style="display: none;">
+    <a href="index.html" onclick="toggleMenu()">HOME</a>
+    <a href="index.html#suppliers" onclick="toggleMenu()">SUPPLIERS</a>
+    <a href="why-choose-us.html" class="active" onclick="toggleMenu()">WHY CHOOSE US</a>
+    <a href="#footer" onclick="toggleMenu()">CONTACT US</a>
+  </div>
+</nav>
+
+<!-- BG WRAPPER -->
+<div style="position: relative; background: #0B0B0D;">
+  <!-- Grid overlay -->
+  <div style="
+    position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(rgba(100,140,170,0.25) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(100,140,170,0.25) 1px, transparent 1px),
+      url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cline x1='36' y1='28' x2='36' y2='44' stroke='rgba(80,130,160,0.4)' stroke-width='1.5'/%3E%3Cline x1='28' y1='36' x2='44' y2='36' stroke='rgba(80,130,160,0.4)' stroke-width='1.5'/%3E%3C/svg%3E\");
+    background-size: 72px 72px, 72px 72px, 72px 72px;
+    background-position: 0 0;
+  "></div>
+<!-- INTRO STRIP -->
+<div class="intro-strip">
+  <div class="intro-strip-inner" data-comment-anchor="9e90a1f9dc-div">
+    <div style="text-align: right;">
+      <h2 class="sec-h" style="color: white;  style="line-height:0.92; letter-spacing:0.01em;">WHY<br>CHOOSE US</h2>
+    </div>
+    <div class="intro-divider"></div>
+    <div>
+      <p class="body-text" style="color: rgba(255,255,255,0.7);">
+        With over 15 years of experience in the UAE defense and security market, Wolf Sbane has established itself as a trusted partner for government, military, law enforcement, and emergency response organizations. We combine local market expertise with a strong network of leading international manufacturers to deliver reliable solutions that meet the highest operational standards.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- CAROUSEL SECTION -->
+<section class="carousel-section">
+  <div class="carousel-section-head"></div>
+
+  <div id="carousel-root">
+    <div id="cs-bg"></div>
+    <div id="cs-pillow"></div>
+    <div id="cs-track" style="perspective:1400px; perspective-origin:50% 46%;">
+
+      <!-- Card 1 -->
+      <div class="cs-card" id="cc1">
+        <div class="cs-card-inner">
+          <span class="cs-num">01</span>
+          <div class="cs-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div class="cs-title">Proven Industry Experience</div>
+          <div class="cs-divider"></div>
+          <div class="cs-body">More than 15 years of experience serving the UAE defense, security, and public safety sectors, with a deep understanding of local requirements and procurement processes.</div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="cs-card" id="cc2">
+        <div class="cs-card-inner">
+          <span class="cs-num">02</span>
+          <div class="cs-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <div class="cs-title">Global Partnerships</div>
+          <div class="cs-divider"></div>
+          <div class="cs-body">We represent and collaborate with leading manufacturers and technology providers from around the world, bringing advanced and proven solutions to the UAE market.</div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="cs-card" id="cc3">
+        <div class="cs-card-inner">
+          <span class="cs-num">03</span>
+          <div class="cs-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="cs-title">Specialized CBRN Expertise</div>
+          <div class="cs-divider"></div>
+          <div class="cs-body">Strong focus on Chemical, Biological, Radiological, and Nuclear (CBRN) defense solutions, supporting organizations responsible for preparedness, protection, and response.</div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="cs-card" id="cc4">
+        <div class="cs-card-inner">
+          <span class="cs-num">04</span>
+          <div class="cs-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <div class="cs-title">Trusted Local Representative</div>
+          <div class="cs-divider"></div>
+          <div class="cs-body">We act as the bridge between international manufacturers and end users, providing local support, market knowledge, and effective communication throughout every stage.</div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="cs-card" id="cc5">
+        <div class="cs-card-inner">
+          <span class="cs-num">05</span>
+          <div class="cs-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <div class="cs-title">Commitment to Quality</div>
+          <div class="cs-divider"></div>
+          <div class="cs-body">We are dedicated to delivering high-quality products and services that meet the demanding requirements of defense and security operations.</div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="cs-card" id="cc6">
+        <div class="cs-card-inner">
+          <span class="cs-num">06</span>
+          <div class="cs-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></div>
+          <div class="cs-title">Customer-Focused Approach</div>
+          <div class="cs-divider"></div>
+          <div class="cs-body">We work closely with our clients to understand their operational needs and provide tailored solutions that deliver long-term value and performance.</div>
+        </div>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="cs-card" id="cc7">
+        <div class="cs-card-inner">
+          <span class="cs-num">07</span>
+          <div class="cs-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <div class="cs-title">Reliability &amp; Integrity</div>
+          <div class="cs-divider"></div>
+          <div class="cs-body">Our business is built on trust, professionalism, transparency, and long-term relationships with both our partners and customers.</div>
+        </div>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="cs-card" id="cc8">
+        <div class="cs-card-inner">
+          <span class="cs-num">08</span>
+          <div class="cs-icon"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+          <div class="cs-title">Supporting National Security</div>
+          <div class="cs-divider"></div>
+          <div class="cs-body">We are proud to contribute to the safety, security, and operational readiness of organizations responsible for protecting the United Arab Emirates and its people.</div>
+        </div>
+      </div>
+
+    
+      
+    </div><!-- /cs-track -->
+  </div><!-- /carousel-root -->
+  <div class="cs-hint">scroll to explore</div>
+</section>
+</div><!-- /BG WRAPPER -->
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script>
+(function() {
+  const CARD_W = 300, GAP = 52, STEP_W = 352, NUM = 8, LOOP = 8 * 352;
+
+  function VW() { return document.getElementById('carousel-root').offsetWidth; }
+
+  const track    = document.getElementById('cs-track');
+  const allCards = Array.from(track.querySelectorAll('.cs-card'));
+
+  allCards.forEach(card => {
+    const sh = document.createElement('img');
+    sh.src = 'assets/card-shadow.webp';
+    sh.className = 'cs-shadow-img';
+    track.appendChild(sh);
+    card._sh = sh;
+  });
+
+  function startOffset() { return CARD_W / 2 - VW() / 2; }
+  let liveOffset = startOffset();
+
+  function applyStyles(off) {
+    const cx = VW() / 2;
+    allCards.forEach((card, i) => {
+      let wc = i * STEP_W + CARD_W / 2 - off;
+      const delta = wc - cx;
+      wc -= Math.round(delta / LOOP) * LOOP;
+
+      const dist  = wc - cx;
+      const tv    = dist / STEP_W;
+      const absT  = Math.abs(tv);
+
+      const scale   = Math.max(0.50, 1 - absT * 0.17);
+      const rotY    = Math.max(-50, Math.min(50, tv * 28));
+      const edge    = Math.max(0, 1 - Math.max(0, absT - 1.4) * 5);
+      const opacity = Math.max(0, (1 - absT * 0.21)) * edge;
+      const blurPx  = Math.min(5, absT * 1.7);
+      const tz      = Math.max(-200, -absT * 90);
+
+      card.style.left      = (wc - CARD_W / 2) + 'px';
+      card.style.transform = 'translateZ('+tz+'px) rotateY('+rotY+'deg) scale('+scale+')';
+      card.style.opacity   = opacity;
+      card.style.filter    = blurPx > 0.2 ? 'blur('+blurPx+'px)' : '';
+      card.style.zIndex    = Math.round(10 - absT * 3);
+      card.style.boxShadow = 'none';
+
+      const ct = Math.max(0, Math.min(1, (absT - 0.5) / 0.7));
+      const c3 = 1 - ct * ct * (3 - 2 * ct);
+      // Interpolate directly between page-bg (#EBEBEB) and card-center (#111111)
+      // so there is never a semi-transparent gray over the light background.
+      const bgR = 235, bgG = 235, bgB = 235;
+      const cr  = Math.round(bgR + (17  - bgR) * c3);
+      const cg  = Math.round(bgG + (17  - bgG) * c3);
+      const cb  = Math.round(bgB + (17  - bgB) * c3);
+      card.style.background  = (c3 < 0.01) ? 'transparent' : 'rgb('+cr+','+cg+','+cb+')';
+      card.style.borderColor = 'rgba(0,0,0,' + (0.07 * (1 - c3)) + ')';
+      card.classList.toggle('is-center', absT < 0.5);
+
+      const titleEl = card.querySelector('.cs-title');
+      const bodyEl  = card.querySelector('.cs-body');
+      const numEl   = card.querySelector('.cs-num');
+      // Center=white text, sides=dark text (transparent bg over light gradient)
+      if (titleEl) titleEl.style.color = c3 > 0.5 ? 'rgb('+Math.round(255*c3)+','+Math.round(255*c3)+','+Math.round(255*c3)+')' : '#111111';
+      if (bodyEl)  bodyEl.style.color  = c3 > 0.5 ? 'rgba(255,255,255,'+(0.5+c3*0.05)+')' : 'rgba(0,0,0,0.5)';
+      if (numEl)   numEl.style.color   = c3 > 0.5 ? 'rgba(255,255,255,'+(0.2+c3*0.05)+')' : 'rgba(0,0,0,0.2)';
+
+      const sh = card._sh;
+      if (sh) {
+        const shW = 260 * scale;
+        sh.style.left    = (wc - shW / 2) + 'px';
+        sh.style.top     = (460 * scale + (track.offsetHeight / 2 - 460 / 2) + 8) + 'px';
+        sh.style.width   = shW + 'px';
+        sh.style.height  = (34 * scale) + 'px';
+        sh.style.opacity = opacity * (absT < 0.5 ? 1 : 0.4);
+      }
+    });
+  }
+
+  function snap(off) {
+    const cx = VW() / 2;
+    return Math.round((off + cx - CARD_W / 2) / STEP_W) * STEP_W + CARD_W / 2 - cx;
+  }
+
+  // Track centered card â†’ update number
+  const numDisplay = document.getElementById('card-num');
+  function updateCardNum() {
+    if (!numDisplay) return;
+    const centered = allCards.find(c => c.classList.contains('is-center'));
+    if (centered) numDisplay.textContent = String(allCards.indexOf(centered) + 1).padStart(2, '0');
+  }
+
+  let vel = 0, rafId = null;
+  function tick() {
+    liveOffset += vel;
+    vel *= 0.88;
+    if (Math.abs(vel) < 1.5) {
+      vel = 0;
+      const s = snap(liveOffset);
+      const d = s - liveOffset;
+      liveOffset += d * 0.1;
+      if (Math.abs(d) < 0.15) { liveOffset = s; applyStyles(liveOffset); rafId = null; return; }
+    }
+    applyStyles(liveOffset);
+    updateCardNum();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  // Only intercept the wheel when the cursor is over the central 3-card band
+  function overCardBand(e) {
+    const root = document.getElementById('carousel-root');
+    const rect = root.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const cx = rect.width / 2;
+    const halfBand = STEP_W * 1.5;   // ~3 cards wide
+    return Math.abs(x - cx) <= halfBand;
+  }
+
+  document.getElementById('carousel-root').addEventListener('wheel', function(e) {
+    if (!overCardBand(e)) return;   // let the page scroll normally outside the cards
+    e.preventDefault();
+    vel += e.deltaY * 0.26;
+    vel = Math.max(-52, Math.min(52, vel));
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  }, { passive: false });
+
+  let touchX = null, touchY = null, touchLocked = null, lastDx = 0;
+  const touchRoot = document.getElementById('carousel-root');
+
+  touchRoot.addEventListener('touchstart', function(e) {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    vel = 0; lastDx = 0; touchLocked = null;
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+  }, { passive: true });
+
+  touchRoot.addEventListener('touchmove', function(e) {
+    if (touchX === null) return;
+    const curX = e.touches[0].clientX;
+    const curY = e.touches[0].clientY;
+    const dx = touchX - curX;
+    const dy = touchY - curY;
+
+    if (touchLocked === null) {
+      if (Math.abs(dx) > 5) touchLocked = 'h';
+      else if (Math.abs(dy) > 5) touchLocked = 'v';
+      else return;
+    }
+    if (touchLocked !== 'h') return;
+
+    e.preventDefault();
+    lastDx = dx;
+    liveOffset += dx;
+    touchX = curX;
+    applyStyles(liveOffset);
+    updateCardNum();
+  }, { passive: false });
+
+  touchRoot.addEventListener('touchend', function() {
+    touchX = null; touchY = null;
+    if (touchLocked === 'h') {
+      vel = lastDx * 0.75;
+      vel = Math.max(-40, Math.min(40, vel));
+      rafId = requestAnimationFrame(tick);
+    }
+    touchLocked = null;
+  }, { passive: true });
+
+  window.addEventListener('resize', function() {
+    liveOffset = snap(liveOffset + startOffset());
+    applyStyles(liveOffset);
+  });
+
+  applyStyles(liveOffset);
+  // update number on init
+  updateCardNum();
+})();
+</script>
+
+
+
+
+<!-- FOOTER -->
+<footer class="foot" id="footer">
+  <div class="foot-grid">
+    <div style="max-width:265px;">
+      <div style="display:flex;align-items:center;margin-bottom:18px">
+        <img src="../assets/wolfsbane-logo-new.png" alt="WolfSbane" style="width:100%;height:auto;display:block;object-fit:contain;mix-blend-mode:screen" />
+      </div>
+      <p style="color:#9097a0;font-size:13px;line-height:1.6;text-align:left;">
+        UAE-based defense equipment supplier. Tactical, CBRN, communication,
+        and military support equipment for those who operate at the edge.
+      </p>
+
+    </div>
+    <div>
+      <h4>Capabilities</h4>
+      <ul>
+        <li><a href="index.html#capabilities">Chemical Defense</a></li>
+        <li><a href="index.html#capabilities">Tactical Equipment</a></li>
+        <li><a href="index.html#capabilities">Communication Systems</a></li>
+        <li><a href="index.html#capabilities">Field Engineering</a></li>
+        <li><a href="index.html#capabilities">Tents &amp; Shelters</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="why-choose-us.html">Why WolfSbane</a></li>
+        <li><a href="#footer">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li>9th Floor, Office No. 902, Bldg. No. 6<br>Al Nahyan-E25, Abu Dhabi, UAE</li>
+        <li><a href="mailto:info@wolfsbane.ae">info@wolfsbane.ae</a></li>
+        <li>+971 2 677 9991</li>
+      </ul>
+      <a href="https://maps.app.goo.gl/2Ug5XCJnb61bKFUJA" target="_blank" rel="noopener noreferrer"
+        style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:11px;font-family:'JetBrains Mono',monospace;letter-spacing:0.1em;color:#B39255;text-decoration:none;opacity:0.85;transition:opacity 0.2s"
+        onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+        VIEW ON MAP
+      </a>
+    </div>
+    <div>
+      <div class="foot-map" style="margin-top:0;width:100%;height:120px;">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3631.234567890123!2d54.38602!3d24.46349!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDI3JzQ4LjYiTiA1NMKwMjMnMDkuOSJF!5e0!3m2!1sen!2sae!4v1700000000000"
+          allowfullscreen="false" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Wolfsbane HQ Location"></iframe>
+      </div>
+    </div>
+  </div>
+  <div class="copy">
+    <span>Â© 2026 WOLFSBANE DEFâ€“SUP Â· ALL RIGHTS RESERVED</span>
+    <span>BUILD 24.05 Â· UAE</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll-reveal for cards
+  const cards = document.querySelectorAll('.reason-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  cards.forEach(c => observer.observe(c));
+</script>
+<script>
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('main-nav');
+    if (nav) {
+      if (window.scrollY > 40) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    }
+  });
+
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('main-nav');
+    if (nav) {
+      if (window.scrollY > 40) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    }
+  });
+
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const btn = document.querySelector('.hamburger');
+    if (menu.style.display === 'flex') {
+      menu.style.display = 'none';
+      btn.classList.remove('open');
+      document.body.style.overflow = '';
+    } else {
+      menu.style.display = 'flex';
+      btn.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+</script>
+</body>
+</html>
+
