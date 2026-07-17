@@ -2436,7 +2436,7 @@ function Hero({ heroVariant }) {
   const contentRef = React.useRef(null);
   const dimOverlayRef = React.useRef(null);
   const capabilitiesContainerRef = React.useRef(null);
-  const imagesRef = React.useRef([]);
+  const videoRef = React.useRef(null);
   const currentFrameRef = React.useRef(-1);
   const scrollTimeoutRef = React.useRef(null);
   const totalFrames = 1198;
@@ -2446,68 +2446,54 @@ function Hero({ heroVariant }) {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
 
-    // 1. Preload images
-    const images = [];
-    for (let i = 1; i <= totalFrames; i++) {
-      const img = new Image();
-      // Format number to 4 digits: frame_0001.webp
-      const frameStr = String(i).padStart(4, '0');
-      img.src = `assets/HighRender-sequence/frame_${frameStr}.webp`;
-      img.onload = () => {
-        // Draw the first frame immediately when it loads if nothing is drawn
-        if (i === 1 && currentFrameRef.current === -1) {
-          drawFrame(1);
-        }
-      };
-      images.push(img);
-    }
-    imagesRef.current = images;
+    const video = document.createElement('video');
+    video.src = 'assets/HighRender-scrub.mp4';
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = 'auto';
+    // Make sure it starts loading
+    video.load();
+    videoRef.current = video;
 
     const drawFrame = (frameFloat) => {
-      if (!ctx || !canvas) return;
+      if (!ctx || !canvas || video.readyState < 2) return;
       
-      const frame1Idx = Math.floor(frameFloat);
-      let frame2Idx = Math.ceil(frameFloat);
-      if (frame2Idx > totalFrames) frame2Idx = totalFrames;
+      // Map frame 1-1198 to video duration
+      const duration = video.duration || 20.03; 
+      const targetTime = ((frameFloat - 1) / (totalFrames - 1)) * duration;
       
-      const img1 = imagesRef.current[frame1Idx - 1];
-      const img2 = imagesRef.current[frame2Idx - 1];
-      
-      if (!img1 || !img1.complete || img1.naturalWidth === 0) return;
-
-      const blend = frameFloat - frame1Idx;
+      // Update video time
+      if (Math.abs(video.currentTime - targetTime) > 0.02) {
+          video.currentTime = targetTime;
+      }
 
       const canvasRatio = canvas.width / canvas.height;
-      const imgRatio = img1.naturalWidth / img1.naturalHeight;
+      const vidRatio = video.videoWidth / video.videoHeight || (16/9);
       let drawWidth, drawHeight, offsetX, offsetY;
 
-      if (canvasRatio > imgRatio) {
+      if (canvasRatio > vidRatio) {
         drawWidth = canvas.width;
-        drawHeight = canvas.width / imgRatio;
+        drawHeight = canvas.width / vidRatio;
         offsetX = 0;
         offsetY = (canvas.height - drawHeight) * 0.15; // object-position: 50% 15%
       } else {
-        drawWidth = canvas.height * imgRatio;
+        drawWidth = canvas.height * vidRatio;
         drawHeight = canvas.height;
         offsetX = (canvas.width - drawWidth) * 0.5;
         offsetY = 0;
       }
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(video, offsetX, offsetY, drawWidth, drawHeight);
       
-      // Draw base frame
-      ctx.globalAlpha = 1.0;
-      ctx.drawImage(img1, offsetX, offsetY, drawWidth, drawHeight);
-      
-      // Draw next frame on top with opacity for smooth crossfade
-      if (blend > 0.01 && img2 && img2.complete && img2.naturalWidth > 0) {
-        ctx.globalAlpha = blend;
-        ctx.drawImage(img2, offsetX, offsetY, drawWidth, drawHeight);
-      }
-      
-      ctx.globalAlpha = 1.0;
       currentFrameRef.current = frameFloat;
     };
+
+    video.addEventListener('seeked', () => {
+       if (currentFrameRef.current !== -1) {
+           drawFrame(currentFrameRef.current);
+       }
+    });
 
     const handleResize = () => {
       if (!canvas || !canvas.parentElement) return;

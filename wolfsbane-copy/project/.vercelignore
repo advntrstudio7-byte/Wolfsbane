@@ -1,0 +1,8 @@
+**/node_modules/
+**/.git/
+**/.agents/
+my-video/
+**/*.mp4
+**/*.mov
+**/*.exe
+**/*.webp
